@@ -7,7 +7,7 @@
 ## 从发布分支安装
 
 ```bash
-git clone --single-branch --branch release/0.1 <仓库地址> triton2tpu
+git clone --depth 1 --single-branch --branch release/0.1 <仓库地址> triton2tpu
 cd triton2tpu
 python3 release/setup.py
 source .local/env.sh
@@ -69,6 +69,7 @@ docs/                    # 支持边界、依赖与发布规则
 - [支持清单与限制](docs/SUPPORT.md)
 - [构建、依赖与 Python API](release/README.md)
 - [原生工具说明](compiler/README.md)
+- [发布分支 clone 验收](docs/VERIFICATION.md)
 
 ## 验证与版本边界
 
