@@ -1,0 +1,13 @@
+{
+  "arguments": [
+    {"name":"destination","role":"output","shape":[1,1,1,1025],"dtype":"float32"},
+    {"name":"left","role":"input","shape":[1,1,1,1025],"dtype":"float32"},
+    {"name":"right","role":"input","shape":[1,1,1,1025],"dtype":"float32"}
+  ],
+  "specialization":{"size":1025,"tile":256},
+  "grid":[5],
+  "block":256,
+  "aliasing":"disjoint",
+  "layout":"contiguous",
+  "finite_values":true
+}

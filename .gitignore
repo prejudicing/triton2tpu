@@ -1,0 +1,18 @@
+.venv*/
+.tools/
+__pycache__/
+*.pyc
+
+# Reproducible experiments and local toolchains stay on disk, outside Git.
+**/results/
+**/assets/
+**/datasets/
+**/build/
+**/build-asan/
+/release/dist/
+/release/build/
+/release/validation/
+*.egg-info/
+*.cubin
+*.cvimodel
+*.bmodel

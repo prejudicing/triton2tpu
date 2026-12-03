@@ -1,0 +1,198 @@
+[
+  {
+    "name": "max-small",
+    "kind": "pool",
+    "expected": "accept",
+    "op": "MaxPool",
+    "file": "kernel.ttir",
+    "source": "03-ttir-to-cmodel/results/head-final/max-small/pool",
+    "case": "03-ttir-to-cmodel/results/head-final/max-small",
+    "origin": "unchanged real Triton 3.9.0 export",
+    "sha256": {
+      "kernel.ttir": "e0c995508f01018411e310f32d4970d144ee28381609199b0b5aaa86672f7812",
+      "contract.json": "a6df3c29f0b5b065da4bc569c99e108ed07d7c62d857d71317ffea9db70bb014"
+    }
+  },
+  {
+    "name": "max-real",
+    "kind": "pool",
+    "expected": "accept",
+    "op": "MaxPool",
+    "file": "kernel.ttir",
+    "source": "03-ttir-to-cmodel/results/head-final/max-real/pool",
+    "case": "03-ttir-to-cmodel/results/head-final/max-real",
+    "origin": "unchanged real Triton 3.9.0 export",
+    "sha256": {
+      "kernel.ttir": "1c1f141c59730c1f4e0281e1d703c4e0e0e34098a07b19126927073fbbb38fb0",
+      "contract.json": "b48058bdfbec84503e03fe16c889712286e22fb6a23bf4977c17c7b79578d244"
+    }
+  },
+  {
+    "name": "avg-small",
+    "kind": "pool",
+    "expected": "accept",
+    "op": "AvgPool",
+    "file": "kernel.ttir",
+    "source": "03-ttir-to-cmodel/results/head-final/avg-small/pool",
+    "case": "03-ttir-to-cmodel/results/head-final/avg-small",
+    "origin": "unchanged real Triton 3.9.0 export",
+    "sha256": {
+      "kernel.ttir": "ded02d42ef3f7acab6a1acdb08aabd8f5dafa340d00e21d8ee5b226ca3e7579f",
+      "contract.json": "4994c97ab32f85260ba374156e0edd5f87a3dc585e0960c913eb5b7f942e29ae"
+    }
+  },
+  {
+    "name": "avg-real",
+    "kind": "pool",
+    "expected": "accept",
+    "op": "AvgPool",
+    "file": "kernel.ttir",
+    "source": "03-ttir-to-cmodel/results/head-final/avg-real/pool",
+    "case": "03-ttir-to-cmodel/results/head-final/avg-real",
+    "origin": "unchanged real Triton 3.9.0 export",
+    "sha256": {
+      "kernel.ttir": "26b53f3f307225d475c37c3927f3c9b34e7703a629121dda377a732eef0befdd",
+      "contract.json": "d2549d81d8fe4af4b089fd832ed51a9b77e3ae967b3b3a55434b30ccaef38fb2"
+    }
+  },
+  {
+    "name": "fc-small",
+    "kind": "linear",
+    "expected": "accept",
+    "op": "MatMul",
+    "file": "kernel.ttir",
+    "source": "03-ttir-to-cmodel/results/head-final/fc-small/fc",
+    "case": "03-ttir-to-cmodel/results/head-final/fc-small",
+    "origin": "unchanged real Triton 3.9.0 export",
+    "sha256": {
+      "kernel.ttir": "88a39e8411b6316033a1bbb57538f26b2807a15ad5bce637a74328b9aa7c687b",
+      "contract.json": "3bd0742bd070edc321b950406b7995f327ad3fe81f4d91535bf2a74991535dd6"
+    }
+  },
+  {
+    "name": "fc-real",
+    "kind": "linear",
+    "expected": "accept",
+    "op": "MatMul",
+    "file": "kernel.ttir",
+    "source": "03-ttir-to-cmodel/results/head-final/fc-real/fc",
+    "case": "03-ttir-to-cmodel/results/head-final/fc-real",
+    "origin": "unchanged real Triton 3.9.0 export",
+    "sha256": {
+      "kernel.ttir": "8ce1919e8b79e7ef04109c0f89dc94453dcdc1514df5340a5afbebfc3f240ded",
+      "contract.json": "909a27ad6e86dc86fd1ee51708fb950460c92397536b978cb1cde62d9568e1ad"
+    }
+  },
+  {
+    "name": "flatten-small",
+    "kind": "view",
+    "expected": "accept",
+    "op": "Reshape",
+    "file": "view.mlir",
+    "source": "03-ttir-to-cmodel/results/head-final/flatten-small",
+    "case": "03-ttir-to-cmodel/results/head-final/flatten-small",
+    "origin": "explicit host view descriptor, not TTIR",
+    "sha256": {
+      "view.mlir": "432c1384c2dc5a01531a17116a7fd443e50d2a3c30f9ebdf854ff2d4d2bfe90a",
+      "contract.json": "96b0eb6c21a2178f70334ad2c6aef4dc799c63174c13643cc7211a9f74cd2048"
+    }
+  },
+  {
+    "name": "flatten-real",
+    "kind": "view",
+    "expected": "accept",
+    "op": "Reshape",
+    "file": "view.mlir",
+    "source": "03-ttir-to-cmodel/results/head-final/flatten-real",
+    "case": "03-ttir-to-cmodel/results/head-final/flatten-real",
+    "origin": "explicit host view descriptor, not TTIR",
+    "sha256": {
+      "view.mlir": "7e00a1f862b12385cbaa437eca94c0d33dddc44deda2946a8a339b8cd77e25ed",
+      "contract.json": "a95f40178e39d5940a96b6d0dc5fa2ebdb676eb72819f942210c5ee24af891ee"
+    }
+  },
+  {
+    "name": "reject-avg-wrong-channel",
+    "kind": "pool",
+    "expected": "reject",
+    "file": "kernel.ttir",
+    "source": "03-ttir-to-cmodel/results/head-final/semantics/avg-wrong-channel",
+    "origin": "real negative TTIR export; no GPU launch",
+    "sha256": {
+      "kernel.ttir": "32e98423e443e794803106e87f2791db06076d6ade616a75ec672914f33fea78",
+      "contract.json": "0262b6c8c3caa9d50030d521c631c6f1b507eba3b1bd4efc32480a68a42af453"
+    }
+  },
+  {
+    "name": "reject-avg-wrong-divisor",
+    "kind": "pool",
+    "expected": "reject",
+    "file": "kernel.ttir",
+    "source": "03-ttir-to-cmodel/results/head-final/semantics/avg-wrong-divisor",
+    "origin": "real negative TTIR export; no GPU launch",
+    "sha256": {
+      "kernel.ttir": "8d75219f68fedb9cf59b4c6250f7c25c98ba329d3421ae4aa79bc685dcf97f7f",
+      "contract.json": "81e23d96b75a31d9ad206c0f63d1f5796f8e892a11b3220417f45530e63e53e2"
+    }
+  },
+  {
+    "name": "reject-fc-wrong-bias",
+    "kind": "linear",
+    "expected": "reject",
+    "file": "kernel.ttir",
+    "source": "03-ttir-to-cmodel/results/head-final/semantics/fc-wrong-bias",
+    "origin": "real negative TTIR export; no GPU launch",
+    "sha256": {
+      "kernel.ttir": "47a240153206a0efdca988b1f306c4bb431d00409c2b57fae46d2f4fa483b5be",
+      "contract.json": "65845fa9c5cb30f10922506236273b96abe115e2337ffec63a7d7299355606cf"
+    }
+  },
+  {
+    "name": "reject-fc-wrong-step",
+    "kind": "linear",
+    "expected": "reject",
+    "file": "kernel.ttir",
+    "source": "03-ttir-to-cmodel/results/head-final/semantics/fc-wrong-step",
+    "origin": "real negative TTIR export; no GPU launch",
+    "sha256": {
+      "kernel.ttir": "5bf7a6f9503f2b9e5e413529cc671ecf62a68ac3d541a5961ad5774de683e1a4",
+      "contract.json": "ad69733025b3dad998ca7eced4c59aa8014a18a78c56c1cbf2bc13d2ce8c54d1"
+    }
+  },
+  {
+    "name": "reject-fc-wrong-transpose",
+    "kind": "linear",
+    "expected": "reject",
+    "file": "kernel.ttir",
+    "source": "03-ttir-to-cmodel/results/head-final/semantics/fc-wrong-transpose",
+    "origin": "real negative TTIR export; no GPU launch",
+    "sha256": {
+      "kernel.ttir": "40c5e6fe6cfddd6dd699fcc1db1b8ba01b1710f5a58cfdc4f8757aa56c5b13f4",
+      "contract.json": "c9216fa970cdc77834bf4a9074da01d0caac42b1bab15c3825823ecf0e3cbe75"
+    }
+  },
+  {
+    "name": "reject-max-wrong-stride",
+    "kind": "pool",
+    "expected": "reject",
+    "file": "kernel.ttir",
+    "source": "03-ttir-to-cmodel/results/head-final/semantics/max-wrong-stride",
+    "origin": "real negative TTIR export; no GPU launch",
+    "sha256": {
+      "kernel.ttir": "c3c6156aaa2fab32267f5d0c970917da70c46b6fb8586717e98b7b19b6df6ca9",
+      "contract.json": "b71506401e8164030ed43d6f28e6f62fa93f8d68d989ac74f9e2b8e28871a2d9"
+    }
+  },
+  {
+    "name": "reject-max-zero-padding",
+    "kind": "pool",
+    "expected": "reject",
+    "file": "kernel.ttir",
+    "source": "03-ttir-to-cmodel/results/head-final/semantics/max-zero-padding",
+    "origin": "real negative TTIR export; no GPU launch",
+    "sha256": {
+      "kernel.ttir": "7de7ea3fbebf290f3dfa0a8524173510e0d90801df9859bb96c70c28693f702f",
+      "contract.json": "5ef66f1043b47b79fa6f01301f5a8676eda586fbf442c99cfe93406d277a76e1"
+    }
+  }
+]

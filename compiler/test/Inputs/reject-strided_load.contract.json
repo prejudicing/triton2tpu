@@ -1,0 +1,35 @@
+{
+  "n": 1025,
+  "block": 256,
+  "grid": [
+    5
+  ],
+  "dtype": "float32",
+  "aliasing": "disjoint",
+  "layout": "contiguous",
+  "logical_shape": [
+    1,
+    1,
+    1,
+    1025
+  ],
+  "arguments": [
+    {
+      "name": "X",
+      "role": "input",
+      "signature": "*fp32"
+    },
+    {
+      "name": "Y",
+      "role": "input",
+      "signature": "*fp32"
+    },
+    {
+      "name": "Z",
+      "role": "output",
+      "signature": "*fp32"
+    }
+  ],
+  "numeric_scope": "finite small integers; inputs and results exactly representable in BF16",
+  "comparison": "exact shape and element equality"
+}

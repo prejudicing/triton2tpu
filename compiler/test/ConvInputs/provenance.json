@@ -1,0 +1,322 @@
+[
+  {
+    "name": "foundation-channels-k1-s1",
+    "suite": "foundation",
+    "source": "03-ttir-to-cmodel/results/conv-foundation-final/channels-k1-s1",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "f37e98c207cb6b982c51bd0f8127995df54f23776f15a320752713fd3b176f5d",
+      "contract.json": "1b866055f23a3ad13c521d9957e21bf48a3465796b30891db984dc9fb2a6bd75"
+    }
+  },
+  {
+    "name": "foundation-downsample-k3-s2",
+    "suite": "foundation",
+    "source": "03-ttir-to-cmodel/results/conv-foundation-final/downsample-k3-s2",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "3a9efd6b1857ae25a928fd142b0cd669c65ae6b47b9d6b48df38602fd41d6532",
+      "contract.json": "967ed65ef00c081301ad83f1b16d43f56d3b33a3aa7ea4c504ed9c8a0ee1ed67"
+    }
+  },
+  {
+    "name": "foundation-projection-k1-s2",
+    "suite": "foundation",
+    "source": "03-ttir-to-cmodel/results/conv-foundation-final/projection-k1-s2",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "ff2abb09c2c032e6b33aedb5cedadad7b2e60c9aae054b0027cfbb51e01fec42",
+      "contract.json": "8aae9667cf759f6637d6651dad0e87de9c43b3a9c889a63195c7c6f69b158db2"
+    }
+  },
+  {
+    "name": "foundation-spatial-k3-s1",
+    "suite": "foundation",
+    "source": "03-ttir-to-cmodel/results/conv-foundation-final/spatial-k3-s1",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "e4115ae3e363c2c22bb74605e7911b3fd7021e8cb25379f188c8cbed1ba24548",
+      "contract.json": "b759ee146bdff5fafebaca43be3153c9cb8a4b5e2ab4cd19184ee295837b0041"
+    }
+  },
+  {
+    "name": "foundation-stem-k7-s2",
+    "suite": "foundation",
+    "source": "03-ttir-to-cmodel/results/conv-foundation-final/stem-k7-s2",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "74531293e595d53062e91ee4f214ffbb539c0dbd06cc55ec19f6560fba5155f8",
+      "contract.json": "d4251b61473519ade5cd83ef9e7d3ba00adc58968963ee5f58319c419a015a8f"
+    }
+  },
+  {
+    "name": "foundation-valid-k7-s1",
+    "suite": "foundation",
+    "source": "03-ttir-to-cmodel/results/conv-foundation-final/valid-k7-s1",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "727bc9bc618630c114e836f3002655b7a4b4fcf898dd81c10d8f2b33c6a00184",
+      "contract.json": "7606b0696ab57dca2da52ec7a5f477208fa3726e0ae14b0567b796a9f4faf34e"
+    }
+  },
+  {
+    "name": "foundation-reject-incomplete-grid",
+    "suite": "foundation",
+    "source": "03-ttir-to-cmodel/results/conv-foundation-final/semantics/incomplete-grid",
+    "expected": "reject",
+    "sha256": {
+      "kernel.ttir": "47d51990363f7b7e09b66f0e08e97d888faf155029e3cc8b4981487080530772",
+      "contract.json": "edba1e575ace8043c3a4e7d032bf4aa51ea7a1ebe9b9f9cad8685552e72b55fd"
+    }
+  },
+  {
+    "name": "foundation-reject-wrong-bias",
+    "suite": "foundation",
+    "source": "03-ttir-to-cmodel/results/conv-foundation-final/semantics/wrong-bias",
+    "expected": "reject",
+    "sha256": {
+      "kernel.ttir": "180e1c0ea7096287e91d9324e785521d82f74a9ad1870bd1181949dfe61b267a",
+      "contract.json": "98452fa026e8e71c0040c964699aebc5424507f0cfd3ee99747ce579c9d83583"
+    }
+  },
+  {
+    "name": "foundation-reject-wrong-stride",
+    "suite": "foundation",
+    "source": "03-ttir-to-cmodel/results/conv-foundation-final/semantics/wrong-stride",
+    "expected": "reject",
+    "sha256": {
+      "kernel.ttir": "cdb762ef42beae716a9beb82f20fb2748194cbb832bc72e45318f366e7936b2f",
+      "contract.json": "14588b36d8ba3b380ec47897bbb6fe3addde5f200c02e2e6798df8f94cf39748"
+    }
+  },
+  {
+    "name": "reduction-ci128-k3-loop",
+    "suite": "reduction",
+    "source": "03-ttir-to-cmodel/results/conv-reduction-final/ci128-k3-loop",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "3de042abd535cc20b773ad6763aadbc6a026b8b4f84d5431e29c1642469c7856",
+      "contract.json": "41fd9032369593650f4acb4cf16ef7276ac725b8f3df52c16adfb89671264ccd"
+    }
+  },
+  {
+    "name": "reduction-ci256-k3-loop",
+    "suite": "reduction",
+    "source": "03-ttir-to-cmodel/results/conv-reduction-final/ci256-k3-loop",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "17a8f536c097e4961f26cfb3b624b024a39a3dbc7d75a8a34e11b973adb3e98e",
+      "contract.json": "66a7293b09fdbd4cae57995e1417a05691a6a1d7792a1cefb1d19775915e957f"
+    }
+  },
+  {
+    "name": "reduction-ci3-k3-loop",
+    "suite": "reduction",
+    "source": "03-ttir-to-cmodel/results/conv-reduction-final/ci3-k3-loop",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "d5fec38d2dc40854756812bbe32e833d6bc4edfb49ba61c44b269db8322f18d2",
+      "contract.json": "fadbe7aff8d7d3af369dca14c74c66fff609e53313594db7abb9f57080d198e3"
+    }
+  },
+  {
+    "name": "reduction-ci512-k3-loop",
+    "suite": "reduction",
+    "source": "03-ttir-to-cmodel/results/conv-reduction-final/ci512-k3-loop",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "6eaedaa68438a381e5f06af1652e6596633560bfb29df42a2df9f8800de194ed",
+      "contract.json": "a15e23828f02e94aded8880fc5080c918bcdd357c3b472287ed8ecbad9bf15a4"
+    }
+  },
+  {
+    "name": "reduction-ci64-k3-loop",
+    "suite": "reduction",
+    "source": "03-ttir-to-cmodel/results/conv-reduction-final/ci64-k3-loop",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "dd006cdd34823040a700f50e0fa2164e0ccd824d90888d89f4bec293b2473628",
+      "contract.json": "bea5949f06d06fe200b86a81a01afa3162e1c96b2ebf3c169ddb877591f8b0af"
+    }
+  },
+  {
+    "name": "reduction-reject-incomplete-grid",
+    "suite": "reduction",
+    "source": "03-ttir-to-cmodel/results/conv-reduction-final/semantics/incomplete-grid",
+    "expected": "reject",
+    "sha256": {
+      "kernel.ttir": "9820c86e177d65bb6efb21aa095648ebe42f8ea64543a0ad9f03c1eadb06c177",
+      "contract.json": "60d8ec41b00937cd55786a7afb3a4eb68736ccbf14a6d2a55acd8652c60e4fa2"
+    }
+  },
+  {
+    "name": "reduction-reject-lost-loop-carry",
+    "suite": "reduction",
+    "source": "03-ttir-to-cmodel/results/conv-reduction-final/semantics/lost-loop-carry",
+    "expected": "reject",
+    "sha256": {
+      "kernel.ttir": "b6b665415eb34ba1460a741bce546c189a68c144a7c627f96ad4170936862555",
+      "contract.json": "a62c9de2eb36570f1dc12feaa2ffd6a06827c40c92fb67470d231a716bd65ddd"
+    }
+  },
+  {
+    "name": "reduction-reject-wrong-bias",
+    "suite": "reduction",
+    "source": "03-ttir-to-cmodel/results/conv-reduction-final/semantics/wrong-bias",
+    "expected": "reject",
+    "sha256": {
+      "kernel.ttir": "f4687d229fbbf5df361c36d3ef4acc3399b4cf08803fd8f8a8d06f19cf1c3d70",
+      "contract.json": "78ae4fb47999271cf3a304098c46a457d71238b7a7e43dfc7ada7750d32200c0"
+    }
+  },
+  {
+    "name": "reduction-reject-wrong-channel-coefficient",
+    "suite": "reduction",
+    "source": "03-ttir-to-cmodel/results/conv-reduction-final/semantics/wrong-channel-coefficient",
+    "expected": "reject",
+    "sha256": {
+      "kernel.ttir": "3a08f9dd1cdbc350ebefb1838f78ae582fc81e81daad7863ecaf7aec5da16942",
+      "contract.json": "59638637ec1c1b40951328a5e21ae79dd09a28c728c997301ff5365134bb20c0"
+    }
+  },
+  {
+    "name": "reduction-reject-wrong-loop-step",
+    "suite": "reduction",
+    "source": "03-ttir-to-cmodel/results/conv-reduction-final/semantics/wrong-loop-step",
+    "expected": "reject",
+    "sha256": {
+      "kernel.ttir": "8cea4c23a4e38ed96303be95f27adb47d730cb1a67620ccdc7c2f9837c0bada6",
+      "contract.json": "73fe3660e13dd6726868d1254fd1e656fcf152098c399300eda67b20d5a001d7"
+    }
+  },
+  {
+    "name": "reduction-reject-wrong-stride",
+    "suite": "reduction",
+    "source": "03-ttir-to-cmodel/results/conv-reduction-final/semantics/wrong-stride",
+    "expected": "reject",
+    "sha256": {
+      "kernel.ttir": "6d896bb9bf5ba5380536a5e3b090c66915e37e6f75e4d0f2ef70642e76675412",
+      "contract.json": "58c5f80183bc27f815320a7b4b5bb93d6381b0cc0d26ad72539fe41a1a72a739"
+    }
+  },
+  {
+    "name": "resnet18-layer1",
+    "suite": "resnet18",
+    "source": "03-ttir-to-cmodel/results/resnet18-convs-verified/layer1",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "771a0fcaaf95f844c726d745c2d582d55028fa11144f8cb9b39cfc91196a4bdf",
+      "contract.json": "3b4ed7050810a4a3e0fe589d6b3adc35d9a4bdaa904deb814c4c9b524a09c873"
+    }
+  },
+  {
+    "name": "resnet18-layer2-conv",
+    "suite": "resnet18",
+    "source": "03-ttir-to-cmodel/results/resnet18-convs-verified/layer2-conv",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "4ef2241821561d2095c3276479a7015e1836dde5e5c7edd8743d8c3baecce85e",
+      "contract.json": "40629425c69ea0fd03bd421705928cdef36765769cf8e2fe02155ed1f4e8f91c"
+    }
+  },
+  {
+    "name": "resnet18-layer2-downsample",
+    "suite": "resnet18",
+    "source": "03-ttir-to-cmodel/results/resnet18-convs-verified/layer2-downsample",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "b5fa0373e051c6881e30fd7bd1b5e5e0f0b83e877d9c064a65bf6f85b850948c",
+      "contract.json": "8da3b030375720d8d97f2ac4ac74846716bc1cc5c6627ff43b9a436f8a93db0b"
+    }
+  },
+  {
+    "name": "resnet18-layer2-projection",
+    "suite": "resnet18",
+    "source": "03-ttir-to-cmodel/results/resnet18-convs-verified/layer2-projection",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "b1345fb6bfb4c61a798316fbca645907975e34f4211c51731e55b2f1c11e7743",
+      "contract.json": "d221aecdebeab5987d0e627cdff369858da2da26b8c2d206025ba9f5a2c4cc02"
+    }
+  },
+  {
+    "name": "resnet18-layer3-conv",
+    "suite": "resnet18",
+    "source": "03-ttir-to-cmodel/results/resnet18-convs-verified/layer3-conv",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "fe407bdef1b342970cfb6287b326e43e2f6ddff1bb3dfa65b42f281486cbd302",
+      "contract.json": "50804e04090d0f62506c5fa7504f543fb30a629ba617948899f0ea817d0de799"
+    }
+  },
+  {
+    "name": "resnet18-layer3-downsample",
+    "suite": "resnet18",
+    "source": "03-ttir-to-cmodel/results/resnet18-convs-verified/layer3-downsample",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "5612a5222ec9f2a4500ef907b3695277eb57443034c6611d1fc34c28a7cbcb54",
+      "contract.json": "e728dc278046ca47e506e40e501bce9a266b4b90a6cd6a4797feeccdead664fe"
+    }
+  },
+  {
+    "name": "resnet18-layer3-projection",
+    "suite": "resnet18",
+    "source": "03-ttir-to-cmodel/results/resnet18-convs-verified/layer3-projection",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "eb827d90198dd389f8b6acf599a2c18393950ed7547397e8bf573fd29b7e715b",
+      "contract.json": "690f0682052e309907a77d525dbf09d33f464e8f25e5720888c1feec0afdcca2"
+    }
+  },
+  {
+    "name": "resnet18-layer4-conv",
+    "suite": "resnet18",
+    "source": "03-ttir-to-cmodel/results/resnet18-convs-verified/layer4-conv",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "6d3ce79abca560043b4fdeced78e49fd012033747857f0d4683be40e25ef320c",
+      "contract.json": "9447bf4426b86de8ecd570b23c92fcbd228d47ebfcbfcd6874ee2d225cff139b"
+    }
+  },
+  {
+    "name": "resnet18-layer4-downsample",
+    "suite": "resnet18",
+    "source": "03-ttir-to-cmodel/results/resnet18-convs-verified/layer4-downsample",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "a938bc4c1ff99310a91eefa339bd3ae8b0c5fff3fce9a64ee3fcc0d188edb669",
+      "contract.json": "7555cdea50d3ac19e6164cb2e6d426c460be3c364a4a73bdaf9dd1578bfbef84"
+    }
+  },
+  {
+    "name": "resnet18-layer4-projection",
+    "suite": "resnet18",
+    "source": "03-ttir-to-cmodel/results/resnet18-convs-verified/layer4-projection",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "48b6178cf0a84b3925d5d52d788455be4a6f71acecdf7f3782fecbcdf29e72f5",
+      "contract.json": "f08c0bef2e9f8da8f5d01ca3088038b61d3a0a98bcf0841458d84310cc2a5d70"
+    }
+  },
+  {
+    "name": "resnet18-stem",
+    "suite": "resnet18",
+    "source": "03-ttir-to-cmodel/results/resnet18-convs-verified/stem",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "aaa82a5c49901f57133147c036e07a21147033f1358df958d8695cbb7b2c1fe6",
+      "contract.json": "13ba6225667c61a8dc308d118f764f99dd1f01329c8ecafb982e7f961041e419"
+    }
+  },
+  {
+    "name": "no-bias",
+    "suite": "residual",
+    "source": "03-ttir-to-cmodel/results/conv-extension-residual-regression/residual-8x8/conv1",
+    "expected": "accept",
+    "sha256": {
+      "kernel.ttir": "10b4017476a6d03f2aec5807db30edf508c085e0c8b07fbc74d88ffdd246a1de",
+      "contract.json": "2dca374b689def727978616cec9870327e9900327b1eb2ac45d6177185a8ed61"
+    }
+  }
+]

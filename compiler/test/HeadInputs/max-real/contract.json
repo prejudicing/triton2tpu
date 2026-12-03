@@ -1,0 +1,72 @@
+{
+  "input_shape": [
+    1,
+    64,
+    112,
+    112
+  ],
+  "output_shape": [
+    1,
+    64,
+    56,
+    56
+  ],
+  "kernel_shape": [
+    3,
+    3
+  ],
+  "strides": [
+    2,
+    2
+  ],
+  "pads": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "grid": [
+    3136
+  ],
+  "block": 64,
+  "layout": "NCHW",
+  "aliasing": "disjoint",
+  "signature": [
+    "*fp32",
+    "*fp32"
+  ],
+  "specialization": {
+    "C": 64,
+    "HI": 112,
+    "WI": 112,
+    "BLOCK": 64,
+    "HO": 56,
+    "WO": 56,
+    "BAD_PADDING": false,
+    "BAD_STRIDE": false
+  },
+  "arguments": [
+    {
+      "name": "X",
+      "role": "input",
+      "shape": [
+        1,
+        64,
+        112,
+        112
+      ]
+    },
+    {
+      "name": "Z",
+      "role": "output",
+      "shape": [
+        1,
+        64,
+        56,
+        56
+      ]
+    }
+  ],
+  "enable_fp_fusion": false,
+  "numeric_scope": "finite controlled BF16-exact data"
+}
