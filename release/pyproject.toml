@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "triton2tpu"
+version = "0.1.0rc1"
+description = "Restricted Triton TTIR to CV181X compiler driver"
+requires-python = ">=3.10,<3.12"
+readme = "README.md"
+dependencies = []
+
+[project.scripts]
+triton2tpu = "triton2tpu.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+triton2tpu = ["build-info.json"]
