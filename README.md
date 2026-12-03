@@ -1,123 +1,85 @@
 # Triton2TPU
 
-发布候选：[0.1.0rc1 安装与使用](release/README.md)、[干净环境验收](release/ACCEPTANCE.md)。本地 `release/0.1` 分支，发行物位于 `release/dist/`；阶段性实验产物不进入发行包。
+受限 Triton TTIR → TPU-MLIR Top 编译器，目标为 CV181X BF16。当前发布候选为 **0.1.0rc2**，发布分支为 `release/0.1`。
 
+本分支仅包含构建、安装、运行所需的源码、核心测试、示例和说明。01～04 阶段、研究计划、历史报告和本地生成产物不属于本分支；开发历史可查看 `main` 或此前版本标签。
 
-PyTorch/Triton 对照示例：[ResNet18 模型定义与图片推理](examples/pytorch_resnet18/README.md)，展示 BasicBlock、完整 forward、Triton kernel 与权重加载过程。
+## 从发布分支安装
 
-该示例新增 `compile.py` 整模型入口：从本地原始权重/图片与 Triton 模型源码重新生成 TTIR、图、契约和 `.cvimodel`，全部产物集中到一个输出目录，支持一条命令编译并验证 CModel。
+```bash
+git clone --single-branch --branch release/0.1 <仓库地址> triton2tpu
+cd triton2tpu
+python3 release/setup.py
+source .local/env.sh
+triton2tpu --version
+```
 
-开发阶段入口：[work_stage/](work_stage/README.md)，包含当前转换清单、源码/目标支持边界和后续扩展优先级。
+`release/setup.py` 从当前 clone 构建三个 C++ 工具、运行原生测试、构建 wheel、按两个锁定 profile 安装独立 Python 环境。无需原开发目录、旧实验导出包或预先存在的 `release/dist/`。
 
-新增：[用户 Triton 源码直接编译入口](compiler/SOURCE_ENTRY.md)，自动选择已有原生转换并生成 `.cvimodel`；8 个源码案例通过 GPU/CPU/Top/Tpu/CModel 精确验证，仍限定支持子集。
+**系统前提**：当前验证平台为 Ubuntu 24.04 x86_64；需要 uv、CMake、Ninja、C++17 编译器和 LLVM/MLIR **20.1.2 SDK**（默认 `/usr/lib/llvm-20/lib/cmake/mlir`）。GPU 源码导出/ResNet18 验证还需要兼容的 NVIDIA Driver/GPU。首次安装需要下载依赖，uv 会按锁文件校验，不把系统组件或权重隐式打进包。
 
+可指定安装位置和 SDK；已有下载缓存时可离线：
 
-面向 Milk-V Duo S / SG2000 的受限 Triton TTIR → TPU-MLIR 编译器项目。正式 C++/MLIR 工程入口为 [compiler/](compiler/README.md)，已有 Python 原型与验证记录保留在01～04目录。项目范围见 [项目计划](triton2tpu.md)。
+```bash
+python3 release/setup.py --prefix /absolute/path/install \
+  --mlir-dir /absolute/path/llvm/lib/cmake/mlir --offline
+source /absolute/path/install/env.sh
+```
 
-原生编译器已完成 [受限ResNet18图串联](compiler/MODEL_COMPILER.md)：48个真实TTIR、1个显式View及42个常量经C++重新验证并组装，受控模型和三张真实权重图片通过CModel，真实图片输出与旧Python转换路线逐位一致。131项原生检查通过；本阶段未重跑10,000张数据集，原有41个独立算子模型记录保留。
+安装位置必须是新目录，不覆盖已有安装。默认环境和产物位于 `.local/`、`release/build/`、`release/dist/`，均由安装生成并被 Git 忽略；这些目录不会随 clone 出现。
+
+## 编译一个 Triton kernel
+
+激活上述配置后：
+
+```bash
+python examples/add/make_input.py
+triton2tpu compile-kernel compiler/examples/user_kernels.py \
+  --function residual_activation \
+  --invocation compiler/examples/add_relu.json \
+  --data input.npz --output output/add --run
+```
+
+最终产物为 `output/add/model.cvimodel`，输出目录同时包含真实 TTIR、Top/Tpu IR、权重、命令日志和执行结果。`--run` 执行 Top/Tpu/CModel；单 kernel API 不知道任意用户计算的参考答案，数值验证还需与独立参考比较。
+
+## 编译已有 Triton ResNet18
+
+```bash
+triton2tpu compile-resnet18 \
+  --checkpoint /absolute/path/resnet18-f37072fd.pth \
+  --image /absolute/path/dog.jpg \
+  --output output/resnet18 --run
+```
+
+原始 checkpoint、图片由用户提供，不需要先手工生成 TTIR、图、契约和折叠权重。[ResNet18 示例](examples/resnet18/README.md)说明各实现位置。当前仍使用显式拓扑和导出协议，不是任意 Python 程序或 PyTorch/Triton 混合模型自动捕获。
 
 ## 目录
 
 ```text
-triton2tpu/
-├── work_stage/                 # 统一转换能力清单、开发优先级与验收条件
-├── compiler/                   # 正式 C++/MLIR 工程：Dialect、Pass、CLI、语义回归
-├── 01-environment-validation/    # 环境配置、两端最小验证
-│   ├── README.md
-│   ├── environments/cmodel/     # CModel 的独立 uv 配置和锁文件
-│   ├── scripts/                 # 环境安装、运行、TTIR 导出与 CModel 验证
-│   └── results/                 # 最初的成功、失败与版本记录
-├── 02-four-routes/               # Add 四条路线打通
-│   ├── README.md                # 各阶段阅读指南
-│   ├── examples/                # 最小 PyTorch Add
-│   ├── scripts/                 # 四路线统一入口及 worker
-│   └── results/                 # 中间产物、输入输出和日志
-├── 03-ttir-to-cmodel/            # 受限 TTIR → Top → CModel 端到端原型
-│   ├── adapter.py               # 真实 MLIR SSA、索引与 Mask 分析
-│   ├── tpu_backend.py           # Top 构造及目标编译、执行
-│   ├── run.py                   # 五种算子的统一验证入口
-│   ├── conv_adapter.py          # 卷积 SSA、CI 循环与访问映射
-│   ├── run_residual.py          # 简化残差块完整模型验证
-│   └── results/                 # TTIR、图、Top/Tpu IR 和实际输出
-├── 04-resnet18-validation/      # 真实训练权重：PyTorch 基准与两路线对照
-│   ├── model.py / prepare.py    # 原始模型、权重、源码及输入数据
-│   ├── run_pytorch.py           # CPU FP32 基准与 12 个检查点
-│   ├── triton_model.py          # 真实权重的 Triton ResNet18
-│   ├── run_triton.py            # BN 折叠验证、GPU 对照与 IR 导出
-│   └── assets/ / results/       # 本地资产、实际输出及报告
-├── pyproject.toml / uv.lock      # 共用的 GPU 项目环境入口
-├── .venv/ / .venv-cmodel/        # 本地虚拟环境，共用
-├── agent.md                     # 协作约定
-└── triton2tpu.md                 # 编译适配器研发计划
+compiler/                 # C++/MLIR 源码、工具、198 项语义回归及真实 fixture
+release/src/triton2tpu/    # 唯一 Python 包源码，包括已适配 ResNet18 实现
+release/environments/     # GPU / backend 的固定依赖和锁文件
+release/setup.py          # 从 clone 构建安装
+release/build.py          # 构建 wheel、原生工具包、源码包及校验和
+release/accept.py         # 独立目录/新环境验收
+examples/                 # 用户使用示例，不含模型权重/数据集
+docs/                    # 支持边界、依赖与发布规则
 ```
 
-按顺序阅读 [第一阶段：环境与验证](01-environment-validation/README.md)、[第二阶段：四路线实验](02-four-routes/README.md)、[第三阶段：TTIR→CModel](03-ttir-to-cmodel/README.md)、[第四阶段：真实 ResNet18 权重基准](04-resnet18-validation/README.md)。历史报告、日志、IR 与源码快照中的旧路径保留原样，当前复现使用文档中的新路径。
+- [支持清单与限制](docs/SUPPORT.md)
+- [构建、依赖与 Python API](release/README.md)
+- [原生工具说明](compiler/README.md)
 
-## TTIR → CModel 最小原型
-
-已实现 Add、Sub、Mul、ReLU、Add→ReLU 的受限 TTIR→Top 转换。五种算子在 N=256 和 N=1025 下均完成 CV181X BF16 编译和 CModel 实际执行，与 GPU 和独立 CPU 参考精确一致；另有五个语义拒绝案例。
+## 验证与版本边界
 
 ```bash
-uv run --locked python 03-ttir-to-cmodel/run.py --output 03-ttir-to-cmodel/results/my-e2e
+python3 release/test_api.py
+python3 release/build.py
+python3 release/accept.py --dist release/dist \
+  --checkpoint /absolute/path/resnet18-f37072fd.pth \
+  --image /absolute/path/dog.jpg
 ```
 
-实现边界见 [第三阶段说明](03-ttir-to-cmodel/README.md)，实际产物见 [端到端索引](03-ttir-to-cmodel/results/e2e/INDEX.md)。
+上游版本固定：GPU Python 3.11.17 / Triton 3.9.0 / torch 2.15.0，后端 Python 3.10.22 / TPU-MLIR 1.30.2 / CPU torch 2.10.0+cpu。两环境通过进程边界隔离。
 
-已进一步打通 [简化残差块](03-ttir-to-cmodel/RESIDUAL.md)：`Conv→ReLU→Conv→Add(input)→ReLU`，8×8 和 7×7 输入各生成一个完整 cvimodel，五个检查点与 Triton GPU 及 CPU 参考精确一致。
-
-已进一步验证 [卷积基础、CI 循环及 ResNet18 全部 11 种卷积规格](03-ttir-to-cmodel/CONV.md)，22 个卷积案例通过 Triton GPU、CPU、Top/Tpu 和 CModel 精确对照。还已接通 [池化、Flatten、FC、完整分类头与 stem/投影块](03-ttir-to-cmodel/HEAD_AND_BLOCKS.md)。现已完成 [完整 ResNet18 拓扑串联](03-ttir-to-cmodel/RESNET18.md)：受控权重下，部署模型和 12 检查点模型均通过 CModel，与 Triton、CPU 和独立 TorchVision 参考精确一致。真实权重、BN 折叠及分类精度仍待验收。
-
-标准模型的后续工作见 [ResNet18 语义与目标支持清单](03-ttir-to-cmodel/RESNET18_SUPPORT.md)，包含完整算子库存、卷积规格、当前差距和验收顺序。
-
-```bash
-uv run --locked python 03-ttir-to-cmodel/run_residual.py --output 03-ttir-to-cmodel/results/my-residual
-```
-
-## 真实权重 ResNet18 基准
-
-[第四阶段](04-resnet18-validation/README.md) 已下载官方 ImageNet-1K 预训练权重、准备实际安装的 ResNet 源码快照和三张示例图片，并运行原始 PyTorch CPU FP32 模型。保留真实 BN，每张保存 logits 和 12 个检查点。已进一步实现 [真实权重 Triton ResNet18](04-resnet18-validation/TRITON.md)：20 个 eval BN 折叠、三张图片的 49 节点 GPU 对照和 Top-5 一致，保存 TTIR/图/权重供后续部署。后续 [两条 CModel 路线](04-resnet18-validation/CMODEL.md) 也已完成：四个真实权重 BF16 模型、三张图片对照全部通过预设规则，Top-1 一致。两条目标路线共用这些原始权重及预处理输入。PyTorch 结果见 [索引](04-resnet18-validation/results/pytorch-fp32/INDEX.md)。已另外下载 [ImageNetV2 10,000 张带标签测试图片](04-resnet18-validation/DATASET.md)，覆盖 1,000 类并准备平衡1,000张子集，尚未运行批量评测。
-
-## Add 四条路线观察实验
-
-已打通 PyTorch Eager GPU、`torch.compile` GPU、PyTorch → TPU-MLIR → CModel，以及手写 Triton GPU 四条路线，保存各阶段实际产物并通过同一输入的严格数值对照。
-
-先看 [产物阅读索引](02-four-routes/results/add-verified/INDEX.md)，再看 [四条路线说明与复现命令](02-four-routes/README.md)。
-
-## uv 环境
-
-在项目根目录执行：
-
-```bash
-uv sync --locked
-uv run python --version
-```
-
-uv 使用 `.python-version` 指定的 Python 3.11.17，在本项目的 `.venv/` 中安装 `uv.lock` 锁定的依赖。当前安装 NumPy 1.24.3、PyTorch 2.15.0（CUDA 13.2）与 Triton 3.9.0，均使用 PyPI 发行包。Torch 和 Triton 的这两个版本要求 Python ≥3.11，因此项目环境由最初的 Python 3.10 改为 3.11。
-
-通常可直接使用 `uv run python ...`。需要手动激活时：
-
-```bash
-source .venv/bin/activate
-```
-
-检查 GPU 或导出 Add TTIR：
-
-```bash
-uv run --locked python -c 'import torch; print(torch.__version__, torch.cuda.is_available())'
-uv run --locked python 01-environment-validation/scripts/export_add.py --n 1025 --output 01-environment-validation/results/my-add-n1025
-```
-
-导出时输出目录必须不存在。项目环境的 GPU 与 Add 验证结果见 [环境记录](01-environment-validation/results/project-environment/README.md)。原有基线使用独立的源码安装环境，保留作为历史记录。
-
-## CModel 独立环境
-
-TPU-MLIR 1.30.2 使用独立的 Python 3.10 环境 `.venv-cmodel/`。安装及命令入口：
-
-```bash
-bash 01-environment-validation/scripts/setup_cmodel.sh
-bash 01-environment-validation/scripts/cmodel.sh tpuc-opt --version
-```
-
-版本、WSL 兼容处理和模型基线状态见 [CModel 环境记录](01-environment-validation/results/cmodel-environment/README.md)。
-
-`.venv-cmodel/` 和 `.tools/` 未被项目 `.venv/` 引用。
+本项目为已定义语义子集的发布候选；CModel 通过不替代真实 TPU 板端和生产业务验收。尚未选择公开再分发许可证；本地整理和验收不自动授权公开上传。

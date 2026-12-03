@@ -1,18 +1,18 @@
+# Local environments, SDKs and generated artifacts are not part of a clone.
 .venv*/
 .tools/
+.local/
 __pycache__/
 *.pyc
-
-# Reproducible experiments and local toolchains stay on disk, outside Git.
+*.egg-info/
+**/build/
+**/build-asan/
 **/results/
 **/assets/
 **/datasets/
-**/build/
-**/build-asan/
 /release/dist/
-/release/build/
 /release/validation/
-*.egg-info/
+/output/
 *.cubin
 *.cvimodel
 *.bmodel
