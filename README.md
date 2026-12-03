@@ -16,13 +16,14 @@ triton2tpu --version
 
 安装自动构建原生工具、创建两个固定依赖环境并安装 Python 包。构建文件、环境与日志只生成到安装目录，不属于源码交付内容。
 
-可指定新的安装目录和 SDK 路径；已有下载缓存时可离线安装：
+已有下载缓存时可离线安装，也可指定新的安装目录：
 
 ```bash
-python3 install.py --prefix /absolute/path/install \
-  --mlir-dir /absolute/path/llvm/lib/cmake/mlir --offline
-source /absolute/path/install/env.sh
+python3 install.py --prefix "$HOME/triton2tpu-install" --offline
+source "$HOME/triton2tpu-install/env.sh"
 ```
+
+默认 SDK 路径为 `/usr/lib/llvm-20/lib/cmake/mlir`；SDK 安装在其它位置时，通过 `--mlir-dir` 指定实际存在的目录。文档中的 `/absolute/path/...`、`/path/...`、`your_kernel.py` 等均为示意，需替换为自己的实际路径或文件。
 
 默认安装目录为 `.local/`，不可覆盖已有安装。首次安装需要下载依赖；Python 和传递依赖由 `environments/` 中的锁文件固定。
 
@@ -54,13 +55,20 @@ triton2tpu compile-kernel your_kernel.py \
 triton2tpu compile-model model-package/ --output output/model
 ```
 
-编译已适配的 Triton ResNet18，提供 checkpoint 和静态输入形状：
+编译已适配的 Triton ResNet18：先在仓库根目录下载官方预训练权重，再编译。以下命令可按顺序执行：
 
 ```bash
+mkdir -p assets/weights
+curl -fL https://download.pytorch.org/models/resnet18-f37072fd.pth \
+  -o assets/weights/resnet18-f37072fd.pth
+
 triton2tpu compile-resnet18 \
-  --checkpoint /absolute/path/resnet18-f37072fd.pth \
-  --input-shape 1 3 224 224 --output output/resnet18
+  --checkpoint assets/weights/resnet18-f37072fd.pth \
+  --input-shape 1 3 224 224 \
+  --output output/resnet18-pretrained
 ```
+
+权重约 45 MB，首次下载需要联网。最终文件为 `output/resnet18-pretrained/model.cvimodel`，初始 Top IR 为同目录下的 `model.top_origin.mlir`。编译失败也会保留输出目录；重试时通过 `--output` 指定另一个新目录。
 
 程序加载并折叠权重，按静态形状导出真实 TTIR/图/契约，再生成部署文件。无需图片，不执行 CPU/GPU 推理或 CModel。它采用明确的 ResNet18 导出协议，不是任意 Python/PyTorch-Triton 混合模型的自动捕获器。
 

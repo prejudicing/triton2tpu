@@ -2,16 +2,20 @@
 
 ## 仅编译
 
-完成根目录安装步骤并 source `.local/env.sh` 后：
+完成安装并 source `.local/env.sh` 后，在仓库根目录下载权重并编译：
 
 ```bash
+mkdir -p assets/weights
+curl -fL https://download.pytorch.org/models/resnet18-f37072fd.pth \
+  -o assets/weights/resnet18-f37072fd.pth
+
 triton2tpu compile-resnet18 \
-  --checkpoint /absolute/path/resnet18-f37072fd.pth \
+  --checkpoint assets/weights/resnet18-f37072fd.pth \
   --input-shape 1 3 224 224 \
-  --output output/resnet18
+  --output output/resnet18-pretrained
 ```
 
-输出为 `output/resnet18/model.cvimodel`。此命令只加载参数、折叠 BN、静态导出 TTIR/图/契约，并调用 C++ 编译器和 TPU-MLIR。无需图片，不执行 CPU/GPU 推理或 CModel，不比较数值。
+输出为 `output/resnet18-pretrained/model.cvimodel`。权重下载约 45 MB，需要联网；重复编译需指定新的输出目录。此命令只加载参数、折叠 BN、静态导出 TTIR/图/契约，并调用 C++ 编译器和 TPU-MLIR。无需图片，不执行 CPU/GPU 推理或 CModel，不比较数值。
 
 当前只支持 batch=1、3 通道 FP32 NCHW 输入；默认形状为 1×3×224×224。本分支不携带权重或历史导出包。
 
@@ -23,11 +27,11 @@ python examples/run.py --case resnet18
 
 自动生成受控权重和图片。先编译，再由示例脚本独立执行 CPU/GPU 参考及 Top/Tpu/CModel，比较数值。生成参数只用于检查计算正确性，不代表预训练模型分类准确率。
 
-使用真实预训练参数和图片：
+使用上述下载的预训练参数和自己的图片（将 `/absolute/path/dog.jpg` 替换为实际图片路径）：
 
 ```bash
 python examples/run.py --case resnet18 \
-  --checkpoint /absolute/path/resnet18-f37072fd.pth \
+  --checkpoint assets/weights/resnet18-f37072fd.pth \
   --image /absolute/path/dog.jpg
 ```
 
