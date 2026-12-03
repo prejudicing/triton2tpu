@@ -28,19 +28,16 @@ source /absolute/path/install/env.sh
 
 安装位置必须是新目录，不覆盖已有安装。默认环境和产物位于 `.local/`、`release/build/`、`release/dist/`，均由安装生成并被 Git 忽略；这些目录不会随 clone 出现。
 
-## 编译一个 Triton kernel
-
-激活上述配置后：
+## 构建后直接测试
 
 ```bash
-python examples/add/make_input.py
-triton2tpu compile-kernel compiler/examples/user_kernels.py \
-  --function residual_activation \
-  --invocation compiler/examples/add_relu.json \
-  --data input.npz --output output/add --run
+source .local/env.sh
+python examples/run.py
 ```
 
-最终产物为 `output/add/model.cvimodel`，输出目录同时包含真实 TTIR、Top/Tpu IR、权重、命令日志和执行结果。`--run` 执行 Top/Tpu/CModel；单 kernel API 不知道任意用户计算的参考答案，数值验证还需与独立参考比较。
+自动生成输入，依次完成单 kernel、两 kernel 模型和受控 ResNet18 的真实编译、CModel 执行与数值比较。默认不需要下载权重或图片；合成 ResNet18 只验证正确性，不代表预训练分类精度。所有产物放入新的 `output/examples-<时间>/`。
+
+支持 `--case add|model|resnet18` 选择单项，或提供真实 checkpoint/图片。完整命令、源代码位置和排错方法见 [examples/README.md](examples/README.md)。
 
 ## 编译已有 Triton ResNet18
 

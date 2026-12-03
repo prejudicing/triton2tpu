@@ -28,3 +28,13 @@
 原始日志位于本次本地 clone 和验收工作区。位置记录在本机 `.git/info/clone-acceptance.json`，不进入用户源码或成为运行依赖。旧开发数据已移出工作区，本地位置记录在 `.git/info/development-archive.json`；源码历史保留于 `main`，旧发布保留 `v0.1.0-rc.1`。
 
 上述验证共享本机操作系统、SDK和Driver，不等同于新OS/容器矩阵、真实TPU板端或生产业务验收，也没有新增10,000张全量评测。
+
+## 构建后可直接运行的示例
+
+2026-12-03 补充 `examples/run.py`，使用已安装的rc2包执行，未修改编译器运行代码。默认不下载权重/图片，不读取旧实验或测试fixture中的TTIR。
+
+- 单kernel：独立Add→ReLU源码、1025元素尾块、实际Top/Tpu/CModel；输出与NumPy精确一致。
+- 两kernel模型：从本例源码重新生成两份真实TTIR、契约和连接图；实际CModel输出与NumPy精确一致。
+- ResNet18：固定seed生成受控参数和RGB图片，完整导出、C++编译、GPU/CPU检查点及Top/Tpu/CModel对照通过。参数不是预训练权重，不报告分类准确率。
+
+本地验收命令为 `python examples/run.py --output output/examples-verified`。总报告、逐阶段日志和实际数值结果保存在该被忽略的输出目录；三项全部通过。仍可用 `--checkpoint` 和 `--image` 对用户提供的预训练参数/图片执行相同流程。没有因此重新运行核心198项或全量数据集，原生编译器和安装API未改变。

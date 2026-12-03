@@ -1,5 +1,8 @@
 # 编译已有的 Triton ResNet18
 
+构建后无需下载数据的直接测试：在仓库根目录执行 `python examples/run.py --case resnet18`。它生成受控权重和图片，仅验证编译/数值正确性，不代表分类准确率。以下命令用于真实预训练参数。
+
+
 完成根目录安装步骤并 source `.local/env.sh` 后，显式提供官方兼容 checkpoint 和图片：
 
 ```bash
