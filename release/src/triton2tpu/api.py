@@ -36,7 +36,7 @@ def start(output, kind, backend_python, native_dir):
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     (output/"logs").mkdir()
-    request = dict(kind=kind, backend_python=str(Path(backend_python).resolve()),
+    request = dict(kind=kind, backend_python=str(Path(backend_python).absolute()),
                    compiler=native_tool("triton2tpu-kernel" if kind == "kernel" else "triton2tpu-compile", native_dir))
     report = dict(status="running", kind=kind, steps=[], compiler_sha256=sha(request["compiler"]))
     return output, request, report

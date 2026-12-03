@@ -73,6 +73,7 @@ def main():
         (resnet/filename).write_text(text)
     (package/"build-info.json").write_text(json.dumps(info,indent=2)+"\n")
     run("wheel", ["uv", "build", str(wheel_source), "--wheel", "--out-dir", str(dist), "--offline"])
+    (dist/".gitignore").unlink(missing_ok=True)
     wheel = next(dist.glob("*.whl"))
     with zipfile.ZipFile(wheel) as archive:
         names = archive.namelist()
