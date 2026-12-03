@@ -15,6 +15,3 @@ triton2tpu = "triton2tpu.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.setuptools.package-data]
-triton2tpu = ["build-info.json"]

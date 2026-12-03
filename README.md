@@ -1,83 +1,84 @@
 # Triton2TPU
 
-受限 Triton TTIR → TPU-MLIR Top 编译器，目标为 CV181X BF16。当前发布候选为 **0.1.0rc2**，发布分支为 `release/0.1`。
+将受支持的 Triton 代码编译为 CV181X BF16 `.cvimodel` 的编译工具。
 
-本分支仅包含构建、安装、运行所需的源码、核心测试、示例和说明。01～04 阶段、研究计划、历史报告和本地生成产物不属于本分支；开发历史可查看 `main` 或此前版本标签。
+## 安装
 
-## 从发布分支安装
+当前支持 Ubuntu 24.04 x86_64。系统需要 uv、CMake、Ninja、C++17 编译器和 LLVM/MLIR 20.1.2 SDK；源码导出和 ResNet18 推理需要兼容的 NVIDIA GPU/Driver。
 
 ```bash
 git clone --depth 1 --single-branch --branch release/0.1 <仓库地址> triton2tpu
 cd triton2tpu
-python3 release/setup.py
+python3 install.py
 source .local/env.sh
 triton2tpu --version
 ```
 
-`release/setup.py` 从当前 clone 构建三个 C++ 工具、运行原生测试、构建 wheel、按两个锁定 profile 安装独立 Python 环境。无需原开发目录、旧实验导出包或预先存在的 `release/dist/`。
+安装自动构建原生工具、创建两个固定依赖环境并安装 Python 包。构建文件、环境与日志只生成到安装目录，不属于源码交付内容。
 
-**系统前提**：当前验证平台为 Ubuntu 24.04 x86_64；需要 uv、CMake、Ninja、C++17 编译器和 LLVM/MLIR **20.1.2 SDK**（默认 `/usr/lib/llvm-20/lib/cmake/mlir`）。GPU 源码导出/ResNet18 验证还需要兼容的 NVIDIA Driver/GPU。首次安装需要下载依赖，uv 会按锁文件校验，不把系统组件或权重隐式打进包。
-
-可指定安装位置和 SDK；已有下载缓存时可离线：
+可指定新的安装目录和 SDK 路径；已有下载缓存时可离线安装：
 
 ```bash
-python3 release/setup.py --prefix /absolute/path/install \
+python3 install.py --prefix /absolute/path/install \
   --mlir-dir /absolute/path/llvm/lib/cmake/mlir --offline
 source /absolute/path/install/env.sh
 ```
 
-安装位置必须是新目录，不覆盖已有安装。默认环境和产物位于 `.local/`、`release/build/`、`release/dist/`，均由安装生成并被 Git 忽略；这些目录不会随 clone 出现。
+默认安装目录为 `.local/`，不可覆盖已有安装。首次安装需要下载依赖；Python 和传递依赖由 `environments/` 中的锁文件固定。
 
-## 构建后直接测试
+## 直接运行示例
 
 ```bash
-source .local/env.sh
 python examples/run.py
 ```
 
-自动生成输入，依次完成单 kernel、两 kernel 模型和受控 ResNet18 的真实编译、CModel 执行与数值比较。默认不需要下载权重或图片；合成 ResNet18 只验证正确性，不代表预训练分类精度。所有产物放入新的 `output/examples-<时间>/`。
+自动生成数据，依次运行单 kernel、两 kernel 模型及受控 ResNet18 的编译和 CModel 数值比较。无需额外下载权重或图片。输出位于 `output/examples-<时间>/`。
 
-支持 `--case add|model|resnet18` 选择单项，或提供真实 checkpoint/图片。完整命令、源代码位置和排错方法见 [examples/README.md](examples/README.md)。
+默认 ResNet18 使用合成参数，只验证计算正确性，不代表预训练模型的分类准确率。可以用 `--case add|model|resnet18` 选择单项；真实权重/图片使用方式见 [examples/README.md](examples/README.md)。
 
-## 编译已有 Triton ResNet18
+## 编译自己的 kernel
+
+```bash
+triton2tpu compile-kernel your_kernel.py \
+  --function your_function --invocation invocation.json \
+  --data inputs.npz --output output/my-kernel --run
+```
+
+调用描述指定指针角色、静态形状、constexpr、grid/block及布局/别名约定。输出目录必须为新目录，最终文件为 `output/my-kernel/model.cvimodel`。`--run` 同时运行官方参考和 CModel；任意用户计算的正确性还需对照独立参考。
+
+## 编译模型
+
+已有显式模型包：
+
+```bash
+triton2tpu compile-model model-package/ \
+  --data inputs.npz --output output/model --run
+```
+
+已有 Triton ResNet18，显式提供 checkpoint 和图片：
 
 ```bash
 triton2tpu compile-resnet18 \
   --checkpoint /absolute/path/resnet18-f37072fd.pth \
-  --image /absolute/path/dog.jpg \
-  --output output/resnet18 --run
+  --image /absolute/path/dog.jpg --output output/resnet18 --run
 ```
 
-原始 checkpoint、图片由用户提供，不需要先手工生成 TTIR、图、契约和折叠权重。[ResNet18 示例](examples/resnet18/README.md)说明各实现位置。当前仍使用显式拓扑和导出协议，不是任意 Python 程序或 PyTorch/Triton 混合模型自动捕获。
+程序重新准备输入和折叠权重、导出真实 TTIR/图/契约，再生成部署文件。它采用明确的 ResNet18 导出协议，不是任意 Python/PyTorch-Triton 混合模型的自动捕获器。
 
-## 目录
+## 内容
 
 ```text
-compiler/                 # C++/MLIR 源码、工具、198 项语义回归及真实 fixture
-release/src/triton2tpu/    # 唯一 Python 包源码，包括已适配 ResNet18 实现
-release/environments/     # GPU / backend 的固定依赖和锁文件
-release/setup.py          # 从 clone 构建安装
-release/build.py          # 构建 wheel、原生工具包、源码包及校验和
-release/accept.py         # 独立目录/新环境验收
-examples/                 # 用户使用示例，不含模型权重/数据集
-docs/                    # 支持边界、依赖与发布规则
+install.py        # 用户安装入口
+src/triton2tpu/   # 编译驱动、后端调用和已适配模型实现
+compiler/         # 构建所需的 C++/MLIR 实现
+environments/     # 固定依赖配置
+examples/         # 可直接运行的用户示例
+docs/             # 支持范围和接口说明
+pyproject.toml    # Python 包定义
 ```
 
-- [支持清单与限制](docs/SUPPORT.md)
-- [构建、依赖与 Python API](release/README.md)
-- [原生工具说明](compiler/README.md)
-- [发布分支 clone 验收](docs/VERIFICATION.md)
+- [支持范围](docs/SUPPORT.md)
+- [命令和 Python API](docs/USAGE.md)
+- [示例](examples/README.md)
 
-## 验证与版本边界
-
-```bash
-python3 release/test_api.py
-python3 release/build.py
-python3 release/accept.py --dist release/dist \
-  --checkpoint /absolute/path/resnet18-f37072fd.pth \
-  --image /absolute/path/dog.jpg
-```
-
-上游版本固定：GPU Python 3.11.17 / Triton 3.9.0 / torch 2.15.0，后端 Python 3.10.22 / TPU-MLIR 1.30.2 / CPU torch 2.10.0+cpu。两环境通过进程边界隔离。
-
-本项目为已定义语义子集的发布候选；CModel 通过不替代真实 TPU 板端和生产业务验收。尚未选择公开再分发许可证；本地整理和验收不自动授权公开上传。
+当前是受限语义子集的工具，不保证任意 Triton 程序可编译。CModel 执行不替代真实板端及业务数据验证。项目尚未选择公开再分发许可证。

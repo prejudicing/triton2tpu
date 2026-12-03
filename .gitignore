@@ -10,8 +10,6 @@ __pycache__/
 **/results/
 **/assets/
 **/datasets/
-/release/dist/
-/release/validation/
 /output/
 *.cubin
 *.cvimodel

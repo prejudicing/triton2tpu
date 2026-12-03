@@ -1,6 +1,6 @@
 # 构建后直接测试
 
-在仓库根目录完成 `python3 release/setup.py` 并加载安装配置后：
+在仓库根目录完成 `python3 install.py` 并加载安装配置后：
 
 ```bash
 source .local/env.sh
