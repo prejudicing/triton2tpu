@@ -1,0 +1,37 @@
+[
+  {
+    "source": "03-ttir-to-cmodel/conv_kernels.py",
+    "copy": "triton_conv_kernels.py",
+    "source_sha256": "9285fe602b6a890754a02e6495623a59a316c96a8bdf4eeaac126e5599eac8d4",
+    "copy_sha256": "9285fe602b6a890754a02e6495623a59a316c96a8bdf4eeaac126e5599eac8d4",
+    "changes": "none"
+  },
+  {
+    "source": "03-ttir-to-cmodel/head_kernels.py",
+    "copy": "triton_head_kernels.py",
+    "source_sha256": "4d0144b5c15cf4f72847110d5d355dc577421efffac834ae54e2af6c87718d20",
+    "copy_sha256": "4d0144b5c15cf4f72847110d5d355dc577421efffac834ae54e2af6c87718d20",
+    "changes": "none"
+  },
+  {
+    "source": "03-ttir-to-cmodel/kernels.py",
+    "copy": "triton_pointwise_kernels.py",
+    "source_sha256": "1407921e9bf4ea32ab4e50db1e178a869338070439dd4669d924b65c2b0fa75f",
+    "copy_sha256": "1407921e9bf4ea32ab4e50db1e178a869338070439dd4669d924b65c2b0fa75f",
+    "changes": "none"
+  },
+  {
+    "source": "03-ttir-to-cmodel/run_resnet18.py",
+    "copy": "triton_topology.py",
+    "source_sha256": "72981d9870fd6b1df6d0c039a9e0418c69acaa358cb22389e23cd6a7ab8fd38d",
+    "changes": "Extract topology() verbatim; add module docstring",
+    "copy_sha256": "2380a9888f2e489455a43bb09463b5eba4234466d0cc0af3fdd4dbff24e5e3b3"
+  },
+  {
+    "source": "04-resnet18-validation/triton_model.py",
+    "copy": "triton_model.py",
+    "source_sha256": "8405f7824064a0384a96e7495e0abf2e3994f03f1a5fdb620c956375c1348517",
+    "changes": "Retain original GPU computation order; use local launch contracts and export candidate graph only; remove legacy Python adapter imports; native C++ proves semantics",
+    "copy_sha256": "7e94bb73c11db7fae8e03396a271bcf13c1dfd08f8996c75e7906b02b9465ba6"
+  }
+]

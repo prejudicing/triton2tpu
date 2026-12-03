@@ -1,0 +1,30 @@
+{
+  "kernels": [
+    {
+      "file": "pointwise/layers/sum/kernel.ttir",
+      "source": "03-ttir-to-cmodel/results/verified/add-n1025/kernel.ttir",
+      "sha256": "c4f0014fe29e981ca428544b80f06199a929d6672091494fbfd047c74fb39e24"
+    },
+    {
+      "file": "pointwise/layers/activation/kernel.ttir",
+      "source": "03-ttir-to-cmodel/results/verified/relu-n1025/kernel.ttir",
+      "sha256": "ee0bf3014bc93165e68b3e66017e905252f8e8dd3b78c40ef09353be177aa862"
+    },
+    {
+      "file": "head/layers/avg/kernel.ttir",
+      "source": "03-ttir-to-cmodel/results/head-final/head-real/pool/kernel.ttir",
+      "sha256": "26b53f3f307225d475c37c3927f3c9b34e7703a629121dda377a732eef0befdd"
+    },
+    {
+      "file": "head/layers/fcA/kernel.ttir",
+      "source": "03-ttir-to-cmodel/results/head-final/head-real/fc/kernel.ttir",
+      "sha256": "8ce1919e8b79e7ef04109c0f89dc94453dcdc1514df5340a5afbebfc3f240ded"
+    },
+    {
+      "file": "head/layers/fcB/kernel.ttir",
+      "source": "03-ttir-to-cmodel/results/head-final/head-real/fc/kernel.ttir",
+      "sha256": "8ce1919e8b79e7ef04109c0f89dc94453dcdc1514df5340a5afbebfc3f240ded"
+    }
+  ],
+  "contracts": "Test graph bindings explicitly attached to unchanged real TTIR; view is a host contract, not a kernel"
+}

@@ -1,0 +1,98 @@
+{
+  "nodes": [
+    {
+      "name": "X",
+      "op": "input",
+      "shape": [
+        1,
+        512,
+        7,
+        7
+      ]
+    },
+    {
+      "name": "avg",
+      "op": "AvgPool",
+      "inputs": [
+        "X"
+      ],
+      "shape": [
+        1,
+        512,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "flat",
+      "op": "Reshape",
+      "inputs": [
+        "avg"
+      ],
+      "shape": [
+        1,
+        512
+      ]
+    },
+    {
+      "name": "WA",
+      "op": "weight",
+      "shape": [
+        1000,
+        512
+      ]
+    },
+    {
+      "name": "BA",
+      "op": "weight",
+      "shape": [
+        1000
+      ]
+    },
+    {
+      "name": "fcA",
+      "op": "MatMul",
+      "inputs": [
+        "flat",
+        "WA",
+        "BA"
+      ],
+      "shape": [
+        1,
+        1000
+      ]
+    },
+    {
+      "name": "WB",
+      "op": "weight",
+      "shape": [
+        1000,
+        512
+      ]
+    },
+    {
+      "name": "BB",
+      "op": "weight",
+      "shape": [
+        1000
+      ]
+    },
+    {
+      "name": "fcB",
+      "op": "MatMul",
+      "inputs": [
+        "flat",
+        "WB",
+        "BB"
+      ],
+      "shape": [
+        1,
+        1000
+      ]
+    }
+  ],
+  "outputs": [
+    "fcA",
+    "fcB"
+  ]
+}

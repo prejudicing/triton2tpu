@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "device": "cpu",
+  "dtype": "float32",
+  "torch": "2.10.0+cpu",
+  "torchvision": "0.25.0+cpu",
+  "parameter_count": 11689512,
+  "checkpoint_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+  "samples": [
+    {
+      "image": "hub-dog",
+      "input_shape": [
+        1,
+        3,
+        224,
+        224
+      ],
+      "output_shape": [
+        1,
+        1000
+      ],
+      "official_exact_equal": true,
+      "saved_baseline_exact_equal": true,
+      "top1": 258
+    },
+    {
+      "image": "vision-dog1",
+      "input_shape": [
+        1,
+        3,
+        224,
+        224
+      ],
+      "output_shape": [
+        1,
+        1000
+      ],
+      "official_exact_equal": true,
+      "saved_baseline_exact_equal": true,
+      "top1": 263
+    },
+    {
+      "image": "vision-dog2",
+      "input_shape": [
+        1,
+        3,
+        224,
+        224
+      ],
+      "output_shape": [
+        1,
+        1000
+      ],
+      "official_exact_equal": true,
+      "saved_baseline_exact_equal": true,
+      "top1": 235
+    }
+  ]
+}
