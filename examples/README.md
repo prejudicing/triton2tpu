@@ -7,13 +7,13 @@ source .local/env.sh
 python examples/run.py
 ```
 
-默认依次运行三项，生成的数据、真实 IR、模型、日志和数值报告全部放入新目录 `output/examples-<时间>/`。不需要旧实验目录、存好的 TTIR 或额外下载测试数据。需要已有构建所要求的 NVIDIA GPU、SDK 和后端依赖。
+默认依次运行三项，生成的数据、真实 IR、模型、日志和数值报告全部放入新目录 `output/examples-<时间>/`。不需要旧实验目录、存好的 TTIR 或额外下载测试数据。完整示例验证需要 NVIDIA GPU、SDK 和后端依赖；编译接口本身不执行推理。
 
 | 示例 | 测试内容 | 通过条件 |
 | --- | --- | --- |
 | `add` | 自写 Add→ReLU kernel，带尾块1025元素，输出指针在第一位 | 源码编译、Top/Tpu/CModel执行；CModel与独立NumPy精确一致 |
 | `model` | 从两段真实 Triton 源码重新导出 Add→ReLU 模型包 | C++ 串联与目标执行通过；CModel与NumPy精确一致 |
-| `resnet18` | 生成确定的受控checkpoint/图片，从源码导出并编译完整模型 | GPU/CPU检查点、Top/Tpu/CModel按包内既定精度规则通过 |
+| `resnet18` | 生成确定的受控checkpoint/图片，从源码导出并编译完整模型 | 独立脚本检查 GPU/CPU检查点、Top/Tpu/CModel，按示例精度规则通过 |
 
 **默认 ResNet18 权重是生成的受控参数，不是预训练权重；图片是生成的 RGB 图样。** 它验证编译和数值正确性，不验证 ImageNet 分类准确率。模型没有读取旧产物或用参考结果替代实际计算。
 
@@ -41,15 +41,15 @@ python examples/run.py --case resnet18 \
   --image /absolute/path/dog1.jpg /absolute/path/dog2.jpg
 ```
 
-用户提供兼容 checkpoint 和图片；程序重新准备原始 BN CPU 参考、折叠参数、GPU 导出与目标编译，不依赖本机任何开发数据。未自动联网或下载模型。
+用户提供兼容 checkpoint 和图片；程序先调用纯编译接口，再独立准备原始 BN CPU 参考、GPU 参考与目标执行，不依赖本机任何开发数据。未自动联网或下载模型。
 
 ## 输出与排错
 
 - 总入口：`report.json`，包含真实命令、退出码和总状态。
 - 每步日志：输出根目录的 `*.log`。
-- `add/` 和 `model/`：最终 `model.cvimodel`、各阶段 IR/输出；`example-check.json` 为实际 CModel 数值比较。
+- `add/` 和 `model/`：最终 `model.cvimodel`、各阶段 IR/输出；`validation/` 保存独立执行结果，`validation/example-check.json` 为实际 CModel 数值比较。
 - `model-package/`：本次真实导出的 `graph.json`、`layers/*/kernel.ttir` 和契约。
-- `resnet18/`：最终部署包，`preparation.json`、`frontend.json`、`backend-report.json` 和逐图片输出/比较。
+- `resnet18/`：编译产物和编译报告。`resnet18-validation/`：参考计算、逐图片结果及数值验证报告。
 - 任一步失败即以非零状态退出，并保留失败日志和已完成步骤，不静默回退。
 
 ## 对照阅读

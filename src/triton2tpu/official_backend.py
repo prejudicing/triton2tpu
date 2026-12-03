@@ -1,7 +1,6 @@
 """Shared official tool invocations; no TTIR analysis or Top construction."""
 import importlib.util
 from pathlib import Path
-import sys
 
 
 class OfficialBackend:
@@ -18,10 +17,3 @@ class OfficialBackend:
              '--dev-parallel','--weight-reorder','--subnet-divide=dynamic=false','--op-reorder','--topo-sort',
              '--layer-group=opt=2','--core-parallel','--after-layergroup-weight-reorder','--address-assign','-o','model.final.mlir'])
         run('codegen',[self.opt,'model.final.mlir','--codegen=model_file=model.cvimodel model_version=latest','-o','/dev/null'])
-
-    def inference_command(self,stage):
-        models={'top':'model.top.mlir','tpu':'model.tpu.mlir','cmodel':'model.cvimodel'}
-        bootstrap=("import os,runpy,sys; safe=os.environ['LD_LIBRARY_PATH']; import tpu_mlir; "
-                   "os.environ['LD_LIBRARY_PATH']=safe; sys.argv=sys.argv[1:]; runpy.run_path(sys.argv[0],run_name='__main__')")
-        return [sys.executable,'-c',bootstrap,str(self.toolkit/'python/tools/model_runner.py'),
-                '--input','inputs.npz','--model',models[stage],'--output',stage+'.npz']

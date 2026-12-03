@@ -69,7 +69,7 @@ def load_source(path):
     return module
 
 
-def compile_kernel(source, function, invocation, output, *, backend_python, native_dir=None, data=None, run_model=False, cuda_arch=86):
+def compile_kernel(source, function, invocation, output, *, backend_python, native_dir=None, weights=None, cuda_arch=86):
     """Compile one supported JIT function; return its .cvimodel path."""
     import triton
     from triton.compiler import ASTSource
@@ -95,13 +95,13 @@ def compile_kernel(source, function, invocation, output, *, backend_python, nati
         (out/"kernel.ttir").write_text(compiled.asm["ttir"])
         run(out, report, "native", [request["compiler"], "kernel.ttir", "--invocation", "invocation.json",
                                    "-o", "model.top_origin.mlir", "--report", "native-report.json"])
-        if data is not None:
-            shutil.copy2(data, out/"data.npz")
-        request.update(run=run_model, data=data is not None)
+        if weights is not None:
+            shutil.copy2(weights, out/"constants.npz")
+        request.update(weights=weights is not None)
         write_json(out/"request.json", request)
         worker(out, request, report, "backend")
         report.update(status="passed", source_sha256=sha(source), triton=importlib.metadata.version("triton"),
-                      model_sha256=sha(out/"model.cvimodel"), cmodel_executed=run_model)
+                      model_sha256=sha(out/"model.cvimodel"))
     except Exception as error:
         report.update(status="failed", error=str(error))
         raise
@@ -110,7 +110,7 @@ def compile_kernel(source, function, invocation, output, *, backend_python, nati
     return out/"model.cvimodel"
 
 
-def compile_model(source, output, *, backend_python, native_dir=None, outputs=None, data=None, run_model=False):
+def compile_model(source, output, *, backend_python, native_dir=None, outputs=None):
     """Compile an explicit graph/TTIR/contract/weights model package."""
     out, request, report = start(output, "model", backend_python, native_dir)
     try:
@@ -118,13 +118,11 @@ def compile_model(source, output, *, backend_python, native_dir=None, outputs=No
         shutil.copy2(source/"graph.json", out/"graph.json")
         shutil.copytree(source/"layers", out/"layers")
         shutil.copy2(source/"weights.npz", out/"weights.source.npz")
-        if data is not None:
-            shutil.copy2(data, out/"inputs.npz")
         graph = json.loads((out/"graph.json").read_text())
-        request.update(outputs=outputs or graph["outputs"], run=run_model)
+        request.update(outputs=outputs or graph["outputs"])
         write_json(out/"request.json", request)
         worker(out, request, report, "backend")
-        report.update(status="passed", model_sha256=sha(out/"model.cvimodel"), cmodel_executed=run_model)
+        report.update(status="passed", model_sha256=sha(out/"model.cvimodel"))
     except Exception as error:
         report.update(status="failed", error=str(error))
         raise
@@ -133,40 +131,22 @@ def compile_model(source, output, *, backend_python, native_dir=None, outputs=No
     return out/"model.cvimodel"
 
 
-def compile_resnet18(checkpoint, images, output, *, backend_python, native_dir=None, source=None, class_name="TritonResNet18", run_model=False):
-    """Compile the explicit ResNet18 export protocol; not arbitrary Python capture."""
-    import numpy as np
-    import torch
+def compile_resnet18(checkpoint, output, *, backend_python, native_dir=None,
+                     input_shape=(1, 3, 224, 224), source=None, class_name="TritonResNet18", cuda_arch=86):
+    """Export and compile ResNet18 without executing the model or reference inference."""
     out, request, report = start(output, "resnet18", backend_python, native_dir)
     try:
-        request.update(checkpoint=str(Path(checkpoint).resolve()), images=[str(Path(p).resolve()) for p in images],
-                       outputs=["logits"], run=run_model)
+        request.update(checkpoint=str(Path(checkpoint).resolve()), outputs=["logits"], input_shape=list(input_shape))
         write_json(out/"request.json", request)
-        worker(out, request, report, "resnet_worker", "prepare")
+        worker(out, request, report, "resnet_worker")
         if source is None:
             from ._resnet.triton_model import TritonResNet18
             factory = TritonResNet18
         else:
             factory = getattr(load_source(source), class_name)
-        network = factory(dict(np.load(out/"weights.npz")))
-        preparation = json.loads((out/"preparation.json").read_text())
-        policy = json.loads((out/"policy.json").read_text())
-        report["gpu_samples"] = []
-        for index, sample in enumerate(preparation["samples"]):
-            case = out/"samples"/sample["name"]
-            x = torch.from_numpy(np.load(case/"inputs.npz")["X"]).cuda()
-            values = network(x, export=out if index == 0 else None)
-            actual = {name: value.cpu().numpy() for name, value in values.items()}
-            np.savez_compressed(case/"gpu.npz", **actual)
-            reference = np.load(case/"cpu.npz")
-            for name in reference.files:
-                assert actual[name].shape == reference[name].shape
-                np.testing.assert_allclose(actual[name], reference[name], **policy["gpu_vs_cpu"])
-            report["gpu_samples"].append(dict(name=sample["name"], checkpoints=len(reference.files)))
-        del network, values
-        torch.cuda.empty_cache()
-        worker(out, request, report, "resnet_worker", "build")
-        report.update(status="passed", model_sha256=sha(out/"model.cvimodel"), cmodel_executed=run_model)
+        factory.export(out, input_shape=input_shape, cuda_arch=cuda_arch)
+        worker(out, request, report, "backend")
+        report.update(status="passed", model_sha256=sha(out/"model.cvimodel"))
     except Exception as error:
         report.update(status="failed", error=str(error))
         raise

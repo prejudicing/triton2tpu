@@ -4,7 +4,7 @@
 
 ## 安装
 
-当前支持 Ubuntu 24.04 x86_64。系统需要 uv、CMake、Ninja、C++17 编译器和 LLVM/MLIR 20.1.2 SDK；源码导出和 ResNet18 推理需要兼容的 NVIDIA GPU/Driver。
+当前支持 Ubuntu 24.04 x86_64。系统需要 uv、CMake、Ninja、C++17 编译器和 LLVM/MLIR 20.1.2 SDK；编译采用显式 Triton 静态目标，不执行 GPU kernel；示例中的 GPU 参考推理需要兼容的 NVIDIA GPU/Driver。
 
 ```bash
 git clone --depth 1 --single-branch --branch release/0.1 <仓库地址> triton2tpu
@@ -32,7 +32,7 @@ source /absolute/path/install/env.sh
 python examples/run.py
 ```
 
-自动生成数据，依次运行单 kernel、两 kernel 模型及受控 ResNet18 的编译和 CModel 数值比较。无需额外下载权重或图片。输出位于 `output/examples-<时间>/`。
+示例脚本自动生成数据，依次调用编译器生成单 kernel、两 kernel 模型及受控 ResNet18，再独立执行参考推理和 CModel 数值比较。验证由 `examples/` 承担，与编译接口分离。无需额外下载权重或图片。输出位于 `output/examples-<时间>/`。
 
 默认 ResNet18 使用合成参数，只验证计算正确性，不代表预训练模型的分类准确率。可以用 `--case add|model|resnet18` 选择单项；真实权重/图片使用方式见 [examples/README.md](examples/README.md)。
 
@@ -41,29 +41,28 @@ python examples/run.py
 ```bash
 triton2tpu compile-kernel your_kernel.py \
   --function your_function --invocation invocation.json \
-  --data inputs.npz --output output/my-kernel --run
+  --output output/my-kernel
 ```
 
-调用描述指定指针角色、静态形状、constexpr、grid/block及布局/别名约定。输出目录必须为新目录，最终文件为 `output/my-kernel/model.cvimodel`。`--run` 同时运行官方参考和 CModel；任意用户计算的正确性还需对照独立参考。
+调用描述指定指针角色、静态形状、constexpr、grid/block及布局/别名约定。输出目录必须为新目录，最终文件为 `output/my-kernel/model.cvimodel`。编译命令只生成部署文件，不执行参考推理、CModel 或数值比较。存在冻结常量时用 `--weights constants.npz` 提供，普通运行时输入无需提供。
 
 ## 编译模型
 
 已有显式模型包：
 
 ```bash
-triton2tpu compile-model model-package/ \
-  --data inputs.npz --output output/model --run
+triton2tpu compile-model model-package/ --output output/model
 ```
 
-已有 Triton ResNet18，显式提供 checkpoint 和图片：
+编译已适配的 Triton ResNet18，提供 checkpoint 和静态输入形状：
 
 ```bash
 triton2tpu compile-resnet18 \
   --checkpoint /absolute/path/resnet18-f37072fd.pth \
-  --image /absolute/path/dog.jpg --output output/resnet18 --run
+  --input-shape 1 3 224 224 --output output/resnet18
 ```
 
-程序重新准备输入和折叠权重、导出真实 TTIR/图/契约，再生成部署文件。它采用明确的 ResNet18 导出协议，不是任意 Python/PyTorch-Triton 混合模型的自动捕获器。
+程序加载并折叠权重，按静态形状导出真实 TTIR/图/契约，再生成部署文件。无需图片，不执行 CPU/GPU 推理或 CModel。它采用明确的 ResNet18 导出协议，不是任意 Python/PyTorch-Triton 混合模型的自动捕获器。
 
 ## 内容
 

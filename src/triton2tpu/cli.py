@@ -15,31 +15,31 @@ def main():
         p.add_argument("--output", type=Path, required=True)
         p.add_argument("--backend-python", type=Path, default=os.environ.get("TRITON2TPU_BACKEND_PYTHON"))
         p.add_argument("--native-dir", type=Path, default=os.environ.get("TRITON2TPU_NATIVE_DIR"))
-        p.add_argument("--run", action="store_true")
         if kind == "compile-kernel":
             p.add_argument("source", type=Path)
             p.add_argument("--function", required=True)
             p.add_argument("--invocation", type=Path, required=True)
-            p.add_argument("--data", type=Path)
+            p.add_argument("--weights", type=Path, help="Frozen constant parameters as NPZ; runtime inputs are not required")
             p.add_argument("--cuda-arch", type=int, default=86)
         elif kind == "compile-model":
             p.add_argument("source", type=Path)
             p.add_argument("--outputs", nargs="+")
-            p.add_argument("--data", type=Path)
         else:
             p.add_argument("--checkpoint", type=Path, required=True)
-            p.add_argument("--image", nargs="+", type=Path, required=True)
+            p.add_argument("--input-shape", type=int, nargs=4, default=[1, 3, 224, 224], metavar=("N", "C", "H", "W"))
+            p.add_argument("--cuda-arch", type=int, default=86)
             p.add_argument("--source", type=Path)
             p.add_argument("--class-name", default="TritonResNet18")
     args = parser.parse_args()
     if args.backend_python is None:
         parser.error("set --backend-python or TRITON2TPU_BACKEND_PYTHON to the isolated backend interpreter")
-    common = dict(backend_python=args.backend_python, native_dir=args.native_dir, run_model=args.run)
+    common = dict(backend_python=args.backend_python, native_dir=args.native_dir)
     if args.command == "compile-kernel":
         result = compile_kernel(args.source, args.function, args.invocation, args.output,
-                                data=args.data, cuda_arch=args.cuda_arch, **common)
+                                weights=args.weights, cuda_arch=args.cuda_arch, **common)
     elif args.command == "compile-model":
-        result = compile_model(args.source, args.output, outputs=args.outputs, data=args.data, **common)
+        result = compile_model(args.source, args.output, outputs=args.outputs, **common)
     else:
-        result = compile_resnet18(args.checkpoint, args.image, args.output, source=args.source, class_name=args.class_name, **common)
+        result = compile_resnet18(args.checkpoint, args.output, input_shape=args.input_shape, cuda_arch=args.cuda_arch,
+                                  source=args.source, class_name=args.class_name, **common)
     print(result)

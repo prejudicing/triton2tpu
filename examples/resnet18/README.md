@@ -1,19 +1,40 @@
-# 编译已有的 Triton ResNet18
+# Triton ResNet18
 
-构建后无需下载数据的直接测试：在仓库根目录执行 `python examples/run.py --case resnet18`。它生成受控权重和图片，仅验证编译/数值正确性，不代表分类准确率。以下命令用于真实预训练参数。
+## 仅编译
 
-
-完成根目录安装步骤并 source `.local/env.sh` 后，显式提供官方兼容 checkpoint 和图片：
+完成根目录安装步骤并 source `.local/env.sh` 后：
 
 ```bash
 triton2tpu compile-resnet18 \
   --checkpoint /absolute/path/resnet18-f37072fd.pth \
-  --image /absolute/path/dog.jpg \
-  --output output/resnet18 --run
+  --input-shape 1 3 224 224 \
+  --output output/resnet18
 ```
 
-本分支不携带权重、图片或历史导出包。程序从原始 checkpoint 和图片重新准备输入、折叠 BN，运行真实 Triton 模型导出 TTIR/图/契约，再由 C++ 和官方后端生成 `output/resnet18/model.cvimodel`。
+输出为 `output/resnet18/model.cvimodel`。此命令只加载参数、折叠 BN、静态导出 TTIR/图/契约，并调用 C++ 编译器和 TPU-MLIR。无需图片，不执行 CPU/GPU 推理或 CModel，不比较数值。
 
-实现可直接阅读：[PyTorch 参考](../../src/triton2tpu/_resnet/model.py)、[Triton 网络执行/导出](../../src/triton2tpu/_resnet/triton_model.py)、[网络连接](../../src/triton2tpu/_resnet/triton_topology.py)、[卷积](../../src/triton2tpu/_resnet/triton_conv_kernels.py)、[池化/FC](../../src/triton2tpu/_resnet/triton_head_kernels.py)。这些现在是正式包源码，构建不再从其它目录复制、替换 import。
+当前只支持 batch=1、3 通道 FP32 NCHW 输入；默认形状为 1×3×224×224。本分支不携带权重或历史导出包。
 
-这是本例的显式 topology/export 协议，不是任意 Python 模型捕获。`--source` / `--class-name` 可提供遵循相同协议的模型，CPU 参考和权重准备仍针对标准 ResNet18。
+## 独立示例验证
+
+```bash
+python examples/run.py --case resnet18
+```
+
+自动生成受控权重和图片。先编译，再由示例脚本独立执行 CPU/GPU 参考及 Top/Tpu/CModel，比较数值。生成参数只用于检查计算正确性，不代表预训练模型分类准确率。
+
+使用真实预训练参数和图片：
+
+```bash
+python examples/run.py --case resnet18 \
+  --checkpoint /absolute/path/resnet18-f37072fd.pth \
+  --image /absolute/path/dog.jpg
+```
+
+编译产物在输出目录的 `resnet18/`，参考结果及验证报告在独立的 `resnet18-validation/`。`verify.py` 承担 CPU 参考和目标执行，`gpu_reference.py` 承担 GPU 参考，两者均不属于编译入口。
+
+## 实现
+
+[PyTorch 参考](../../src/triton2tpu/_resnet/model.py)、[Triton 网络执行/静态导出](../../src/triton2tpu/_resnet/triton_model.py)、[网络连接](../../src/triton2tpu/_resnet/triton_topology.py)、[卷积](../../src/triton2tpu/_resnet/triton_conv_kernels.py)、[池化/FC](../../src/triton2tpu/_resnet/triton_head_kernels.py)。
+
+这是显式 topology/export 协议，不是任意 Python 模型捕获。`--source` / `--class-name` 可提供实现 `export(directory, input_shape=..., cuda_arch=...)` 的类；权重准备仍针对标准 ResNet18。

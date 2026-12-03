@@ -33,27 +33,37 @@ def main():
         p.check_returncode()
     def compile(kind,arguments,target):
         run(kind,[sys.executable,'-I','-m','triton2tpu',kind,*arguments,'--output',target,
-                  '--backend-python',args.backend_python,'--native-dir',args.native_dir,'--run'])
+                  '--backend-python',args.backend_python,'--native-dir',args.native_dir])
     try:
         if args.case in ('all','add','model'):
             run('prepare-add',[args.backend_python,'-I',EXAMPLES/'prepare.py','add','--output',out/'inputs'])
         if args.case in ('all','add'):
-            compile('compile-kernel',[EXAMPLES/'add/kernel.py','--function','add_relu','--invocation',EXAMPLES/'add/invocation.json',
-                    '--data',out/'inputs/kernel-input.npz'],out/'add')
+            compile('compile-kernel',[EXAMPLES/'add/kernel.py','--function','add_relu','--invocation',EXAMPLES/'add/invocation.json'],out/'add')
+            run('run-add',[args.backend_python,'-I',EXAMPLES/'verify.py','--model-dir',out/'add',
+                           '--input',out/'inputs/kernel-input.npz'])
             run('check-add',[args.backend_python,'-I',EXAMPLES/'check.py','--expected',out/'inputs/expected.npy',
-                           '--actual',out/'add/cmodel.logical.npz','--key','destination'])
+                           '--actual',out/'add/validation/cmodel.logical.npz','--key','destination'])
         if args.case in ('all','model'):
             run('export-model',[sys.executable,'-I',EXAMPLES/'model/export.py','--output',out/'model-package'])
-            compile('compile-model',[out/'model-package','--data',out/'inputs/model-input.npz'],out/'model')
+            compile('compile-model',[out/'model-package'],out/'model')
+            run('run-model',[args.backend_python,'-I',EXAMPLES/'verify.py','--model-dir',out/'model',
+                             '--input',out/'inputs/model-input.npz'])
             run('check-model',[args.backend_python,'-I',EXAMPLES/'check.py','--expected',out/'inputs/expected.npy',
-                             '--actual',out/'model/cmodel.logical.npz','--key','activation'])
+                             '--actual',out/'model/validation/cmodel.logical.npz','--key','activation'])
         if args.case in ('all','resnet18'):
             if args.checkpoint:
                 checkpoint=args.checkpoint.resolve();images=[p.resolve() for p in args.image]
             else:
                 run('prepare-resnet18',[args.backend_python,'-I',EXAMPLES/'prepare.py','resnet18','--output',out/'resnet-inputs'])
                 checkpoint=out/'resnet-inputs/synthetic-resnet18.pth';images=[out/'resnet-inputs/synthetic.png']
-            compile('compile-resnet18',['--checkpoint',checkpoint,'--image',*images],out/'resnet18')
+            compile('compile-resnet18',['--checkpoint',checkpoint],out/'resnet18')
+            validation=out/'resnet18-validation'
+            run('prepare-reference',[args.backend_python,'-I',EXAMPLES/'resnet18/verify.py','prepare',
+                                    '--model-dir',out/'resnet18','--directory',validation,
+                                    '--checkpoint',checkpoint,'--image',*images])
+            run('gpu-reference',[sys.executable,'-I',EXAMPLES/'resnet18/gpu_reference.py','--directory',validation])
+            run('verify-resnet18',[args.backend_python,'-I',EXAMPLES/'resnet18/verify.py','verify',
+                                  '--model-dir',out/'resnet18','--directory',validation])
         report['status']='passed'
     except Exception as error:
         report.update(status='failed',error=str(error));raise

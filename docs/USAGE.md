@@ -6,9 +6,9 @@
 
 - `triton2tpu compile-kernel`：编译一个受支持的 JIT 函数。
 - `triton2tpu compile-model`：编译已有的显式 TTIR 模型包。
-- `triton2tpu compile-resnet18`：从原始 checkpoint/图片准备并编译已适配的 Triton ResNet18。
+- `triton2tpu compile-resnet18`：从 checkpoint 和静态输入形状编译已适配的 Triton ResNet18。
 
-使用 `triton2tpu <命令> --help` 查看参数。三个命令均支持 `--output`、`--run`、`--native-dir` 和 `--backend-python`。通常不需要最后两个参数，安装配置已设置 `TRITON2TPU_NATIVE_DIR` 和 `TRITON2TPU_BACKEND_PYTHON`。
+使用 `triton2tpu <命令> --help` 查看参数。三个命令均支持 `--output`、`--native-dir` 和 `--backend-python`。通常不需要最后两个参数，安装配置已设置 `TRITON2TPU_NATIVE_DIR` 和 `TRITON2TPU_BACKEND_PYTHON`。
 
 ## Python API
 
@@ -18,7 +18,6 @@ model_path = compile_kernel(
     "your_kernel.py", "your_function", "invocation.json", "output/my-kernel",
     backend_python="/absolute/path/install/backend/bin/python",
     native_dir="/absolute/path/install/native/bin",
-    data="inputs.npz", run_model=True,
 )
 ```
 
@@ -26,11 +25,15 @@ model_path = compile_kernel(
 
 ## 输入与输出
 
-单 kernel 输入包括源码、函数名、调用描述，以及所需的输入/冻结参数 NPZ。NPZ 使用参数名称作为 key；数据 shape/dtype 必须与调用描述匹配。例子见 `examples/add/`。
+单 kernel 输入包括源码、函数名、调用描述，以及可选的冻结参数 NPZ（CLI `--weights` / API `weights=`）。只需提供常量，运行时输入不属于编译输入。NPZ 使用参数名称作为 key；参数 shape/dtype 必须与调用描述匹配。例子见 `examples/add/`。
 
 模型包输入包括 `graph.json`、`layers/<节点>/contract.json`、各 kernel 真实 TTIR 和 `weights.npz`。图连接与调用契约是明确输入，编译器仍会检查实际 TTIR 语义，不能仅靠标签声明计算。
 
-编译结果目录保留 `.cvimodel`、实际 IR、输入/权重副本和命令日志。`--run` 时还保存各阶段的真实输出；编译成功、软件执行成功和数值一致分别判断。`compile-resnet18` 自带该模型的CPU/GPU/目标精度规则，普通kernel需与自己的参考结果比较。
+编译结果目录保留 `.cvimodel`、实际 IR、权重副本和命令日志。编译接口不执行模型、参考计算或数值比较，不提供 `--run` / `run_model`。
+
+ResNet18 使用 `--checkpoint model.pth --input-shape 1 3 224 224`；当前仅支持 batch=1、3 通道、FP32 NCHW 静态输入，默认形状为 1×3×224×224。Python API 为 `compile_resnet18(checkpoint, output, backend_python=..., input_shape=(1, 3, 224, 224))`。自定义 `--source` 类需提供 `export(directory, input_shape=..., cuda_arch=...)` 协议。
+
+需要验证时单独运行 `python examples/run.py`。它先调用纯编译接口，再用 `examples/` 中的独立脚本运行 CPU/GPU/Top/Tpu/CModel 并比较结果；执行需要图片和相应设备。
 
 ## 依赖环境
 
