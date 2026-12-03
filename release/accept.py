@@ -17,6 +17,7 @@ def main():
     parser.add_argument("--workspace", type=Path)
     parser.add_argument("--checkpoint", type=Path, required=True)
     parser.add_argument("--image", nargs="+", type=Path, required=True)
+    parser.add_argument("--offline", action="store_true", help="Use an already populated uv cache")
     args = parser.parse_args()
     dist = args.dist.resolve()
     root = args.workspace.resolve() if args.workspace else Path(tempfile.mkdtemp(prefix="triton2tpu-accept-"))
@@ -52,7 +53,7 @@ def main():
             run(label+"-venv",["uv","venv","--python",version,directory,"--allow-existing"])
             sync_env=env.copy();sync_env["UV_PROJECT_ENVIRONMENT"]=str(directory)
             with (logs/(label+"-sync.log")).open("w") as log:
-                p=subprocess.run(["uv","sync","--project",str(source/"release/environments"/label),"--locked","--offline"],cwd=root,env=sync_env,stdout=log,stderr=subprocess.STDOUT)
+                p=subprocess.run(["uv","sync","--project",str(source/"release/environments"/label),"--locked"]+(["--offline"] if args.offline else []),cwd=root,env=sync_env,stdout=log,stderr=subprocess.STDOUT)
             report["steps"].append(dict(name=label+"-sync",exit_code=p.returncode));save();p.check_returncode()
             run(label+"-install",["uv","pip","install","--python",directory/"bin/python","--no-deps",wheel])
             run(label+"-pip-check",["uv","pip","check","--python",directory/"bin/python"])
