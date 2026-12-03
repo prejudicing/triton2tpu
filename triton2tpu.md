@@ -1,5 +1,8 @@
 # Triton2TPU 项目计划
 
+2026-12-03 发布候选阶段：初始化 Git、建立 main 基线和 release/0.1 分支；0.1.0rc1 提供可安装 CLI/API wheel、Ubuntu24.04 x86_64 原生包及源码包。两个独立锁定环境在 /tmp 解压/安装，源码和发行原生工具分别通过198项检查，单kernel/显式模型包/三图ResNet18均完成CModel验证；修复虚拟环境解释器符号链接被解析成基础Python的问题。此为同机独立环境RC验收，不等于新系统/板端/生产业务验收。见 [release/ACCEPTANCE.md](release/ACCEPTANCE.md)。
+
+
 2026-12-03 新增 [ResNet18 统一示例编译入口](examples/pytorch_resnet18/README.md)：在示例目录运行 `uv run --locked python compile.py triton_model.py --run`，从本地原始 checkpoint/图片重新生成折叠权重、48 份真实 TTIR、候选图/契约，调用 C++ 串联及官方后端，所有产物保存在 `results/resnet18/`。移除学习模型对旧 Python adapter 的依赖；三图 GPU/CPU 12 检查点及 Top/Tpu/CModel 验证通过，模型 23,840,792 字节，GPU 49 节点与旧 Triton、CModel logits 与既有原生结果逐位一致。是该模型的统一显式导出/编译流程，不是任意 Python 模型自动捕获；未新增算子或板端/全量评测。
 
 2026-12-01 统一开发清单：当前能力以 [work_stage/CONVERSION_MATRIX.md](work_stage/CONVERSION_MATRIX.md) 为入口；后续按 [work_stage/ROADMAP.md](work_stage/ROADMAP.md) 扩大用户自写 Triton 的语义覆盖。优先明确契约、普通 rank 接口、可组合逐元素表达式，再扩展广播、布局、归约和矩阵乘法；模型捕获与透明 JIT/Runtime 单独推进。该文档更新不代表新增转换或重新运行实验，以下历史记录按当时阶段保留。
