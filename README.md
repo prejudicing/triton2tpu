@@ -1,5 +1,8 @@
 # Triton2TPU
 
+发布候选：[0.1.0rc1 安装与使用](release/README.md)、[干净环境验收](release/ACCEPTANCE.md)。本地 `release/0.1` 分支，发行物位于 `release/dist/`；阶段性实验产物不进入发行包。
+
+
 PyTorch/Triton 对照示例：[ResNet18 模型定义与图片推理](examples/pytorch_resnet18/README.md)，展示 BasicBlock、完整 forward、Triton kernel 与权重加载过程。
 
 该示例新增 `compile.py` 整模型入口：从本地原始权重/图片与 Triton 模型源码重新生成 TTIR、图、契约和 `.cvimodel`，全部产物集中到一个输出目录，支持一条命令编译并验证 CModel。

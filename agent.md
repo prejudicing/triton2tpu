@@ -4,6 +4,9 @@
 
 ## 项目上下文
 
+- 2026-12-03 发布候选工作完成：原目录无Git，建立main基线fcb6d6f并切release/0.1；受测运行源码b8c1682，0.1.0rc1，release/dist含pure Python wheel、Ubuntu24 x86_64 native archive、source archive及校验/验收回执。release/src/triton2tpu提供compile_kernel/compile_model/compile_resnet18和CLI，显式指定native dir/backend interpreter，去除运行时开发目录依赖；两环境profile完整复制锁定直接/传递依赖。最终/tmp/triton2tpu-accept-hf69blj5从发行物在新环境安装（可用uv cache和系统LLVM/Driver），源码重建及shipped native各跑同组198检查，pip check、kernel/model CModel精确对照、三图ResNet GPU/CPU12检查点和Top/Tpu/CModel通过，logits与既有native精确一致，无CPU fallback。首次/tmp/triton2tpu-rc-jirbj7om失败：backend_python.resolve()跟随venv symlink导致基础Python找不到包，改absolute()并补release/test_api.py回归。验收见release/ACCEPTANCE.md和dist/validation-report.json；未上传远端/PyPI、未板端/新OS/全量重跑，不宣称生产业务SLA。新实验产物仍留磁盘，Git和发行白名单均排除；项目尚未选择公开分发许可证。
+
+
 - 2026-12-03 按用户要求整理 examples/pytorch_resnet18 整模型编译：compile.py 加载显式模型.py，通过本地 tpu_pipeline.py 准备原始 .pth/图片、BN 折叠和独立 CPU 参考，再运行 Triton 导出真实 IR/候选图/契约，调用现有 C++ triton2tpu-compile 与 OfficialBackend。triton_model.py 移除旧 adapter/run/run_conv/run_head 导入，改用本地 triton_contracts.py，仅记录候选，不在 Python 恢复计算。assets/ 已复制原始 V1权重及三图，assets.json 记来源/哈希；assets/results 忽略。默认 results/resnet18/report.json passed、48TTIR+1view+42常量、模型23,840,792字节、三图12 GPU/CPU检查点和Top/Tpu/CModel通过。pipeline_verification.json另核对42参数数组与旧折叠权重精确、三图49GPU节点与原Trition精确、CModel logits与prior native精确；复制真实stem TTIR把mulf改divf负例被C++拒绝。默认CPU infer读取本地assets；GPU infer默认--bundle results/resnet18，需先compile生成输入/权重/类别。新入口仍为ResNet18显式topology/export协议，不是任意Python自动捕获，不新增转换规则/CTest数目/板端测试。unified-first/unified-final为先前同任务中间成功记录保留，results/resnet18为当前默认路径完整运行证据。
 
 - 2026-12-01 按用户要求新增 work_stage/README.md、CONVERSION_MATRIX.md、ROADMAP.md，作为统一转换清单和开发阶段入口。核对当前源码/历史报告，区分 parser/schema、语义恢复、codegen、CModel/板端状态，源码候选范围与直接 Pass 范围分别记录；下一轮建议 P0 契约/状态、P1 rank1/2 和组合逐元素/常量，再广播布局、归约、dot；图捕获和透明 JIT/Runtime 单列。仅文档整理，没有新增转换、未重跑实验；198项及8源码正例/4负例均引用既有证据。正式代码仍在 compiler/，该目录不复制历史产物。
