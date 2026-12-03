@@ -1,0 +1,33 @@
+[project]
+name = "triton2tpu-cmodel"
+version = "0.1.0"
+description = "Isolated TPU-MLIR CV181X compiler and CModel environment"
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    "filelock==3.20.0",
+    "numpy==1.24.3",
+    # Upstream pins this yanked release; an explicit pin lets uv retain it.
+    "opencv-python-headless==4.8.0.74",
+    # TPU-MLIR's command wrappers import pkg_resources and psutil.
+    "setuptools==80.9.0",
+    "psutil==7.0.0",
+    "tpu-mlir==1.30.2",
+    "torch==2.10.0+cpu",
+    "torchvision==0.25.0+cpu",
+    "onnx==1.14.1",
+    "flatbuffers==24.12.23",
+    "onnxruntime==1.16.3",
+    "onnxsim==0.4.17",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv]
+package = false
