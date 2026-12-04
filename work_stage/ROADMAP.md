@@ -98,7 +98,7 @@ P3/P4 已实现行标量广播、MatMul 内 expand/broadcast、二维 grid 的�
 
 - [x] **S3-1：静态轴归约。** 从 `tl.sum`、`tl.max` 对应的 `tt.reduce` 开始，解析归约 region、axis、身份值、输入输出 shape 和 Mask；现有手写全局池化不算完成这一项。
 - [x] **S3-2：基础数学函数。** 按目标验证结果逐步支持 exp、log、sqrt/rsqrt、abs 等；确认真实导出形式可能是 math、arith 或外部调用，不能仅按 Python 函数名匹配。
-- [ ] **S3-3：比较与选择（部分完成）。** 已证明 `where(x>0,x,-x)` 为 Abs；CV181X 不支持一般 Greater lowering，其他数据选择仍明确拒绝。 验证 `tl.where`/select 以及比较的张量语义，避免把地址比较支持误当作数据比较支持。
+- [ ] **S3-3：比较与选择（部分完成）。** 已实现[条件选择扩展](../docs/SELECT.md)：SSA证明Abs/ReLU/LeakyReLU、同形状min/max、常量阈值及嵌套clip；支持有序四种大小比较、方向反转及条件后归约。一般where/布尔输出仍拒绝，不能把这些惯用式等同任意数据选择。 验证 `tl.where`/select 以及比较的张量语义，避免把地址比较支持误当作数据比较支持。
 - [x] **S3-4：组合 Softmax。** 支持稳定形式：减最大值、exp、求和、除法；先静态小行长，再扩展尾部和多行。
 - [x] **S3-5：LayerNorm/RMSNorm。** 支持所需的均值、平方、epsilon、rsqrt 和广播，先静态最后一维。
 

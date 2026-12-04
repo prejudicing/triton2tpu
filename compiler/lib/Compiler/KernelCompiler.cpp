@@ -117,7 +117,8 @@ FailureOr<OwningOpRef<ModuleOp>> compileKernel(MLIRContext &ctx,StringRef text,
     if(z.shape[2]==1 && z.shape[3]==1)
       candidates.push_back(prefix+" kernel-shape="+list({x.shape[2],x.shape[3]})+" strides=1,1 pads=0,0,0,0}");
   }
-  if(grid->size()==1 && weight<0 && inputs.size()==1 && x.shape.size()==2 && z.shape.size()==2)
+  if(grid->size()==1 && weight<0 && x.shape.size()==2 && z.shape.size()==2 &&
+     llvm::all_of(inputs,[&](unsigned i){return args[i].shape==x.shape;}))
     candidates.push_back("convert-ttir-rows-to-top{"+common+finiteOption+"input-shape="+list(x.shape)+" output-shape="+list(z.shape)+"}");
   if(grid->size()==2 && ((weight<0 && (inputs.size()==2 || inputs.size()==3)) || (weight>=0 && inputs.size()==1))) {
     auto &a=args[inputs[0]];auto &b=args[weight>=0?weight:inputs[1]];

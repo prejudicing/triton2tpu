@@ -2,6 +2,8 @@
 
 当前开发分支 `dev/generic-model-export` 从 `main` 建立，接入 `release/0.1` 的纯编译驱动。保留 01～04 开发源码、原生测试及历史记录。模型导出和编译不执行 GPU、CPU 参考或 CModel；数值验证是独立测试。
 
+2026-12-05 更新：静态行归约/Softmax/Norm、分块MatMul见[P3/P4](STRUCTURED_P3_P4.md)；ReLU/LeakyReLU、min/max、阈值/裁剪的条件选择见[SELECT](SELECT.md)。这些扩展不代表任意Triton或一般where支持。
+
 ## 用户接口
 
 模型由普通 Python 函数组合真实的 Triton kernel。用 `@triton2tpu.kernel` 包装 kernel，声明输出参数名和 tile constexpr 名；用符号张量描述输入、分配中间输出。前端在导出期间执行 Python 的组合逻辑，记录启动参数和连接，不执行张量计算。
@@ -101,14 +103,14 @@ uv run --locked triton2tpu compile examples/generic_model/weighted.py \
 
 原有带 Conv/Add 等候选标签的模型包仍可编译。通用路径也不会跳过索引、mask、类型、形状、常量和 SSA 检查，不支持的真实 TTIR 会拒绝。
 
-## 首版支持边界
+## 当前支持边界
 
 - 静态、正整数维度、FP32、连续张量；输入不需要实际数组。
 - 显式包装的 Triton kernel 和普通 Python 组合函数；支持复用 kernel、静态循环/分支、残差连接、多模型输出、冻结参数。
-- 每个 kernel 一个目的指针、一维 grid；tile constexpr 名可配置，默认 `BLOCK`。
+- 每个 kernel 一个目的指针；逐元素/行/Conv/Pool为一维grid，受限分块MatMul为二维grid；tile constexpr 名可配置，默认 `BLOCK`。
 - 新输出由 `empty()` / `empty_like()` 创建。拒绝原地写入、读未产生的缓冲区和基于张量值的 Python 分支。
 - `flatten()` 复用已有 NCHW rank4→rank2 的连续 view 子集。
-- 可转换的计算仍取决于已有 C++ Pass：逐元素受限模式、Conv、Pool 和冻结权重 FC 等；逐元素目标转换现支持 rank1/rank2/rank4、多个同 shape 输入和 FP32 标量常量，详见 [P2](POINTWISE_EXTENDED.md)。
+- 可转换的计算仍取决于已有 C++ Pass：逐元素受限模式、Conv、Pool 和冻结权重 FC 等；逐元素目标转换现支持 rank1/rank2/rank4、多个同 shape 输入和 FP32 标量常量，详见 [P2](POINTWISE_EXTENDED.md)。归约/数学/MatMul及条件选择范围分别见[P3/P4](STRUCTURED_P3_P4.md)、[SELECT](SELECT.md)。
 - 不是任意 PyTorch/Triton 混合模型捕获，不自动截获未经包装的 `@triton.jit` 调用，不提供透明 TPU JIT 或板端 runtime。
 - 当前目标后端固定 CV181X BF16，`cuda_arch` 仅用于 Triton 源端特化，不能理解为最终部署到 NVIDIA GPU。
 
@@ -131,10 +133,10 @@ CUDA_VISIBLE_DEVICES='' uv run --locked python compiler/test/check_frontend.py \
 
 验证脚本与编译接口分离，保存完整命令、编译报告、真实 TTIR/Top/Tpu/CModel 产物和 NumPy 比较结果。结果目录必须是新的，失败记录保留。
 
-### 本轮实际结果
+### 首版实际结果（历史记录）
 
 `compiler/results/generic-frontend-final/report.json` 为 passed，包含四个模型的原生编译、官方代码生成和独立 CModel 精确比较，以及契约/不支持语义的拒绝检查。原生 CTest 五组共 198 项通过。CLI 的残差和带权重分类器纯编译分别位于 `compiler/results/generic-cli-final/`、`compiler/results/generic-weighted-cli-final/`；编译报告只有编译阶段，未执行 CModel。以上为受控小模型软件验证，没有重新运行 ImageNetV2 全量，也没有板端指标。
 
 逐元素内核的多步组合、共享值和分支汇合已在 [P1 升级](POINTWISE_DAG.md) 完成，rank/广播/常量的限制见该说明。
 
-P2 接口和精度更新见 [扩展逐元素接口](POINTWISE_EXTENDED.md)，不再受 P1 的两输入/rank4 限制；广播、动态 shape 等仍未支持。
+P2 接口和精度更新见 [扩展逐元素接口](POINTWISE_EXTENDED.md)，不再受 P1 的两输入/rank4 限制；一般广播/stride和动态shape仍未支持；特定行广播、MatMul块布局及条件表达式见上面的更新说明。

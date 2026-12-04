@@ -40,6 +40,7 @@ void ttir::TTIRDialect::printType(Type t, DialectAsmPrinter &p) const {
 void top::TopDialect::initialize() {
   addOperations<top::InputOp, top::AddOp, top::SubOp, top::MulOp, top::ReluOp,
                 top::AddConstOp, top::SubConstOp, top::MulConstOp, top::CopyOp,
+                top::MaxOp, top::MinOp, top::MaxConstOp, top::MinConstOp, top::LeakyReluOp,
                 top::WeightOp, top::NoneOp, top::ConvOp,top::MaxPoolOp,top::AvgPoolOp,
                 top::PermuteOp,top::MatMulOp,top::ReshapeOp, top::ExpOp, top::LogOp, top::SqrtOp, top::AbsOp,
                 top::PowOp, top::DivOp, top::ReduceOp>();
@@ -197,6 +198,8 @@ static LogicalResult verifyBinary(Operation *op) {
 LogicalResult top::AddOp::verify() { return verifyBinary(*this); }
 LogicalResult top::SubOp::verify() { return verifyBinary(*this); }
 LogicalResult top::MulOp::verify() { return verifyBinary(*this); }
+LogicalResult top::MaxOp::verify() { return verifyBinary(*this); }
+LogicalResult top::MinOp::verify() { return verifyBinary(*this); }
 LogicalResult top::DivOp::verify() { return verifyBinary(*this); }
 LogicalResult top::ConvOp::verify() {
   auto x = getInput().getType(), w = getWeight().getType(), y = getResult().getType();

@@ -1,0 +1,3495 @@
+{
+  "source": "examples/generic_model/conditional.py",
+  "source_sha256": "4d955dac43337c4f3ba9c8dc475ac0e984a421b1e134dcf2a1162a9baf53c44f",
+  "triton": "3.9.0",
+  "enable_fp_fusion": false,
+  "kernels": [
+    {
+      "name": "relu_gt-flat",
+      "mode": 0,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Relu",
+      "file": "relu_gt-flat.ttir",
+      "sha256": "6d8835381c856db17159e0ba6f655d82a98348b7f1e4fb752d13a6e9527108ca",
+      "canonical_sha256": "bcfdc44e459af165699c4e1daea4347bc9600ed3622f9b3d2b3576980fbc419b",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 0
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "relu_gt-rows",
+      "mode": 0,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Relu",
+      "file": "relu_gt-rows.ttir",
+      "sha256": "2cd1e6327ae208190d818e1516f2ecbc8e8e3030735cde13f9d3d7206b36e455",
+      "canonical_sha256": "1ddd855d5e1248c28cd0e5ebd8ab757a6e3908b3d10b56d38ceed465d2a4ab34",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 0,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "relu_reversed-flat",
+      "mode": 1,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Relu",
+      "file": "relu_reversed-flat.ttir",
+      "sha256": "06b437bc82844156df6238a1c0237c7e25cc691b872004e014ac895a545a432b",
+      "canonical_sha256": "b69a028f11a4254c6fb28b9f793465ead29f008b3044cd3e0592c9a055af35ad",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 1
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "relu_reversed-rows",
+      "mode": 1,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Relu",
+      "file": "relu_reversed-rows.ttir",
+      "sha256": "d3a864ec6911f4cfa8d578e239c4adc08cc2bcded32262784fa6ef1d6ec0737e",
+      "canonical_sha256": "7f85a2cbdc538c82f266412d57f6ce9c5785143a3e3cc96b16cf5b243f0ae7bb",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 1,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "abs_lt-flat",
+      "mode": 2,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Abs",
+      "file": "abs_lt-flat.ttir",
+      "sha256": "21e45075dc012c32f26f95e34c5e528c23759b8b24d3c396f8a85f4460973e3a",
+      "canonical_sha256": "cacb216ebbb8bca81b4c1a14a610800fed1dc2d12fe88074ced80ebe2528f22d",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 2
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "abs_lt-rows",
+      "mode": 2,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Abs",
+      "file": "abs_lt-rows.ttir",
+      "sha256": "2116574085cc75775b8025e9c7404437d69a50fb108d03a73cf7d2de8d9b9ffb",
+      "canonical_sha256": "d04e9c551b1103baeabe029b33f443e70a3a90a310971c7dafb8c340689e2491",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 2,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "leaky-flat",
+      "mode": 3,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "LeakyRelu",
+      "file": "leaky-flat.ttir",
+      "sha256": "5624ccb4118fd1b3db7a3452e838bbedf16f65443202c4a40efb579183b01f1b",
+      "canonical_sha256": "7e150672a1c15f35a6aa2b64f56388d2576fd9a90df9e635e1ceb67ea171611b",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 3
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "leaky-rows",
+      "mode": 3,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "LeakyRelu",
+      "file": "leaky-rows.ttir",
+      "sha256": "6fe8c718303b849d47f3c719ffc0e98576245a15d4369cba69a7008f659a3d09",
+      "canonical_sha256": "52dfae4456d5c5a998c5043ecd52045305bfbe3ac06dfcfbbd7413b8b3ac2b22",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 3,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "leaky_decimal-flat",
+      "mode": 4,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "LeakyRelu",
+      "file": "leaky_decimal-flat.ttir",
+      "sha256": "dd46ab560aeacca08b3a534d7cfbdb6e9c9391f182678f8e719a8f99cab8d605",
+      "canonical_sha256": "9f60d87ceb9876a0dab1e9f81509088f405099baa8ea8a0811fd7f31c2eb4f6a",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 4
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "leaky_decimal-rows",
+      "mode": 4,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "LeakyRelu",
+      "file": "leaky_decimal-rows.ttir",
+      "sha256": "1737b0cf218371664bd0618f55a793ce6a844e4e17825b530ecf9134b6b426c7",
+      "canonical_sha256": "5e5a9612f41ec7580dfd9966d061645252c933fceab0d8aaa0d8f1ef008aa7d4",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 4,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "maximum-flat",
+      "mode": 5,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Max",
+      "file": "maximum-flat.ttir",
+      "sha256": "88afa42d59aebee5d52f61cf63458df7646f15175dd020b54a478bf91e5af983",
+      "canonical_sha256": "3f93f6000ef6c20da17fdb4bbfb55edabcbed08265d9eec870eb41390a5191f5",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 5
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "maximum-rows",
+      "mode": 5,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Max",
+      "file": "maximum-rows.ttir",
+      "sha256": "718b912bd094a27c7016c53d0b9bc968c5e1e0eb45a22867a42dbbd3b9200b88",
+      "canonical_sha256": "69bce57f684d2248c07da8981cd80124496566272e4434e9ecdd9db02a2fc472",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 5,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "minimum_le-flat",
+      "mode": 6,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Min",
+      "file": "minimum_le-flat.ttir",
+      "sha256": "14d9b812cd2b4547377963d78c2b56333843da770fbdd84b127af8d5a3fd7646",
+      "canonical_sha256": "e686ce20c5e48f5f7f320e3fda9c20d3f21e300e1a79ace032e400492d70d66c",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 6
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "minimum_le-rows",
+      "mode": 6,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Min",
+      "file": "minimum_le-rows.ttir",
+      "sha256": "875078da8940a2804e437178877e7472c78bb6c0cd5606dddc8607a610d57d03",
+      "canonical_sha256": "5f5fd343d88882ab2f76b9d87ac0f4860d94ee4aa9ee1159b100934a50cbd581",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 6,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "lower_bound-flat",
+      "mode": 7,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "MaxConst",
+      "file": "lower_bound-flat.ttir",
+      "sha256": "347b161b3b2f2d101fd22704f3bdce6b754d7fe500a20601c9343772ecc31a88",
+      "canonical_sha256": "c42eb88e40018908c73338b947b5d33ac688199a6ae5aedc90d6be9dc2e7c222",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 7
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "lower_bound-rows",
+      "mode": 7,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "MaxConst",
+      "file": "lower_bound-rows.ttir",
+      "sha256": "72ba2329191d6fd4b5841e0e08b0a1fc2bbba0780037253418bba8afa8742c8d",
+      "canonical_sha256": "fb3a166bd29548c0cf6c30061931646380dd5277a1e74f43fc969c946ad4120b",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 7,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "upper_bound-flat",
+      "mode": 8,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "MinConst",
+      "file": "upper_bound-flat.ttir",
+      "sha256": "139e9668272dbc284f1165c8a5b8e9089adbba2683c9aa008dbdeab286c66b22",
+      "canonical_sha256": "05f95d87937537c37cecebf9a5b978724faeacc1ea9b56ce87db92ed98406ff8",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 8
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "upper_bound-rows",
+      "mode": 8,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "MinConst",
+      "file": "upper_bound-rows.ttir",
+      "sha256": "a60fd634ad1f41d4c2e9b1999fbb15b235ef74a78384fab7359d3c96241f686f",
+      "canonical_sha256": "de4d3ae75bcaacccbc80045feda81245c49f9c3af6c9f184fc31de6d1394ac66",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 8,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "clip-flat",
+      "mode": 9,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "MaxConst",
+      "file": "clip-flat.ttir",
+      "sha256": "15882654669d1f2ef4fbb8fdb172de4c34fe388c5fd3b19be7d363970566d50d",
+      "canonical_sha256": "cc7e2cb04104fdc1e0e1ffc9550beaafcfe2ba3091a5c9df52642f552030c5f3",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 9
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "clip-rows",
+      "mode": 9,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "MaxConst",
+      "file": "clip-rows.ttir",
+      "sha256": "f9cde96261b6c009e83a71ca4f697dbb18cb996d2f358dd94f45732b872b5f1f",
+      "canonical_sha256": "bf4fc2d27c4a1c10643959a8ca645f0d454a6e3d8df7bc158aa2ac7a3f7bbe77",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 9,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "leaky_dag-flat",
+      "mode": 10,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "LeakyRelu",
+      "file": "leaky_dag-flat.ttir",
+      "sha256": "f834afa0d536caf973c6c2c82b99bff208d8a18b2a358c372115a036aeacd99e",
+      "canonical_sha256": "82ec667ed745a61d28f4c6301db2783c73f682b05d5167c69ac609ee1ea67ba4",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 10
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "leaky_dag-rows",
+      "mode": 10,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "LeakyRelu",
+      "file": "leaky_dag-rows.ttir",
+      "sha256": "66931dc7fd930262dab6ecdec0d5e6943c0dff62986860f9af527feb4cb3bcab",
+      "canonical_sha256": "cef2fc937ba2791487f64d9d208b78dfd2f2664051105f098062ff11465abd97",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 10,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "maximum_dag-flat",
+      "mode": 11,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Max",
+      "file": "maximum_dag-flat.ttir",
+      "sha256": "8f074a2f0cb96230baaf4ce85a351d343bb9f962663b2c522d4ee57d13ead72d",
+      "canonical_sha256": "e9d54be816ce155cd8dcae09593f609ddb27d1903091711a8e9bc4df51380668",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 11
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "maximum_dag-rows",
+      "mode": 11,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Max",
+      "file": "maximum_dag-rows.ttir",
+      "sha256": "088b713ec4653610e732af4e0d4188dab0527544a77c997f0e707e79766b0742",
+      "canonical_sha256": "a1f549cc51d716b578e41f45fceaa16dc437cea488153fb889833a013c12b7aa",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 11,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "maximum_reversed-flat",
+      "mode": 12,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Max",
+      "file": "maximum_reversed-flat.ttir",
+      "sha256": "786e346a3164a7407bacc7d9cb045b9c107c8531442e1bf67776af21bfbdb2ce",
+      "canonical_sha256": "c2739363d84aabfd06c3c9762898f0448903751849af617f4a54ef8c501dd63b",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 12
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "maximum_reversed-rows",
+      "mode": 12,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Max",
+      "file": "maximum_reversed-rows.ttir",
+      "sha256": "44a22f489e943d894a1d797e760f9fea2af03218395e82ae71d8829031f838e8",
+      "canonical_sha256": "0860eb22b3270298a8939ea3fc6b511310c96f68c1907deea10090159743281b",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 12,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "minimum_reversed-flat",
+      "mode": 13,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Min",
+      "file": "minimum_reversed-flat.ttir",
+      "sha256": "7b719a20cdea83ff984ed5a03369000c525b8e35af8d154d327f681c25c1d2a0",
+      "canonical_sha256": "d18db5f2328cc3ccda996cacbf0bb93ef90978f221ae546545729ac3fe1425df",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 13
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "minimum_reversed-rows",
+      "mode": 13,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Min",
+      "file": "minimum_reversed-rows.ttir",
+      "sha256": "a97686a091c890f3939b7c607977b92bebbc2a4c63589d15d7082fabfce4162f",
+      "canonical_sha256": "ea1d564da4be19b901ac8ff0e09892076e3df5b03914ae51e9416f97a2a6fb40",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 13,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "leaky_negative_test-flat",
+      "mode": 14,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "LeakyRelu",
+      "file": "leaky_negative_test-flat.ttir",
+      "sha256": "5aca646ce6a236871753b221064a7dfc2220a51e0ca6f03ca6d33641e6089791",
+      "canonical_sha256": "077121ce3f735ef753171b26063ce73382dd92afa8ae431e65c26e80f130b8fd",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 14
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "leaky_negative_test-rows",
+      "mode": 14,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "LeakyRelu",
+      "file": "leaky_negative_test-rows.ttir",
+      "sha256": "e36f25cf1756cc2c124e44d0b39489cb2c743902713a24a68c85069033ca1e6b",
+      "canonical_sha256": "1f0b2a99c7fa373a8ebd36cbee0bb173aa4dd8e09ddb7cc6c58a7773c4873de5",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 14,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "identity-flat",
+      "mode": 15,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Copy",
+      "file": "identity-flat.ttir",
+      "sha256": "6f2a258923385cc0485d2b75f556b95d105dd3b1dc01c0d5b55cec9b82fa4866",
+      "canonical_sha256": "94340693087d25e6ef287b401dab2345fb44d35c83cebeed27f11aeac89d274d",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 15
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "identity-rows",
+      "mode": 15,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Copy",
+      "file": "identity-rows.ttir",
+      "sha256": "6bb0fc4c82436d3b1a4c24efbe742286e7b721c5ab278d54e9c379bada57e078",
+      "canonical_sha256": "63912d5f25e7787c27e32ab82d09ea7444f4aea95e61d09f0b904098951d1ea6",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 15,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "abs_le-flat",
+      "mode": 16,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Abs",
+      "file": "abs_le-flat.ttir",
+      "sha256": "7f672fef7f666c29e9f6f2f2974442b5a5f12a2db3a47014ee7c115967ed8084",
+      "canonical_sha256": "ea75c8bdd176754782089d5b9aedb5d66693b7d638ef1d360f64384014c4bd69",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 16
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "abs_le-rows",
+      "mode": 16,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Abs",
+      "file": "abs_le-rows.ttir",
+      "sha256": "8bf77e25d0751b1073c588768c3b071b33883c2a4778b4c9c273db56939dbf5e",
+      "canonical_sha256": "9042662753d8fd9be896748e89e142b5c7852ddacc4cb78898ea37d99da2aef1",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 16,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "lower_reversed-flat",
+      "mode": 17,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "MaxConst",
+      "file": "lower_reversed-flat.ttir",
+      "sha256": "f42502da450f08a0ea6d1d9f380246cdfb308c47760bd23667b30f70601e737d",
+      "canonical_sha256": "b681b3f7d5aeccc6cd8622870dfa72cea79a1a0ee469abd6f91cc367ae131a43",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 17
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "lower_reversed-rows",
+      "mode": 17,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "MaxConst",
+      "file": "lower_reversed-rows.ttir",
+      "sha256": "0c3c741f269b8957743544de267aa3171f90d025b8e31bfc4f7b51e71c8f87fe",
+      "canonical_sha256": "fefa83d5f093e5b320ea18cf131e8b892332db8260920c3aaa1bc90e7f75ff71",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 17,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "minimum_gt-flat",
+      "mode": 18,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Min",
+      "file": "minimum_gt-flat.ttir",
+      "sha256": "bb4893a8ed987b22b54c5e8dc165c0eea8ac4458033b132b5c6d9db80136623f",
+      "canonical_sha256": "957985c5732bf1e95d9480e7ab2301e7cc2edce10a2af55ce974000ff9441ffc",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 18
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "minimum_gt-rows",
+      "mode": 18,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Min",
+      "file": "minimum_gt-rows.ttir",
+      "sha256": "be17f747547d6e071b45776bb116caea750c38d9b7e1b6e7f4b5e85b51a274fd",
+      "canonical_sha256": "4b18c46ea1e6b7e8a0936ba571dc1ecdb1b9e5997052e2fff60eb9b5f493672c",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 18,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "abs_multiply-flat",
+      "mode": 19,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Abs",
+      "file": "abs_multiply-flat.ttir",
+      "sha256": "a072eb1e9603026ad4b58bf58902fa56046d86ab93ca29754841c0f0664e9aa5",
+      "canonical_sha256": "40acfb8012db1abc7c5771f4f820f9a33a8a0df34011f9b0fe5269989b6e1c98",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 19
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "abs_multiply-rows",
+      "mode": 19,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Abs",
+      "file": "abs_multiply-rows.ttir",
+      "sha256": "fe8362ef4d7accd497654bd44b8d774e11a4f0919950e1da490571aa05f08dc8",
+      "canonical_sha256": "4b162190ac96a7790caefda956c83ec438fb345488ece3aba5e3a3380da5abc7",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 19,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "reject_general-flat",
+      "mode": 20,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": false,
+      "operation": null,
+      "file": "reject_general-flat.ttir",
+      "sha256": "c3cb620fa5c0d8600e7309fdfd5412139aa313878961dedc3303d65ae8f059b0",
+      "canonical_sha256": "4e2f3921eec0aaf7b32fc638fbcb4959212fb5db1ef1fa74bf7f5e4d79f0cdae",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 20
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "reject_general-rows",
+      "mode": 20,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": false,
+      "operation": null,
+      "file": "reject_general-rows.ttir",
+      "sha256": "4df41997184c5505235469b013edf4a613330c29df3eb8aef8e7749fdf141172",
+      "canonical_sha256": "1c1fa6df2b265000df25532f646a2ce47a05c590cc1204bdbe25703045909c49",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 20,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "reject_condition_base-flat",
+      "mode": 21,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": false,
+      "operation": null,
+      "file": "reject_condition_base-flat.ttir",
+      "sha256": "80500e2ab11e623ab59cf0cf59ee97f7e251497057311ba53a7cbb247373ce85",
+      "canonical_sha256": "bd917a7b60d0e1b483d26712d29a0683864db6d82b5f8deaa673f06757d652c7",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 21
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "reject_condition_base-rows",
+      "mode": 21,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": false,
+      "operation": null,
+      "file": "reject_condition_base-rows.ttir",
+      "sha256": "56f50de4c54603679135832e513e9b0a7f4945fd43d629c68f5c71188486a3e0",
+      "canonical_sha256": "3b516380bbafc8369565b587b5b70392e6a338bc9b4fa7246fb6223e4778507f",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 21,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "reject_equal-flat",
+      "mode": 22,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": false,
+      "operation": null,
+      "file": "reject_equal-flat.ttir",
+      "sha256": "b40715f57cfd82a97e99c281d320f5155e6cb4da4c9476caa4f57d4797a7da51",
+      "canonical_sha256": "1f1d6e877b6a40441f4078727e0e4512a73fed02f5822eef647cdcbae5daaffd",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 22
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "reject_equal-rows",
+      "mode": 22,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": false,
+      "operation": null,
+      "file": "reject_equal-rows.ttir",
+      "sha256": "5a71d60f4a6b5a96d74ea3a5dd14edd66acb14253a01e93425d6aa84aea42371",
+      "canonical_sha256": "a2ab1072394c7196aeba508e63fa76bd9b6a89c3f5190220cb525fd46e785a05",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 22,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "reject_branch_base-flat",
+      "mode": 23,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": false,
+      "operation": null,
+      "file": "reject_branch_base-flat.ttir",
+      "sha256": "a584eea9708cdf3e5a03754d1ea9634129566a8fcbde9a19d66b8a121c598f6c",
+      "canonical_sha256": "f915ec97726b3c24be450aca0ce667f11f8a63335bacbd92cc3041d291a366fc",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 23
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "reject_branch_base-rows",
+      "mode": 23,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": false,
+      "operation": null,
+      "file": "reject_branch_base-rows.ttir",
+      "sha256": "e7e8d5c5c44d07ab7cd034a42c6414b68e94f107345cb0c8b46cd00c459e6507",
+      "canonical_sha256": "9d4e630be60b1c28e341ecc33d7505c77cc164d23c7f19d1e4140af1bbb839b4",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 23,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "reject_slope-flat",
+      "mode": 24,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": false,
+      "operation": null,
+      "file": "reject_slope-flat.ttir",
+      "sha256": "8997ee3dc9c950d0cb15fc64a1268802771f6f75f6099fea8411db190b8bed13",
+      "canonical_sha256": "039aaddbd7a484544418e2ffb858dfab63047140cbda56d46f3b31efa7455647",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 24
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "reject_slope-rows",
+      "mode": 24,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": false,
+      "operation": null,
+      "file": "reject_slope-rows.ttir",
+      "sha256": "3602c225c81e21dc81258f409d05c871a46243c1347b1963defab5c741517200",
+      "canonical_sha256": "112604cd4965f5e58e71c0c4cc2fa63106a9d6a6ea20d20ac5d162980a84ec26",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 24,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "reject_nonfinite-flat",
+      "mode": 25,
+      "layout": "flat",
+      "shape": [
+        97
+      ],
+      "reduce": false,
+      "accepted": false,
+      "operation": null,
+      "file": "reject_nonfinite-flat.ttir",
+      "sha256": "4e918c68fa3ee6da34d716f179db4d07a3b3570c0da134bec20c75d1b7c0450d",
+      "canonical_sha256": "22513eca35777858747324289fddd0bffb0f2cdc85b88dca208332f500a0bce7",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 25
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "reject_nonfinite-rows",
+      "mode": 25,
+      "layout": "rows",
+      "shape": [
+        3,
+        13
+      ],
+      "reduce": false,
+      "accepted": false,
+      "operation": null,
+      "file": "reject_nonfinite-rows.ttir",
+      "sha256": "d68d216098ee5c7f7fe9f98d110c315f283b052dcd2e6442f8478167f0aee678",
+      "canonical_sha256": "b5347bb129d6a17536179c1e815178950e1c8eacc1164387f0e765483e0baa7b",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 25,
+          "REDUCE": false
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "leaky-rank2",
+      "mode": 3,
+      "layout": "flat",
+      "shape": [
+        4,
+        16
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "LeakyRelu",
+      "file": "leaky-rank2.ttir",
+      "sha256": "ecb0559911d95c8d719e2d1c71e1e2768d8627f52a5c9be7a8882330b7da779a",
+      "canonical_sha256": "ee5414a59ec5b33b3612277dbe84f03e1ab8e8452b657521969fcc80aa1066e9",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              4,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              4,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              4,
+              16
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 64,
+          "BLOCK": 64,
+          "MODE": 3
+        },
+        "grid": [
+          1
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "leaky-rank4",
+      "mode": 3,
+      "layout": "flat",
+      "shape": [
+        1,
+        1,
+        1,
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "LeakyRelu",
+      "file": "leaky-rank4.ttir",
+      "sha256": "5624ccb4118fd1b3db7a3452e838bbedf16f65443202c4a40efb579183b01f1b",
+      "canonical_sha256": "7e150672a1c15f35a6aa2b64f56388d2576fd9a90df9e635e1ceb67ea171611b",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1,
+              1,
+              1,
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              1,
+              1,
+              1,
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              1,
+              1,
+              1,
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 3
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "leaky-reduce",
+      "mode": 3,
+      "layout": "rows",
+      "shape": [
+        2,
+        33
+      ],
+      "reduce": true,
+      "accepted": true,
+      "operation": "Reduce",
+      "file": "leaky-reduce.ttir",
+      "sha256": "d2c298ffc1cfa6494dc252908b65c9579962fb136a41882f349f3522126be2f6",
+      "canonical_sha256": "6a099a5e4ddf9e8b761d2980f4dd3ea0bc2459855fb0e7ef591d2836958be460",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              2,
+              1
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 33,
+          "BLOCK": 64,
+          "MODE": 3,
+          "REDUCE": true
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "maximum-rank2",
+      "mode": 5,
+      "layout": "flat",
+      "shape": [
+        4,
+        16
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Max",
+      "file": "maximum-rank2.ttir",
+      "sha256": "a32d30a4757e04726295731bc2b898c36cee1d2bc1a23d8ae4a26ff4d40bc69d",
+      "canonical_sha256": "feaa13460872b7b5bfce5e5622f302feb5255d36c55e9740b6856710c2c37081",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              4,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              4,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              4,
+              16
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 64,
+          "BLOCK": 64,
+          "MODE": 5
+        },
+        "grid": [
+          1
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "maximum-rank4",
+      "mode": 5,
+      "layout": "flat",
+      "shape": [
+        1,
+        1,
+        1,
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "Max",
+      "file": "maximum-rank4.ttir",
+      "sha256": "88afa42d59aebee5d52f61cf63458df7646f15175dd020b54a478bf91e5af983",
+      "canonical_sha256": "3f93f6000ef6c20da17fdb4bbfb55edabcbed08265d9eec870eb41390a5191f5",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1,
+              1,
+              1,
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              1,
+              1,
+              1,
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              1,
+              1,
+              1,
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 5
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "maximum-reduce",
+      "mode": 5,
+      "layout": "rows",
+      "shape": [
+        2,
+        33
+      ],
+      "reduce": true,
+      "accepted": true,
+      "operation": "Reduce",
+      "file": "maximum-reduce.ttir",
+      "sha256": "7dbea7df1781dbdbc424d4f1fd58d387a4f4dcfd215f9ef4e5ebbb1fea5b4b40",
+      "canonical_sha256": "92b4047ec8aba1823d5594b9139b100da1e2a2e204974c6c2f038dd1b1a86ee7",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              2,
+              1
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 33,
+          "BLOCK": 64,
+          "MODE": 5,
+          "REDUCE": true
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "clip-rank2",
+      "mode": 9,
+      "layout": "flat",
+      "shape": [
+        4,
+        16
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "MaxConst",
+      "file": "clip-rank2.ttir",
+      "sha256": "baa6b2ce8ad99d937b84b648a9b535178024baf6ad566025cb6293e0d2fed4b9",
+      "canonical_sha256": "7bf15dbcdda2b8fc194cb3f54ea3bb1c75eafffd1d576bbcfc3448d63540b58b",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              4,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              4,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              4,
+              16
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 64,
+          "BLOCK": 64,
+          "MODE": 9
+        },
+        "grid": [
+          1
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "clip-rank4",
+      "mode": 9,
+      "layout": "flat",
+      "shape": [
+        1,
+        1,
+        1,
+        97
+      ],
+      "reduce": false,
+      "accepted": true,
+      "operation": "MaxConst",
+      "file": "clip-rank4.ttir",
+      "sha256": "15882654669d1f2ef4fbb8fdb172de4c34fe388c5fd3b19be7d363970566d50d",
+      "canonical_sha256": "cc7e2cb04104fdc1e0e1ffc9550beaafcfe2ba3091a5c9df52642f552030c5f3",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1,
+              1,
+              1,
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              1,
+              1,
+              1,
+              97
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              1,
+              1,
+              1,
+              97
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 97,
+          "BLOCK": 64,
+          "MODE": 9
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    },
+    {
+      "name": "clip-reduce",
+      "mode": 9,
+      "layout": "rows",
+      "shape": [
+        2,
+        33
+      ],
+      "reduce": true,
+      "accepted": true,
+      "operation": "Reduce",
+      "file": "clip-reduce.ttir",
+      "sha256": "da24eab639990de69177c4b82e327a41500b2fdd21889435aa1cb586121b0a80",
+      "canonical_sha256": "a5ef0daec45f230cecfde19258558eb7310ea1697b8600e8be1a385a56adfa16",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Y",
+            "role": "input",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              2,
+              1
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 33,
+          "BLOCK": 64,
+          "MODE": 9,
+          "REDUCE": true
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      }
+    }
+  ]
+}

@@ -6,6 +6,8 @@
 
 2026-12-05 [P3/P4](../docs/STRUCTURED_P3_P4.md)：静态行归约/数学/Softmax/无 affine Norm、二维分块 IEEE FP32 MatMul 和运行时/冻结 bias/ReLU 已接入纯编译入口。352项原生检查/8组、54例 Top/TPU/CModel 与9组输入复验通过；旧条目按各分析器范围解读，一般 where、其他源 dtype、batch MatMul 仍未支持。
 
+2026-12-05 条件选择增量：[SELECT](../docs/SELECT.md)扩展两个既有Pass、共用SSA分析。当前477项原生检查/9组通过，54个新部署配置、两个一般where拒绝通过，旧54配置回归通过；与P3/P4首轮计数区分。
+
 ## 1. 怎样理解“支持”
 
 必须分开看四个层次：
@@ -36,7 +38,7 @@
 | C11 | 静态行 Sum/Max | `top.Reduce` | FP32 `[R,C]→[R,1]`，真实 reduce region、身份值、mask 与轴证明 | 已支持 | `RowToTop.cpp`；P3/P4报告 |
 | C12 | 行数学/除法 | Exp/Log/Sqrt/Pow/Abs、Div及算术 | 单行lane程序；归约结果 `[R,1]` 广播，常量冻结；rsqrt发射Pow | 已支持 | 同上 |
 | C13 | Softmax/Norm | 归约与算术组合 SSA 图 | 静态最后一维；LayerNorm/RMSNorm无可学习affine参数 | 已支持 | 同上；不同列长/尾块 |
-| C14 | 数据 select 惯用式 | Abs | 仅证明后的 `where(x>0,x,-x)`，不支持一般比较/where | 部分支持 | 同上；有限值契约 |
+| C14 | 数据 select 惯用式 | Relu/Abs/LeakyRelu/Max/Min/MaxConst/MinConst | 有序大小比较与分支SSA证明；条件反转、常量阈值、嵌套clip、算术DAG和归约组合；不支持一般where/布尔输出 | 部分支持 | 共享`SelectAnalysis.cpp`；逐元素/多输入行Pass；见SELECT |
 | C15 | 分块二维 MatMul | MatMul，[Copy→Add]，Relu | `[M,K]×[K,N]`，真实dot/K-loop；运行时或冻结KN右矩阵，bias/ReLU | 已支持此子集 | `MatMulToTop.cpp`；BM/BK16/32、多tile、M/N/K尾块 |
 
 C11～C14 的直接 Pass 为 `--convert-ttir-rows-to-top`；C15 为 `--convert-ttir-matmul-to-top`。支持范围、目标合法化、复现命令见 [P3/P4](../docs/STRUCTURED_P3_P4.md)。
@@ -58,7 +60,7 @@ C01～C15 是文档追踪编号，便于规划和测试关联，不是编译器�
 | 输入程序 | 单个真实 `@triton.jit` 函数，专门化后为一个 TTIR 函数；不是整个 Python 程序自动捕获 |
 | 编译信息 | 单kernel AOT显式 invocation；通用模型前端从符号调用自动生成 invocation/graph/绑定 |
 | 参数 | 运行时仅 FP32 指针；非指针参数通过 specialization 固定；解析 constexpr 默认值；不支持通用运行时标量参数 |
-| 输入输出数量 | 逐元素允许多个同 shape 输入；行程序单输入；MatMul有A/B及可选bias；单kernel一个输出，最多一份冻结weight/bias |
+| 输入输出数量 | 逐元素允许多个同 shape 输入；行程序可有多个同shape输入；MatMul有A/B及可选bias；单kernel一个输出，最多一份冻结weight/bias |
 | 形状 | 正的静态形状，元素数和分析中的索引受 i32 范围限制；没有动态 shape 编译 |
 | 逐元素接口 | rank1/rank2/rank4、多个同 shape 连续 FP32 输入；编译期有限 FP32 标量常量；目标 ABI 在末尾补1至四维 |
 | 启动方式 | 逐元素/Conv/Pool/行分析为单轴；新MatMul二维grid、program_id(0/1)、静态K循环；均证明输出覆盖 |
@@ -130,7 +132,7 @@ FC 的常量转置由原生 Top 构造，官方优化折叠；固定后端直接
 | 直接转换 | [逐元素](../compiler/results/pointwise-native-verified/report.json) 10 例、[Conv](../compiler/results/conv-native-final/report.json) 23 例、[head/view](../compiler/results/head-native-first/report.json) 8 例 | 使用受控数据，目标实际编译与 CModel 数值通过 |
 | 用户源码入口 | [source-entry-final](../compiler/results/source-entry-final/report.json)：8 正例 + 4 源码反例 | 正例 fresh GPU/CPU/Top/Tpu/CModel 精确一致；反例只导出，不 GPU 执行 |
 | 原生模型 | [resnet18-native-final](../compiler/results/resnet18-native-final/report.json) | 受控精确验证；预训练 3 图按已固定 BF16 规则通过 |
-| 语义测试 | [测试目录](../compiler/test/)、[已保存日志](../compiler/results/source-entry-final/ctest.log) | 早期198项/5组；P3/P4新增后的352项/8组、54端到端配置及9输入复验见专题报告，不把原生检查项数当作CModel模型数 |
+| 语义测试 | [测试目录](../compiler/test/)、[已保存日志](../compiler/results/source-entry-final/ctest.log) | 早期198项/5组；P3/P4为352项/8组；条件选择后477项/9组，54新端到端及旧54回归见专题报告，不把原生检查项数当作CModel模型数 |
 
 已有负例包含错误步进 load、错误/不完整 store Mask、遗漏 grid 尾部、sin、不符合当前证明范围的归约、错误 Conv/Pool 地址和累加、错误图标签/shape/绑定等。拒绝是支持边界的一部分；新功能扩大后，需要有意识地把其中部分负例改为新的合法正例，同时保留真正错误的访存反例。
 

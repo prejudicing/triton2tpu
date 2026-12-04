@@ -1,4 +1,5 @@
 #include "triton2tpu/Conversion/Passes.h"
+#include "triton2tpu/Analysis/SelectAnalysis.h"
 #include "triton2tpu/IR/Dialects.h"
 #include "mlir/Dialect/Arith/IR/Arith.h"
 #include "mlir/Dialect/Func/IR/FuncOps.h"
@@ -21,7 +22,7 @@ struct Affine {
   bool scalar() const { return program == 0 && lane == 0; }
 };
 struct Symbolic {
-  enum Kind { Index, Pointer, Mask, Tensor, Float } kind;
+  enum Kind { Index, Pointer, Mask, Tensor, Float, Condition } kind;
   Affine address;
   int argument = -1;
   Value mask;
@@ -165,6 +166,26 @@ LogicalResult analyze(ttir::FuncOp fn, Contract c, Analysis &result) {
                                        constant.scalar, tensorIndex == 1});
         out = {Symbolic::Tensor, {}, -1, tensor.mask};
       }
+    } else if(auto neg=dyn_cast<arith::NegFOp>(op)) {
+      if(inputs[0].kind!=Symbolic::Tensor || neg.getFastmath()!=arith::FastMathFlags::none)return reject(&op,"negation requires FP32 tensor data without fastmath");
+      result.computations.push_back({"top.MulConst",op.getResult(0),{op.getOperand(0)},FloatAttr::get(Float32Type::get(fn.getContext()),-1.)});
+      out=inputs[0];
+    } else if (isa<arith::CmpFOp>(op)) {
+      if((inputs[0].kind!=Symbolic::Tensor && inputs[0].kind!=Symbolic::Float) ||
+         (inputs[1].kind!=Symbolic::Tensor && inputs[1].kind!=Symbolic::Float))return reject(&op,"data comparison requires tensor expressions or FP32 constants");
+      if(inputs[0].kind==Symbolic::Tensor && inputs[1].kind==Symbolic::Tensor && inputs[0].mask!=inputs[1].mask)return reject(&op,"comparison tensor masks differ");
+      out.kind=Symbolic::Condition;
+    } else if(auto select=dyn_cast<arith::SelectOp>(op)) {
+      if(inputs[0].kind!=Symbolic::Condition)return reject(&op,"select condition must be a proven data comparison");
+      auto plan=analyzeSelect(select,[&](Value v)->SelectValue {
+        auto it=values.find(v);if(it==values.end())return {};
+        auto a=it->second;return {a.kind==Symbolic::Tensor?v:Value(),a.kind==Symbolic::Float?a.scalar:FloatAttr()};
+      },c.finite);
+      if(failed(plan))return failure();
+      Value mask;
+      for(Value v:plan->operands) {auto a=values.lookup(v);if(mask && mask!=a.mask)return reject(&op,"select tensor masks differ");mask=a.mask;}
+      result.computations.push_back({plan->operation,op.getResult(0),plan->operands,plan->scalar});
+      out={Symbolic::Tensor,{},-1,mask};
     } else if (isa<arith::MaximumFOp, arith::MaxNumFOp>(op)) {
       if (!c.finite) return reject(&op, "ReLU requires an explicit finite-values contract; NaN semantics are not supported");
       unsigned tensorIndex = inputs[0].kind == Symbolic::Tensor ? 0 : 1;
@@ -210,11 +231,18 @@ LogicalResult analyze(ttir::FuncOp fn, Contract c, Analysis &result) {
   // Reused values and repeated operands are legal; unrelated computation is not.
   llvm::DenseSet<Value> live;
   live.insert(result.output);
-  for (const auto &computation : llvm::reverse(result.computations)) {
-    if (!live.contains(computation.result))
-      return reject(fn, "disconnected computation does not contribute to the stored result");
-    live.insert(computation.operands.begin(), computation.operands.end());
+  SmallVector<Computation> retained;
+  for(const auto &computation:llvm::reverse(result.computations)) {
+    if(!live.contains(computation.result)) {
+      // Only a source branch consumed by a proven select may be subsumed.
+      bool branchOnly=!computation.result.use_empty() && llvm::all_of(computation.result.getUsers(),[](Operation *user){return isa<arith::SelectOp>(user);});
+      if(!branchOnly)return reject(fn,"disconnected computation does not contribute to the stored result");
+      continue;
+    }
+    retained.push_back(computation);
+    live.insert(computation.operands.begin(),computation.operands.end());
   }
+  result.computations.assign(retained.rbegin(),retained.rend());
   return success();
 }
 
@@ -250,7 +278,7 @@ struct ConvertPointwise : OpRewritePattern<ttir::FuncOp> {
         state.addAttribute("is_scalar", rewriter.getBoolAttr(false));
       }
       if (computation.scalar)
-        state.addAttribute("const_val", rewriter.getF64FloatAttr(computation.scalar.getValueAsDouble()));
+        state.addAttribute(computation.target=="top.LeakyRelu"?"alpha":"const_val", rewriter.getF64FloatAttr(computation.scalar.getValueAsDouble()));
       if (computation.target == "top.Sub" || computation.target == "top.SubConst")
         state.addAttribute("is_reverse", rewriter.getBoolAttr(computation.scalar && computation.reverse));
       state.addAttribute("relu_limit", rewriter.getF64FloatAttr(-1.));

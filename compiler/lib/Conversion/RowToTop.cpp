@@ -1,5 +1,6 @@
 #include "triton2tpu/Conversion/Structured.h"
 #include "triton2tpu/IR/Dialects.h"
+#include "triton2tpu/Analysis/SelectAnalysis.h"
 #include "mlir/Dialect/Arith/IR/Arith.h"
 #include "mlir/Dialect/Func/IR/FuncOps.h"
 #include "mlir/Dialect/Math/IR/Math.h"
@@ -28,13 +29,15 @@ LogicalResult convertRows(ModuleOp module,ArrayRef<int64_t> shape,ArrayRef<int64
   auto fail=[&](Operation *op,const Twine &why)->LogicalResult{return op->emitError("row semantics: ")<<why;};
   if(shape.size()!=2 || output.size()!=2 || shape[0]<=0 || shape[1]<=0 || __int128(shape[0])*shape[1]>INT32_MAX || grid!=shape[0] || block<shape[1] ||
       block>INT32_MAX || shape[0]*block>INT32_MAX || !finite ||
-      fn.getBody().front().getNumArguments()!=2)
-    return fail(fn,"requires disjoint finite FP32 rows, grid=rows, block>=columns and one input");
+      fn.getBody().front().getNumArguments()<2)
+    return fail(fn,"requires disjoint finite FP32 rows, grid=rows, block>=columns and contiguous inputs");
   int64_t r=shape[0],c=shape[1];
   if(output[0]!=r || (output[1]!=1 && output[1]!=c))return fail(fn,"incorrect row output shape");
   OpBuilder b(module.getContext());b.setInsertionPoint(fn);
   auto type=[&](int64_t cols){return RankedTensorType::get({r,cols},b.getF32Type());};
-  auto main=b.create<func::FuncOp>(fn.getLoc(),"main",b.getFunctionType({type(c)},{type(output[1])}));
+  unsigned outputArgument=fn.getBody().front().getNumArguments()-1;
+  SmallVector<Type> inputTypes(outputArgument,type(c));
+  auto main=b.create<func::FuncOp>(fn.getLoc(),"main",b.getFunctionType(inputTypes,{type(output[1])}));
   auto *entry=main.addEntryBlock();b.setInsertionPointToStart(entry);
   int ordinal=0;
   auto emit=[&](StringRef name,ValueRange operands,int64_t cols,ArrayRef<NamedAttribute> attrs={}) {
@@ -43,8 +46,11 @@ LogicalResult convertRows(ModuleOp module,ArrayRef<int64_t> shape,ArrayRef<int64
     return b.create(state)->getResult(0);
   };
   auto attr=[&](StringRef name,Attribute value){return b.getNamedAttr(name,value);};
-  Value input=emit("top.Input",entry->getArgument(0),c,{attr("do_preprocess",b.getBoolAttr(false))});
-  input.getDefiningOp()->setLoc(NameLoc::get(b.getStringAttr("X")));
+  SmallVector<Value> inputs;
+  for(auto [i,arg]:llvm::enumerate(entry->getArguments())) {
+    Value v=emit("top.Input",arg,c,{attr("do_preprocess",b.getBoolAttr(false))});
+    v.getDefiningOp()->setLoc(NameLoc::get(b.getStringAttr(i==0?"X":i==1?"Y":"X"+std::to_string(i))));inputs.push_back(v);
+  }
   llvm::DenseMap<Value,RowValue> values;
   for(auto [i,v]:llvm::enumerate(fn.getBody().front().getArguments())) {RowValue a;a.kind=RowValue::Pointer;a.argument=i;values[v]=a;}
   Value returned;int stores=0;
@@ -96,11 +102,11 @@ LogicalResult convertRows(ModuleOp module,ArrayRef<int64_t> shape,ArrayRef<int64
           in[0].row || in[0].lane!=1 || in[0].offset || in[1].row || in[1].lane || in[1].offset!=c)
         return fail(&op,"mask must be col<columns");out.kind=RowValue::Mask;
     } else if(auto load=dyn_cast<ttir::LoadOp>(op)) {
-      if(!op.getAttrs().empty() || in.size()!=3 || in[0].kind!=RowValue::Pointer || in[0].argument!=0 ||
+      if(!op.getAttrs().empty() || in.size()!=3 || in[0].kind!=RowValue::Pointer || (in[0].argument<0 || unsigned(in[0].argument)>=outputArgument) ||
          in[0].row!=c || in[0].lane!=1 || in[0].offset || in[1].kind!=RowValue::Mask || in[2].kind!=RowValue::Constant ||
          load.getResult().getType()!=RankedTensorType::get({block},b.getF32Type()))
         return fail(&op,"load must cover each contiguous row with matching tail mask");
-      out.kind=RowValue::Data;out.columns=c;out.tensor=input;out.padding=in[2].constant;
+      out.kind=RowValue::Data;out.columns=c;out.tensor=inputs[in[0].argument];out.padding=in[2].constant;
     } else if(auto select=dyn_cast<arith::SelectOp>(op);select && in[0].kind==RowValue::Mask) {
       if(in[1].kind!=RowValue::Data || in[1].columns!=c || in[2].kind!=RowValue::Constant)return fail(&op,"tail select must preserve valid row lanes");
       out=in[1];out.padding=in[2].constant;
@@ -154,19 +160,34 @@ LogicalResult convertRows(ModuleOp module,ArrayRef<int64_t> shape,ArrayRef<int64
       out.tensor=emit(name,in[0].tensor,out.columns,isa<arith::NegFOp>(op)?SmallVector<NamedAttribute>{attr("const_val",b.getF64FloatAttr(-1.))}:isa<math::RsqrtOp>(op)?SmallVector<NamedAttribute>{attr("exponent",b.getF64FloatAttr(-.5))}:SmallVector<NamedAttribute>{});
       double p=in[0].padding;out.padding=isa<math::ExpOp>(op)?std::exp(p):isa<math::LogOp>(op)?std::log(p):isa<math::SqrtOp>(op)?std::sqrt(p):isa<math::RsqrtOp>(op)?1./std::sqrt(p):isa<math::AbsFOp>(op)?std::abs(p):-p;
     } else if(auto cmp=dyn_cast<arith::CmpFOp>(op)) {
-      if(in[0].kind!=RowValue::Data || in[1].kind!=RowValue::Constant || !std::isfinite(in[1].constant) || cmp.getPredicate()!=arith::CmpFPredicate::OGT)return fail(&op,"supports ordered data>finite constant comparison");
-      out=in[0];out.kind=RowValue::Condition;out.constant=in[1].constant;
-      out.padding=in[0].padding>in[1].constant?1:0;
-    } else if(isa<arith::SelectOp>(op)) {
-      // CV181X only implements a narrow CompareConst subset. Recover this
-      // finite-value idiom through SSA proof, not a general unsupported Where.
-      auto neg=op.getOperand(2).getDefiningOp<arith::NegFOp>();
-      if(in[0].kind!=RowValue::Condition || in[0].constant!=0 || in[1].kind!=RowValue::Data ||
-         in[0].tensor!=in[1].tensor || !neg || neg.getOperand()!=op.getOperand(1))
-        return fail(&op,"CV181X supports data-select only for proven where(x>0,x,-x) -> Abs");
-      out=in[1];out.tensor=emit("top.Abs",in[1].tensor,out.columns);out.padding=std::abs(in[1].padding);
+      if((in[0].kind!=RowValue::Data && in[0].kind!=RowValue::Constant) || (in[1].kind!=RowValue::Data && in[1].kind!=RowValue::Constant))return fail(&op,"data comparison requires tensor expressions or constants");
+      out.kind=RowValue::Condition;
+      double a=in[0].padding,d=in[1].padding;
+      if(!std::isnan(a) && !std::isnan(d)) {
+        switch(cmp.getPredicate()) {
+        case arith::CmpFPredicate::OGT:out.padding=a>d;break;
+        case arith::CmpFPredicate::OGE:out.padding=a>=d;break;
+        case arith::CmpFPredicate::OLT:out.padding=a<d;break;
+        case arith::CmpFPredicate::OLE:out.padding=a<=d;break;
+        default:break;
+        }
+      }
+    } else if(auto select=dyn_cast<arith::SelectOp>(op)) {
+      if(in[0].kind!=RowValue::Condition)return fail(&op,"select condition must be a proven data comparison");
+      auto plan=analyzeSelect(select,[&](Value v)->SelectValue {
+        auto it=values.find(v);if(it==values.end())return {};
+        auto a=it->second;return {a.kind==RowValue::Data?a.tensor:Value(),a.kind==RowValue::Constant?b.getF32FloatAttr(a.constant):FloatAttr()};
+      },finite);
+      if(failed(plan))return failure();
+      SmallVector<Value> operands;int64_t cols=1;
+      int64_t firstColumns=0;
+      for(Value v:plan->operands){auto a=values.lookup(v);if(firstColumns && a.columns!=firstColumns)return fail(&op,"tensor min/max requires equal logical shapes");firstColumns=a.columns;operands.push_back(a.tensor);cols=std::max(cols,a.columns);}
+      SmallVector<NamedAttribute> attrs;
+      if(plan->scalar)attrs.push_back(attr(plan->operation=="top.LeakyRelu"?"alpha":"const_val",b.getF64FloatAttr(plan->scalar.getValueAsDouble())));
+      out.kind=RowValue::Data;out.columns=cols;out.tensor=emit(plan->operation,operands,cols,attrs);
+      if(!std::isnan(in[0].padding))out.padding=in[0].padding?in[1].padding:in[2].padding;
     } else if(auto store=dyn_cast<ttir::StoreOp>(op)) {
-      if(!op.getAttrs().empty() || in[0].kind!=RowValue::Pointer || in[0].argument!=1 || in[0].offset || in[1].kind!=RowValue::Data || in[1].columns!=output[1])return fail(&op,"incorrect store binding");
+      if(!op.getAttrs().empty() || in[0].kind!=RowValue::Pointer || in[0].argument!=int(outputArgument) || in[0].offset || in[1].kind!=RowValue::Data || in[1].columns!=output[1])return fail(&op,"incorrect store binding");
       if(output[1]==1) {
         if(in[0].row!=1 || in[0].lane || store.getMask())return fail(&op,"reduction store must write one scalar per row");
       } else if(in[0].row!=c || in[0].lane!=1 || in.size()!=3 || in[2].kind!=RowValue::Mask)return fail(&op,"store must cover each output row exactly once");
@@ -175,8 +196,16 @@ LogicalResult convertRows(ModuleOp module,ArrayRef<int64_t> shape,ArrayRef<int64
     if(op.getNumResults())values[op.getResult(0)]=out;
   }
   if(stores!=1 || !returned)return fail(fn,"requires one row result store");
+  if(returned.getDefiningOp<top::InputOp>()) {
+    returned=emit("top.Copy",returned,c,{attr("shape",b.getI64ArrayAttr({1,1,r,c})),attr("input_stride",b.getI64ArrayAttr({r*c,r*c,c,1})),attr("output_stride",b.getI64ArrayAttr({r*c,r*c,c,1}))});
+  }
   returned.getDefiningOp()->setLoc(NameLoc::get(b.getStringAttr("result")));
-  b.create<func::ReturnOp>(fn.getLoc(),returned);fn.erase();
+  b.create<func::ReturnOp>(fn.getLoc(),returned);
+  // Remove source branches subsumed by select recovery and unused input ops.
+  // No further symbolic evaluation takes place after this reverse walk.
+  for(Operation &op:llvm::make_early_inc_range(llvm::reverse(*entry)))
+    if(isOpTriviallyDead(&op))op.erase();
+  fn.erase();
   module.setSymName("kernel");
   for(auto [key,value]:{std::pair{"module.chip","ALL"},{"module.platform","TPULANG"},{"module.state","TOP_F32"},{"module.top_run_mode","STATIC"},{"module.weight_file","weights.npz"}})module->setAttr(key,b.getStringAttr(value));
   return success();
