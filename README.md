@@ -1,6 +1,6 @@
 # Triton2TPU
 
-板端配套：[Milk-V SG200X SDK](third_party/README.md) 已作为普通目录纳入父仓库，包含 RISC-V `model_runner`、runtime 库和接口头文件，无需再 clone 子仓库；尚未部署到板端。
+板端配套：[Milk-V SG200X SDK](third_party/README.md) 已作为普通目录纳入父仓库，包含 RISC-V `model_runner`、runtime 库和接口头文件，无需再 clone 子仓库；已完成当前板端SDK传输和runner启动检查，模型推理验证待进行。
 
 最新：[P2 标量、多输入和 rank 接口](docs/POINTWISE_EXTENDED.md) 已支持向量/矩阵逻辑形状；273项原生检查和45个新部署/执行用例通过。BF16 标量路径包含官方 LUT 近似，精度边界单独记录。
 

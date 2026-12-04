@@ -27,7 +27,7 @@
 
 静态检查确认 `bin/model_runner` 是 RISC-V 64位、double-float ABI 的动态可执行程序，解释器为 `/lib/ld-musl-riscv64v0p7_xthead.so.1`，链接同目录 SDK 中的 libcviruntime/libcvikernel/libcnpy 等库。它不是 WSL x86_64 上的 CModel runner，不应直接在电脑上运行。
 
-此前板端已确认 `uname -m` 为 riscv64，存在 `/dev/cvi-tpu0` 和 `/mnt/system/lib/libcviruntime.so`。仅同为 RISC-V 仍不能代替 loader、动态库、模型格式及实际执行兼容性验证；本次导入未向板子安装或执行任何程序。
+此前板端已确认 `uname -m` 为 riscv64，存在 `/dev/cvi-tpu0` 和 `/mnt/system/lib/libcviruntime.so`。仅同为 RISC-V 仍不能代替 loader、动态库、模型格式及实际执行兼容性验证；后续已传到当前板子的 `/mnt/tpu/tpu-sdk-sg200x`，281个上游文件/链接的哈希和模式核对通过，runner已能启动并打印 runtime 版本；尚未执行模型。
 
 ### 后续部署方式
 
@@ -44,7 +44,7 @@ cd /mnt/tpu/tpu-sdk-sg200x
 source ./envs_tpu_sdk.sh
 ```
 
-然后可检查 `bin/model_runner --help`。模型和输入文件准备好、兼容性确认后，再通过 `model_runner --model ... --input ... --output ...` 执行。上述是后续手工部署步骤，本次没有执行这些远程操作。
+这个版本不接受 `--help`：它会启动并打印用法，但以参数错误退出，不应将该退出码误认为动态库加载失败。模型和输入文件准备好、兼容性确认后，再通过 `model_runner --model ... --input ... --output ...` 执行。上述保留为新板子的手工部署参考；当前板子已完成传输，无需重复复制。系统原有 runtime 未覆盖。启动输出为 `Cvitek Runtime (1.4.0)t4.1.0-23-gb920beb@20230910`。
 
 ### 版权与来源
 
