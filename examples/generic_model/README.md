@@ -2,6 +2,7 @@
 
 这里的模型通过普通 Python 组合符号张量和真实 Triton kernel，不手写 graph.json 或 invocation.json。
 
+- [pointwise_dag.py](pointwise_dag.py)：一个 kernel 内组合多个 Add/Sub/Mul/ReLU，包含分支汇合和中间值复用。命令及验证见 [P1 说明](../../docs/POINTWISE_DAG.md)。
 - [model.py](model.py)：Add→ReLU 和带残差、多输出的第二个入口。
 - [weighted.py](weighted.py)：Conv→MaxPool→AvgPool→Flatten→FC，包含冻结参数。
 - [make_weights.py](make_weights.py)：生成小分类器的受控权重，仅用于流程和计算正确性测试。

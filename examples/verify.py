@@ -51,18 +51,19 @@ def main():
         import tpu_mlir
         os.environ["LD_LIBRARY_PATH"] = safe
         from utils.mlir_parser import MlirParser, Operation as ParsedOperation
-        parsed = MlirParser(str(out/"model.tpu.mlir"))
-        physical = [ParsedOperation.outputs(v.owner)[list(v.owner.results).index(v)] for v in parsed.return_op.operands]
-        assert len(physical) == len(request["outputs"])
         shapes = {n["name"]: tuple(n["shape"]) for n in json.loads((out/"graph.json").read_text())["nodes"]}
-        raw, logical = np.load(result/"cmodel.npz"), {}
-        for name, runtime in zip(request["outputs"], physical):
-            array, shape = raw[runtime], shapes[name]
-            abi = shape+(1, 1) if len(shape) == 2 else shape
-            if array.shape != abi:
-                raise ValueError(f"CVI output ABI mismatch for {name}: {array.shape} != {abi}")
-            logical[name] = array.reshape(shape)
-        np.savez(result/"cmodel.logical.npz", **logical)
+        for stage in ('top', 'tpu', 'cmodel'):
+            parsed = MlirParser(str(out/('model.top.mlir' if stage == 'top' else 'model.tpu.mlir')))
+            physical = [ParsedOperation.outputs(v.owner)[list(v.owner.results).index(v)] for v in parsed.return_op.operands]
+            assert len(physical) == len(request["outputs"])
+            raw, logical = np.load(result/(stage+'.npz')), {}
+            for name, runtime in zip(request["outputs"], physical):
+                array, shape = raw[runtime], shapes[name]
+                abi = shape+(1, 1) if stage == 'cmodel' and len(shape) == 2 else shape
+                if array.shape != abi:
+                    raise ValueError(f"{stage} output ABI mismatch for {name}: {array.shape} != {abi}")
+                logical[name] = array.reshape(shape)
+            np.savez(result/(stage+'.logical.npz'), **logical)
 
 
 if __name__ == '__main__':

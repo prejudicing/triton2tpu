@@ -6,6 +6,7 @@
 #include "mlir/Pass/Pass.h"
 #include "mlir/Transforms/GreedyPatternRewriteDriver.h"
 #include "llvm/ADT/DenseMap.h"
+#include "llvm/ADT/DenseSet.h"
 #include <limits>
 
 using namespace mlir;
@@ -66,7 +67,7 @@ LogicalResult analyze(ttir::FuncOp fn, Contract c, Analysis &result) {
   }
   auto canonical = Affine{c.block, 1, 0};
   auto vec = RankedTensorType::get({c.block}, Float32Type::get(fn.getContext()));
-  int stores = 0, binaries = 0, relus = 0, loads = 0;
+  int stores = 0;
   for (Operation &op : block) {
     if (isa<ttir::ReturnOp>(op)) continue;
     SmallVector<Symbolic> inputs;
@@ -136,19 +137,15 @@ LogicalResult analyze(ttir::FuncOp fn, Contract c, Analysis &result) {
         return reject(&op, "load must read X/Y at the exact flat index with the canonical mask");
       out = {Symbolic::Tensor, {}, inputs[0].argument, load.getMask()};
       result.loads.insert({load.getResult(), inputs[0].argument});
-      ++loads;
     } else if (isa<arith::AddFOp, arith::SubFOp, arith::MulFOp>(op)) {
       auto fastmath = cast<arith::ArithFastMathInterface>(op).getFastMathFlagsAttr().getValue();
       if (inputs[0].kind != Symbolic::Tensor || inputs[1].kind != Symbolic::Tensor ||
-          inputs[0].argument < 0 || inputs[1].argument < 0 ||
-          inputs[0].argument == inputs[1].argument ||
           inputs[0].mask != inputs[1].mask || op.getResult(0).getType() != vec ||
           fastmath != arith::FastMathFlags::none)
-        return reject(&op, "binary op requires two distinct input loads with identical masks and no fast-math");
+        return reject(&op, "binary op requires tensor expressions with identical masks and no fast-math");
       StringRef target = isa<arith::AddFOp>(op) ? "top.Add" : isa<arith::SubFOp>(op) ? "top.Sub" : "top.Mul";
       result.computations.push_back({target, op.getResult(0), {op.getOperand(0), op.getOperand(1)}});
       out = {Symbolic::Tensor, {}, -1, inputs[0].mask};
-      ++binaries;
     } else if (isa<arith::MaximumFOp, arith::MaxNumFOp>(op)) {
       if (!c.finite) return reject(&op, "ReLU requires an explicit finite-values contract; NaN semantics are not supported");
       unsigned tensorIndex = inputs[0].kind == Symbolic::Tensor ? 0 : 1;
@@ -157,13 +154,8 @@ LogicalResult analyze(ttir::FuncOp fn, Contract c, Analysis &result) {
       if (tensor.kind != Symbolic::Tensor || zero.kind != Symbolic::Float || !zero.isZero ||
           op.getResult(0).getType() != vec || fastmath != arith::FastMathFlags::none)
         return reject(&op, "ReLU requires maximum(tensor, zero) with no fast-math");
-      if (tensor.argument < 0 && (result.computations.size() != 1 ||
-          result.computations.back().target != "top.Add" ||
-          result.computations.back().result != op.getOperand(tensorIndex)))
-        return reject(&op, "only standalone ReLU or Add followed by ReLU is supported");
       result.computations.push_back({"top.Relu", op.getResult(0), {op.getOperand(tensorIndex)}});
       out = {Symbolic::Tensor, {}, -1, tensor.mask};
-      ++relus;
     } else if (auto store = dyn_cast<ttir::StoreOp>(op)) {
       if (!op.getAttrs().empty()) return reject(&op, "store modifiers are not supported");
       if (inputs[0].kind != Symbolic::Pointer || inputs[0].argument != 2 ||
@@ -192,13 +184,18 @@ LogicalResult analyze(ttir::FuncOp fn, Contract c, Analysis &result) {
       values.insert({op.getResult(0), out});
     }
   }
-  if (stores != 1 || binaries > 1 || relus > 1 || binaries+relus < 1 ||
-      loads != (binaries ? 2 : 1) || result.computations.back().result != result.output)
-    return reject(fn, "requires one pointwise result: Add/Sub/Mul, ReLU, or Add followed by ReLU");
-  if (binaries && relus && (result.computations.front().target != "top.Add" ||
-      result.computations.back().target != "top.Relu" ||
-      result.computations.back().operands.front() != result.computations.front().result))
-    return reject(fn, "only a connected Add followed by ReLU is supported");
+  if (stores != 1 || result.computations.empty() || result.computations.back().result != result.output)
+    return reject(fn, "requires one pointwise result rooted in the final computation");
+  // The source block already gives a topological SSA order. Walk backwards from
+  // the stored value to prove that all retained arithmetic belongs to this DAG.
+  // Reused values and repeated operands are legal; unrelated computation is not.
+  llvm::DenseSet<Value> live;
+  live.insert(result.output);
+  for (const auto &computation : llvm::reverse(result.computations)) {
+    if (!live.contains(computation.result))
+      return reject(fn, "disconnected computation does not contribute to the stored result");
+    live.insert(computation.operands.begin(), computation.operands.end());
+  }
   return success();
 }
 
@@ -221,9 +218,9 @@ struct ConvertPointwise : OpRewritePattern<ttir::FuncOp> {
     }
     llvm::DenseMap<Value, Value> tensors;
     for (auto [value, argument] : analysis.loads) tensors.insert({value, inputs[argument]});
-    for (const auto &computation : analysis.computations) {
+    for (auto [index, computation] : llvm::enumerate(analysis.computations)) {
       bool last = computation.result == analysis.output;
-      StringRef name = last ? "result" : "binary";
+      std::string name = last ? "result" : "expr_"+std::to_string(index);
       OperationState state(NameLoc::get(rewriter.getStringAttr(name)), computation.target);
       for (Value value : computation.operands) state.addOperands(tensors.lookup(value));
       state.addTypes(type);

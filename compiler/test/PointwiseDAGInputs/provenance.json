@@ -1,0 +1,757 @@
+{
+  "source": "examples/generic_model/pointwise_dag.py",
+  "source_sha256": "b00f2a292adb33612696cfe0aa2c684960e999bdee08995183880ff7d5dab2e3",
+  "triton": "3.9.0",
+  "target": "cuda:86",
+  "enable_fp_fusion": false,
+  "kernels": [
+    {
+      "file": "mul_chain-256.ttir",
+      "sha256": "bb265ea7dc86ffc677ad30be174c251a762dce1492703c7480f093318a2a9403",
+      "entry": "mul_chain",
+      "constants": {
+        "N": 256,
+        "MODE": 0,
+        "BLOCK": 256,
+        "BAD_ADDRESS": false,
+        "BAD_MASK": false,
+        "THRESHOLD": 0
+      },
+      "n": 256,
+      "grid": [
+        1
+      ],
+      "block": 256,
+      "dag": [
+        [
+          "Add",
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        [
+          "Mul",
+          [
+            0,
+            "Y"
+          ]
+        ]
+      ],
+      "expected": "accept",
+      "diagnostic": null
+    },
+    {
+      "file": "mul_chain-1025.ttir",
+      "sha256": "35e0e6fbaac0ac8ab504dcb3fca3af8873d20e4c3d4d40f7b97b578fc834573a",
+      "entry": "mul_chain",
+      "constants": {
+        "N": 1025,
+        "MODE": 0,
+        "BLOCK": 256,
+        "BAD_ADDRESS": false,
+        "BAD_MASK": false,
+        "THRESHOLD": 0
+      },
+      "n": 1025,
+      "grid": [
+        5
+      ],
+      "block": 256,
+      "dag": [
+        [
+          "Add",
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        [
+          "Mul",
+          [
+            0,
+            "Y"
+          ]
+        ]
+      ],
+      "expected": "accept",
+      "diagnostic": null
+    },
+    {
+      "file": "sub_relu-256.ttir",
+      "sha256": "d98716c10ae7e50284dd2eaf540c7b29d9ac4ceb4370b99ac17d85238e029648",
+      "entry": "sub_relu",
+      "constants": {
+        "N": 256,
+        "MODE": 1,
+        "BLOCK": 256,
+        "BAD_ADDRESS": false,
+        "BAD_MASK": false,
+        "THRESHOLD": 0
+      },
+      "n": 256,
+      "grid": [
+        1
+      ],
+      "block": 256,
+      "dag": [
+        [
+          "Sub",
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        [
+          "Relu",
+          [
+            0
+          ]
+        ]
+      ],
+      "expected": "accept",
+      "diagnostic": null
+    },
+    {
+      "file": "sub_relu-1025.ttir",
+      "sha256": "e706686e18fe7d0ae1e151a611aa2fbc3525dfa8b2fbbfe9e211285e16fe3378",
+      "entry": "sub_relu",
+      "constants": {
+        "N": 1025,
+        "MODE": 1,
+        "BLOCK": 256,
+        "BAD_ADDRESS": false,
+        "BAD_MASK": false,
+        "THRESHOLD": 0
+      },
+      "n": 1025,
+      "grid": [
+        5
+      ],
+      "block": 256,
+      "dag": [
+        [
+          "Sub",
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        [
+          "Relu",
+          [
+            0
+          ]
+        ]
+      ],
+      "expected": "accept",
+      "diagnostic": null
+    },
+    {
+      "file": "fork_join-256.ttir",
+      "sha256": "ccf9ada9516b664ee2373b9878ea6a425bed7a82fa49c2460c8165c0075db28e",
+      "entry": "fork_join",
+      "constants": {
+        "N": 256,
+        "MODE": 2,
+        "BLOCK": 256,
+        "BAD_ADDRESS": false,
+        "BAD_MASK": false,
+        "THRESHOLD": 0
+      },
+      "n": 256,
+      "grid": [
+        1
+      ],
+      "block": 256,
+      "dag": [
+        [
+          "Add",
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        [
+          "Sub",
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        [
+          "Mul",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Relu",
+          [
+            2
+          ]
+        ]
+      ],
+      "expected": "accept",
+      "diagnostic": null
+    },
+    {
+      "file": "fork_join-1025.ttir",
+      "sha256": "9e358ca37297992380546615a007e01c12418d588a48f115b0f893683acf937d",
+      "entry": "fork_join",
+      "constants": {
+        "N": 1025,
+        "MODE": 2,
+        "BLOCK": 256,
+        "BAD_ADDRESS": false,
+        "BAD_MASK": false,
+        "THRESHOLD": 0
+      },
+      "n": 1025,
+      "grid": [
+        5
+      ],
+      "block": 256,
+      "dag": [
+        [
+          "Add",
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        [
+          "Sub",
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        [
+          "Mul",
+          [
+            0,
+            1
+          ]
+        ],
+        [
+          "Relu",
+          [
+            2
+          ]
+        ]
+      ],
+      "expected": "accept",
+      "diagnostic": null
+    },
+    {
+      "file": "shared_value-256.ttir",
+      "sha256": "8be2fca4debd7750d25002ab395b3aeed9cca56a0f88e8cc2757817a076c19f0",
+      "entry": "shared_value",
+      "constants": {
+        "N": 256,
+        "MODE": 3,
+        "BLOCK": 256,
+        "BAD_ADDRESS": false,
+        "BAD_MASK": false,
+        "THRESHOLD": 0
+      },
+      "n": 256,
+      "grid": [
+        1
+      ],
+      "block": 256,
+      "dag": [
+        [
+          "Add",
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        [
+          "Mul",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Sub",
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        [
+          "Add",
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "expected": "accept",
+      "diagnostic": null
+    },
+    {
+      "file": "shared_value-1025.ttir",
+      "sha256": "cda06324ef825d20fe1810c14d31b3d1716164b74fae17db9c36e18257354271",
+      "entry": "shared_value",
+      "constants": {
+        "N": 1025,
+        "MODE": 3,
+        "BLOCK": 256,
+        "BAD_ADDRESS": false,
+        "BAD_MASK": false,
+        "THRESHOLD": 0
+      },
+      "n": 1025,
+      "grid": [
+        5
+      ],
+      "block": 256,
+      "dag": [
+        [
+          "Add",
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        [
+          "Mul",
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          "Sub",
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        [
+          "Add",
+          [
+            1,
+            2
+          ]
+        ]
+      ],
+      "expected": "accept",
+      "diagnostic": null
+    },
+    {
+      "file": "parallel_relu-256.ttir",
+      "sha256": "7144c351d4b7068175e14c576f13f6a964c18c32287fa186796ab093c103957b",
+      "entry": "parallel_relu",
+      "constants": {
+        "N": 256,
+        "MODE": 4,
+        "BLOCK": 256,
+        "BAD_ADDRESS": false,
+        "BAD_MASK": false,
+        "THRESHOLD": 0
+      },
+      "n": 256,
+      "grid": [
+        1
+      ],
+      "block": 256,
+      "dag": [
+        [
+          "Add",
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        [
+          "Relu",
+          [
+            0
+          ]
+        ],
+        [
+          "Sub",
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        [
+          "Relu",
+          [
+            2
+          ]
+        ],
+        [
+          "Add",
+          [
+            1,
+            3
+          ]
+        ]
+      ],
+      "expected": "accept",
+      "diagnostic": null
+    },
+    {
+      "file": "parallel_relu-1025.ttir",
+      "sha256": "dae0942f618934ce16a79840f68cc227a38e843929f5eda6a6017ed9b896c33c",
+      "entry": "parallel_relu",
+      "constants": {
+        "N": 1025,
+        "MODE": 4,
+        "BLOCK": 256,
+        "BAD_ADDRESS": false,
+        "BAD_MASK": false,
+        "THRESHOLD": 0
+      },
+      "n": 1025,
+      "grid": [
+        5
+      ],
+      "block": 256,
+      "dag": [
+        [
+          "Add",
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        [
+          "Relu",
+          [
+            0
+          ]
+        ],
+        [
+          "Sub",
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        [
+          "Relu",
+          [
+            2
+          ]
+        ],
+        [
+          "Add",
+          [
+            1,
+            3
+          ]
+        ]
+      ],
+      "expected": "accept",
+      "diagnostic": null
+    },
+    {
+      "file": "relu_mul-256.ttir",
+      "sha256": "18269ebadab3ebf1a95b4eaa208b03ed99a6f843e3054c3ed1ccaa928e07d8c8",
+      "entry": "relu_mul",
+      "constants": {
+        "N": 256,
+        "MODE": 5,
+        "BLOCK": 256,
+        "BAD_ADDRESS": false,
+        "BAD_MASK": false,
+        "THRESHOLD": 0
+      },
+      "n": 256,
+      "grid": [
+        1
+      ],
+      "block": 256,
+      "dag": [
+        [
+          "Relu",
+          [
+            "X"
+          ]
+        ],
+        [
+          "Mul",
+          [
+            0,
+            "Y"
+          ]
+        ]
+      ],
+      "expected": "accept",
+      "diagnostic": null
+    },
+    {
+      "file": "relu_mul-1025.ttir",
+      "sha256": "55931d0fe7c0142c5f1fdaf9980aea9d2a53a5b05be39529f3f52c9f073f880b",
+      "entry": "relu_mul",
+      "constants": {
+        "N": 1025,
+        "MODE": 5,
+        "BLOCK": 256,
+        "BAD_ADDRESS": false,
+        "BAD_MASK": false,
+        "THRESHOLD": 0
+      },
+      "n": 1025,
+      "grid": [
+        5
+      ],
+      "block": 256,
+      "dag": [
+        [
+          "Relu",
+          [
+            "X"
+          ]
+        ],
+        [
+          "Mul",
+          [
+            0,
+            "Y"
+          ]
+        ]
+      ],
+      "expected": "accept",
+      "diagnostic": null
+    },
+    {
+      "file": "square-256.ttir",
+      "sha256": "cf8c3d97816e138f60e2d505f2b3bf27f7dd589f61931f1c1d08e7019ffb6284",
+      "entry": "square",
+      "constants": {
+        "N": 256,
+        "MODE": 6,
+        "BLOCK": 256,
+        "BAD_ADDRESS": false,
+        "BAD_MASK": false,
+        "THRESHOLD": 0
+      },
+      "n": 256,
+      "grid": [
+        1
+      ],
+      "block": 256,
+      "dag": [
+        [
+          "Mul",
+          [
+            "X",
+            "X"
+          ]
+        ]
+      ],
+      "expected": "accept",
+      "diagnostic": null
+    },
+    {
+      "file": "square-1025.ttir",
+      "sha256": "335eb32abdf977a9475ffb0db418178662929daab8344a7b282e1500f447a57c",
+      "entry": "square",
+      "constants": {
+        "N": 1025,
+        "MODE": 6,
+        "BLOCK": 256,
+        "BAD_ADDRESS": false,
+        "BAD_MASK": false,
+        "THRESHOLD": 0
+      },
+      "n": 1025,
+      "grid": [
+        5
+      ],
+      "block": 256,
+      "dag": [
+        [
+          "Mul",
+          [
+            "X",
+            "X"
+          ]
+        ]
+      ],
+      "expected": "accept",
+      "diagnostic": null
+    },
+    {
+      "file": "ordered_sub-256.ttir",
+      "sha256": "aa29567a6e0a8d77770acca296e047ac5b3c0df6392069411d331e20ae30592c",
+      "entry": "ordered_sub",
+      "constants": {
+        "N": 256,
+        "MODE": 7,
+        "BLOCK": 256,
+        "BAD_ADDRESS": false,
+        "BAD_MASK": false,
+        "THRESHOLD": 0
+      },
+      "n": 256,
+      "grid": [
+        1
+      ],
+      "block": 256,
+      "dag": [
+        [
+          "Sub",
+          [
+            "Y",
+            "X"
+          ]
+        ],
+        [
+          "Add",
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        [
+          "Mul",
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "expected": "accept",
+      "diagnostic": null
+    },
+    {
+      "file": "ordered_sub-1025.ttir",
+      "sha256": "ffde475c018de16b657fbcb693aaba57ec5863754650dee362b8ef3242a56bce",
+      "entry": "ordered_sub",
+      "constants": {
+        "N": 1025,
+        "MODE": 7,
+        "BLOCK": 256,
+        "BAD_ADDRESS": false,
+        "BAD_MASK": false,
+        "THRESHOLD": 0
+      },
+      "n": 1025,
+      "grid": [
+        5
+      ],
+      "block": 256,
+      "dag": [
+        [
+          "Sub",
+          [
+            "Y",
+            "X"
+          ]
+        ],
+        [
+          "Add",
+          [
+            "X",
+            "Y"
+          ]
+        ],
+        [
+          "Mul",
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "expected": "accept",
+      "diagnostic": null
+    },
+    {
+      "file": "reject-address-1025.ttir",
+      "sha256": "8d1c37227c793779cee38d98ca379806afd0b09dc33aa455b7d24593f597c957",
+      "entry": "reject-address",
+      "constants": {
+        "N": 1025,
+        "MODE": 2,
+        "BLOCK": 256,
+        "BAD_ADDRESS": true,
+        "BAD_MASK": false,
+        "THRESHOLD": 0
+      },
+      "n": 1025,
+      "grid": [
+        5
+      ],
+      "block": 256,
+      "dag": [],
+      "expected": "reject",
+      "diagnostic": "load must read"
+    },
+    {
+      "file": "reject-mask-1025.ttir",
+      "sha256": "f16b631cbcd48f90fe93fc40a221069eb9df82db22f629a616320207495f3335",
+      "entry": "reject-mask",
+      "constants": {
+        "N": 1025,
+        "MODE": 2,
+        "BLOCK": 256,
+        "BAD_ADDRESS": false,
+        "BAD_MASK": true,
+        "THRESHOLD": 0
+      },
+      "n": 1025,
+      "grid": [
+        5
+      ],
+      "block": 256,
+      "dag": [],
+      "expected": "reject",
+      "diagnostic": "requires exact mask"
+    },
+    {
+      "file": "reject-threshold-1025.ttir",
+      "sha256": "1966a9b615b3c1e3744884c58cdf2389b91a06a5f0fd8c9288c8ec47af22698f",
+      "entry": "reject-threshold",
+      "constants": {
+        "N": 1025,
+        "MODE": 2,
+        "BLOCK": 256,
+        "BAD_ADDRESS": false,
+        "BAD_MASK": false,
+        "THRESHOLD": 1
+      },
+      "n": 1025,
+      "grid": [
+        5
+      ],
+      "block": 256,
+      "dag": [],
+      "expected": "reject",
+      "diagnostic": "ReLU requires maximum"
+    },
+    {
+      "file": "reject-scalar-1025.ttir",
+      "sha256": "e3c55e424e65867936551c6db0f3a20003bb3120789cc897652b9ce152531894",
+      "entry": "reject-scalar",
+      "constants": {
+        "N": 1025,
+        "MODE": 8,
+        "BLOCK": 256,
+        "BAD_ADDRESS": false,
+        "BAD_MASK": false,
+        "THRESHOLD": 0
+      },
+      "n": 1025,
+      "grid": [
+        5
+      ],
+      "block": 256,
+      "dag": [],
+      "expected": "reject",
+      "diagnostic": "tensor expressions"
+    }
+  ]
+}

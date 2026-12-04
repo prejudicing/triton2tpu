@@ -1,5 +1,7 @@
 # Triton2TPU
 
+最新升级：[P1 可组合逐元素表达式](docs/POINTWISE_DAG.md)，支持一个 kernel 内多步 Add/Sub/Mul/ReLU、分支与共享值。222项原生检查及16个目标模型受控数值比较通过。
+
 当前开发分支：`dev/generic-model-export`。新接口说明见 [通用静态模型导出](docs/GENERIC_EXPORT.md)，示例见 [examples/generic_model](examples/generic_model/README.md)。前端从符号张量和 kernel 调用自动生成图及契约，编译命令不执行推理。`release/0.1` 保持独立。
 
 开发包现使用根目录 `src/`、`pyproject.toml` 和固定 GPU dev 依赖组；旧的 `uv run --locked` GPU 工作流保留，后端仍为独立 Python3.10 环境。以下历史实验记录按其原阶段保留，旧实验的 `--run` 不属于新的纯编译接口。

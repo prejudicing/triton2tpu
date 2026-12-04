@@ -1,6 +1,6 @@
 # 当前转换能力清单
 
-核对日期：2026-12-01。以当前正式 C++ 工程为准；状态不包含计划中的功能。下一步见 [ROADMAP.md](ROADMAP.md)。
+核对日期：2026-12-04。以当前正式 C++ 工程为准；状态不包含计划中的功能。下一步见 [ROADMAP.md](ROADMAP.md)。
 
 2026-12-03 入口补充：[ResNet18 的统一源码编译入口](../examples/pytorch_resnet18/README.md) 已完成本例的自动准备/导出/调用串联，编译包和目标中间产物集中到同一输出目录。模型连接仍来自显式 topology/export 接口，未扩展为任意宿主代码捕获；下列计算支持范围保持不变。
 
@@ -21,9 +21,9 @@
 
 | 编号 | 计算语义 | 当前 Top 结果 | 已支持的写法/条件 | 源码入口 | 实现与证据 |
 | --- | --- | --- | --- | --- | --- |
-| C01 | Add | `top.Add` | 两个不同输入 load，同 shape、相同扁平地址和 Mask，无 fast-math | 已支持 | `TTIRToTop.cpp`；逐元素两种长度，源码组合例 |
+| C01 | Add | `top.Add` | 输入或中间结果，同值可复用；同 shape、相同扁平地址和 Mask，无 fast-math | 已支持 | `TTIRToTop.cpp`；逐元素两种长度，源码组合例 |
 | C02 | Sub | `top.Sub` | 同上；保持左右操作数顺序，不将减法视作可交换 | 已支持 | 同上；源码 `difference` 输出指针在前 |
-| C03 | Mul | `top.Mul` | 同上；不包含任意常量乘法和多层表达式 | 已支持 | 同上；两个长度的原生端到端证据 |
+| C03 | Mul | `top.Mul` | 同上；支持多层组合，不包含任意标量常量乘法 | 已支持 | 同上；两个长度的原生端到端证据 |
 | C04 | ReLU | `top.Relu` | `maxnumf/maximumf(x,0)`，零可在任一侧；显式有限值契约 | 已支持，包括真实两指针函数 | 同上；源码 `activation` |
 | C05 | Add→ReLU | `top.Add` → `top.Relu` | 必须是连通的 Add 结果送入零阈值 ReLU；官方优化可再融合 | 已支持 | 同上；源码 `residual_activation` |
 | C06 | Conv2D | `top.Conv` + 常量 W/[B] | batch1、NCHW/OIHW、FP32、group1/dilation1；KH/KW 各取 1/3/7，SH/SW 各取 1/2；静态展开或受限 CI 循环 | 已支持较窄自动候选，见下节 | `ConvAnalysis.cpp`、`TTIRConvToTop.cpp`；23 个独立模型、完整 ResNet18 |
@@ -127,3 +127,7 @@ FC 的常量转置由原生 Top 构造，官方优化折叠；固定后端直接
 ## 通用静态模型前端（2026-12-04）
 
 `dev/generic-model-export` 已新增显式符号调用捕获：模型入口+TensorSpec生成真实TTIR、连接、契约和权重包，无需用户手写JSON。C++对通用kernel节点仍复用现有单算子语义恢复；未扩展本表的计算语义集合。支持静态残差、多输出、冻结参数和既有rank4→rank2连续view。接口/限制见[通用模型导出](../docs/GENERIC_EXPORT.md)。四个新模型独立CModel受控精确比较通过，原198项回归通过；不表示任意混合模型、动态形状或板端已支持。
+
+## P1 逐元素表达式图（2026-12-04）
+
+已扩展为 Add/Sub/Mul/ReLU 的连通 SSA DAG，支持分支汇合和共享值，仍限最多两个输入缓冲区、单目的指针、rank4 静态连续 FP32。原生222项及16个新模型的Top/Tpu/CModel受控精确比较通过，通用前端四模型回归通过。来源、命令及数值前提见[P1说明](../docs/POINTWISE_DAG.md)。未包含普通rank、标量、广播或板端升级。

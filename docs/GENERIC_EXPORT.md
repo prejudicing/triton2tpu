@@ -66,7 +66,7 @@ uv run --locked triton2tpu compile examples/generic_model/model.py \
 
 如果尚无 CPU 环境，先按 [原开发环境步骤](../01-environment-validation/README.md) 建立 `.venv-cmodel`。新安装也可以使用根目录 `install.py` 构建两个环境，但不要覆盖已有安装。
 
-不需要 `--invocation`，也不需要编写 graph 或算子标签。`--finite-values` 是用户明确声明输入满足有限值约定，默认不假定，不扫描运行数据；例子里的 ReLU 转换依赖此约定。
+不需要 `--invocation`，也不需要编写 graph 或算子标签。`--finite-values` 是用户明确声明 ReLU 消费的值（含中间结果）满足有限值约定，默认不假定，不扫描运行数据；例子里的 ReLU 转换依赖此约定。
 
 将 `--entry model` 改为 `--entry residual`，使用另一个新输出目录，即可编译带残差连接和两个输出的不同网络结构，无需修改编译器。
 
@@ -134,3 +134,5 @@ CUDA_VISIBLE_DEVICES='' uv run --locked python compiler/test/check_frontend.py \
 ### 本轮实际结果
 
 `compiler/results/generic-frontend-final/report.json` 为 passed，包含四个模型的原生编译、官方代码生成和独立 CModel 精确比较，以及契约/不支持语义的拒绝检查。原生 CTest 五组共 198 项通过。CLI 的残差和带权重分类器纯编译分别位于 `compiler/results/generic-cli-final/`、`compiler/results/generic-weighted-cli-final/`；编译报告只有编译阶段，未执行 CModel。以上为受控小模型软件验证，没有重新运行 ImageNetV2 全量，也没有板端指标。
+
+逐元素内核的多步组合、共享值和分支汇合已在 [P1 升级](POINTWISE_DAG.md) 完成，rank/广播/常量的限制见该说明。
