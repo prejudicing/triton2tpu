@@ -1,6 +1,6 @@
 # Triton2TPU 开发阶段与转换清单
 
-更新时间：2026-12-01。状态依据当前 `compiler/` 源码、测试 fixture 和已保存实验报告核对。本次仅整理文档，没有新增转换规则或重跑编译、推理。
+更新时间：2026-12-05。当前新增计算与实际验收见 [P3/P4](../docs/STRUCTURED_P3_P4.md)。以下2026-12-01基线叙述保留作为历史，当前支持范围以转换清单及专题说明为准。
 
 2026-12-03 入口进展：[ResNet18 示例](../examples/pytorch_resnet18/README.md) 已支持在一个目录中用 `compile.py` 串起权重准备、真实导出、C++ 编译与 CModel 验证，产物全部集中保存；本例模型仍显式提供拓扑，不表示 P6 的通用图捕获已完成。原 198 项检查和语言支持范围不因封装入口而增加。
 
@@ -13,6 +13,7 @@
 | 文档 | 用途 |
 | --- | --- |
 | [CONVERSION_MATRIX.md](CONVERSION_MATRIX.md) | 当前支持哪些计算、支持哪种写法、对应源码、限制与验证证据 |
+| [P3/P4](../docs/STRUCTURED_P3_P4.md) | 新增行归约/数学/Softmax/Norm、分块MatMul与目标限制、复现命令 |
 | [ROADMAP.md](ROADMAP.md) | 后续开发优先级、任务编号、依赖和验收条件 |
 | [现有源码入口](../compiler/SOURCE_ENTRY.md) | 当前怎样把用户 Triton 函数编译成 `.cvimodel` |
 | [现有模型编译器](../compiler/MODEL_COMPILER.md) | 怎样把已提供拓扑的多个 kernel 连接成完整模型 |

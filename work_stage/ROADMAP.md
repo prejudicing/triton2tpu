@@ -1,6 +1,6 @@
 # 面向用户自写 Triton 的开发路线
 
-更新日期：2026-12-04。本文是下一阶段计划，复选框未勾选的功能均未完成。现有能力和证据见 [CONVERSION_MATRIX.md](CONVERSION_MATRIX.md)。任务按依赖推进，不预估未经验证的工期。
+更新日期：2026-12-05。本文是下一阶段计划，复选框未勾选的功能均未完成。现有能力和证据见 [CONVERSION_MATRIX.md](CONVERSION_MATRIX.md)。任务按依赖推进，不预估未经验证的工期。
 
 ## 目标与架构
 
@@ -82,6 +82,8 @@ P2已实现有限FP32编译期标量；官方BF16标量乘减会走LUT近似，�
 
 ## P2：广播、布局与块级张量语义
 
+P3/P4 已实现行标量广播、MatMul 内 expand/broadcast、二维 grid 的特定语义，**不据此勾选本节的一般广播、二维 pointwise、transpose/stride**。这些仍需独立实现与验收。
+
 - [ ] **S2-1：广播。** 支持标量、`[M,1]`/`[1,N]` 等明确静态广播，解析对应 `tt.expand_dims`/`tt.broadcast` 及地址关系，推导结果 shape。
 - [ ] **S2-2：二维块与 grid。** 支持二维 `tl.arange` 组合、`program_id(1)`、多轴 grid 和完整输出覆盖；证明没有重复写和遗漏写。
 - [ ] **S2-3：shape 与 stride 表达。** 区分逻辑维度、物理 stride、offset、视图；先实现连续 reshape/transpose 和可证明的静态步进，再扩大非连续读取。
@@ -92,21 +94,25 @@ P2已实现有限FP32编译期标量；官方BF16标量乘减会走LUT近似，�
 
 ## P3：归约与常见推理表达式
 
-- [ ] **S3-1：静态轴归约。** 从 `tl.sum`、`tl.max` 对应的 `tt.reduce` 开始，解析归约 region、axis、身份值、输入输出 shape 和 Mask；现有手写全局池化不算完成这一项。
-- [ ] **S3-2：基础数学函数。** 按目标验证结果逐步支持 exp、log、sqrt/rsqrt、abs 等；确认真实导出形式可能是 math、arith 或外部调用，不能仅按 Python 函数名匹配。
-- [ ] **S3-3：比较与选择。** 验证 `tl.where`/select 以及比较的张量语义，避免把地址比较支持误当作数据比较支持。
-- [ ] **S3-4：组合 Softmax。** 支持稳定形式：减最大值、exp、求和、除法；先静态小行长，再扩展尾部和多行。
-- [ ] **S3-5：LayerNorm/RMSNorm。** 支持所需的均值、平方、epsilon、rsqrt 和广播，先静态最后一维。
+2026-12-05 已交付[静态 FP32 行子集](../docs/STRUCTURED_P3_P4.md)，源形状 `[R,C]`、grid=R、BLOCK≥C；50 个模型配置及4个单 kernel AOT 共54例完成 Top/TPU/CModel 验收，额外9组零/常量/大幅值输入复验通过。以下勾选均限于该子集，一般数据比较/where 不在完成范围。
+
+- [x] **S3-1：静态轴归约。** 从 `tl.sum`、`tl.max` 对应的 `tt.reduce` 开始，解析归约 region、axis、身份值、输入输出 shape 和 Mask；现有手写全局池化不算完成这一项。
+- [x] **S3-2：基础数学函数。** 按目标验证结果逐步支持 exp、log、sqrt/rsqrt、abs 等；确认真实导出形式可能是 math、arith 或外部调用，不能仅按 Python 函数名匹配。
+- [ ] **S3-3：比较与选择（部分完成）。** 已证明 `where(x>0,x,-x)` 为 Abs；CV181X 不支持一般 Greater lowering，其他数据选择仍明确拒绝。 验证 `tl.where`/select 以及比较的张量语义，避免把地址比较支持误当作数据比较支持。
+- [x] **S3-4：组合 Softmax。** 支持稳定形式：减最大值、exp、求和、除法；先静态小行长，再扩展尾部和多行。
+- [x] **S3-5：LayerNorm/RMSNorm。** 支持所需的均值、平方、epsilon、rsqrt 和广播，先静态最后一维。
 
 验收：归约输出 shape/轴正确，padding 身份值正确；非二次幂长度、不同 block、正负和幅值变化数据通过。浮点归约顺序变化需单独规定 FP32 语义参考和 BF16 精度策略，不能要求所有浮点归约天然位级一致，也不能用宽容差掩盖缺项。
 
 ## P4：从常量 FC 走向矩阵乘法
 
-- [ ] **S4-1：静态二维 MatMul。** 先支持清晰 `[M,K]×[K,N]` 语义；将运行时矩阵操作数与编译时冻结权重分开，分别测试目标支持。
-- [ ] **S4-2：`tt.dot`。** 解析真实 `tl.dot` 导出 IR，验证 shape、累加器初值、布局、输入精度和输出类型，匹配目标可表达的 MatMul。
-- [ ] **S4-3：分块与 K 循环。** 证明各 program 的 M/N tile 覆盖、K 归约、尾部 Mask 和输出位置，支持常见二维/三维块表达；不能仅见到乘加就认定 MatMul。
-- [ ] **S4-4：类型和精度。** 明确 FP32、FP16/BF16、累加类型、cast、fusion 和 `input_precision` 等差异。GPU Tensor Core 精度与目标 BF16 精度分别验证，不能只比较某次 GPU 输出就推断数学语义一致。
-- [ ] **S4-5：bias/activation 组合。** 在基础 MatMul 正确后复用广播和逐元素图，避免再写多个完全独立的模板分析器。
+2026-12-05 已交付静态二维 IEEE FP32 MatMul，运行时/冻结右矩阵、bias/ReLU；BM16/32、BN16、BK16/32，实际多 program/K tile 与尾部验收通过。S4-4 完成的是精度边界定义与 FP32 验证：源 FP16/BF16/cast/TF32 当前拒绝，不代表这些类型已实现。
+
+- [x] **S4-1：静态二维 MatMul。** 先支持清晰 `[M,K]×[K,N]` 语义；将运行时矩阵操作数与编译时冻结权重分开，分别测试目标支持。
+- [x] **S4-2：`tt.dot`。** 解析真实 `tl.dot` 导出 IR，验证 shape、累加器初值、布局、输入精度和输出类型，匹配目标可表达的 MatMul。
+- [ ] **S4-3：分块与 K 循环（二维完成、三维未做）。** 二维 grid、K 循环与尾块已完成证明和 CModel 验证；batch/三维 grid 仍未完成。 证明各 program 的 M/N tile 覆盖、K 归约、尾部 Mask 和输出位置，支持常见二维/三维块表达；不能仅见到乘加就认定 MatMul。
+- [x] **S4-4：类型和精度。** 明确 FP32、FP16/BF16、累加类型、cast、fusion 和 `input_precision` 等差异。GPU Tensor Core 精度与目标 BF16 精度分别验证，不能只比较某次 GPU 输出就推断数学语义一致。
+- [x] **S4-5：bias/activation 组合。** 在基础 MatMul 正确后复用广播和逐元素图，避免再写多个完全独立的模板分析器。
 
 验收：M>1、非整除 M/N/K、多 tile、静态冻结 W 和运行时 W 分别验证；保留现有 FC 常量 Permute 路径的回归。batch MatMul/Attention 作为后续增量，不因单个二维 MatMul 成功就宣称支持。
 

@@ -21,7 +21,7 @@ def main():
             p.add_argument("--entry", required=True)
             p.add_argument("--input", action="append", required=True, metavar="NAME=D0,D1,...")
             p.add_argument("--weights", type=Path, help="NPZ passed to the model entry as weights=")
-            p.add_argument("--finite-values", action="store_true", help="Assume finite ReLU operands, including intermediates; no data scan is performed")
+            p.add_argument("--finite-values", action="store_true", help="Assume finite valid operands/intermediates for ReLU and structured kernels; no data scan is performed")
             p.add_argument("--cuda-arch", type=int, default=86)
         elif kind == "compile-kernel":
             p.add_argument("source", type=Path)

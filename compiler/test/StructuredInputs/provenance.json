@@ -1,0 +1,2866 @@
+{
+  "triton": "3.9.0",
+  "enable_fp_fusion": false,
+  "kernels": [
+    {
+      "name": "sum_rows-1x16",
+      "source": "reductions.py",
+      "entry": "sum_rows",
+      "inputs": {
+        "x": [
+          1,
+          16
+        ]
+      },
+      "file": "sum_rows-1x16.ttir",
+      "sha256": "fb582e144933bdbb51165f824dc7e34dc3008b048ec44dcd143f5d3323a36f89",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              1,
+              1
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 16,
+          "BLOCK": 16,
+          "MODE": 0
+        },
+        "grid": [
+          1
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "d639ea425e7e565f2aedf4899d6fc932d249f0fb2c96f9b31938cf17dfab00c8"
+    },
+    {
+      "name": "max_rows-1x16",
+      "source": "reductions.py",
+      "entry": "max_rows",
+      "inputs": {
+        "x": [
+          1,
+          16
+        ]
+      },
+      "file": "max_rows-1x16.ttir",
+      "sha256": "d1f93198ddb10355d56721ddd640a1247b208c9dc95efb2e5375dd3b36b955b8",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              1,
+              1
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 16,
+          "BLOCK": 16,
+          "MODE": 1
+        },
+        "grid": [
+          1
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "34d64af31c6110eece47e455a24a4288d6cd98425a6da84df3913dd3775b852e"
+    },
+    {
+      "name": "exp-1x16",
+      "source": "reductions.py",
+      "entry": "exp",
+      "inputs": {
+        "x": [
+          1,
+          16
+        ]
+      },
+      "file": "exp-1x16.ttir",
+      "sha256": "9f84f81e92f0323fa52a7034db458a2a8f93df03e9af943a61377164848bf797",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              1,
+              16
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 16,
+          "BLOCK": 16,
+          "MODE": 2
+        },
+        "grid": [
+          1
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "ec828249dcb30c837157412b324d854c31d5f06ec1bb6cbd0c53adfbfe1a7f44"
+    },
+    {
+      "name": "log-1x16",
+      "source": "reductions.py",
+      "entry": "log",
+      "inputs": {
+        "x": [
+          1,
+          16
+        ]
+      },
+      "file": "log-1x16.ttir",
+      "sha256": "70dcb09aae2dec651c9730e23cd820273d170d428f8a836db93c41eb40c02c36",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              1,
+              16
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 16,
+          "BLOCK": 16,
+          "MODE": 3
+        },
+        "grid": [
+          1
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "17bfd205342344952cfa0bebfdbcac3fd7ee4267539b676a13a91fa5ba3b05c8"
+    },
+    {
+      "name": "sqrt-1x16",
+      "source": "reductions.py",
+      "entry": "sqrt",
+      "inputs": {
+        "x": [
+          1,
+          16
+        ]
+      },
+      "file": "sqrt-1x16.ttir",
+      "sha256": "a28df920b4523c3dbc74f9cbc1cdc4ac074a32af680fba7271375cad69904c73",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              1,
+              16
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 16,
+          "BLOCK": 16,
+          "MODE": 4
+        },
+        "grid": [
+          1
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "e0602dc149257e83fb03ab0c7baf79e8dc978c80b6eab9b6b39ca62dcec3ec13"
+    },
+    {
+      "name": "rsqrt-1x16",
+      "source": "reductions.py",
+      "entry": "rsqrt",
+      "inputs": {
+        "x": [
+          1,
+          16
+        ]
+      },
+      "file": "rsqrt-1x16.ttir",
+      "sha256": "f25d9727552f041d82f3e63b0590f3da645fd3341f7c6b6d21534bc864a426f1",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              1,
+              16
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 16,
+          "BLOCK": 16,
+          "MODE": 5
+        },
+        "grid": [
+          1
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "9c60deef9629f3d314f7cf159583538a1ef4ba858257702e430498ed0d06d401"
+    },
+    {
+      "name": "abs-1x16",
+      "source": "reductions.py",
+      "entry": "abs",
+      "inputs": {
+        "x": [
+          1,
+          16
+        ]
+      },
+      "file": "abs-1x16.ttir",
+      "sha256": "f94ad19998202ebd2f0513ef5675ae483714a17011a89bab8a7fc58a0160a452",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              1,
+              16
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 16,
+          "BLOCK": 16,
+          "MODE": 6
+        },
+        "grid": [
+          1
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "ca74567368da336621fb5604addabc5b37397913b0dc8255ef0ea4bbc1d101ab"
+    },
+    {
+      "name": "select-1x16",
+      "source": "reductions.py",
+      "entry": "select",
+      "inputs": {
+        "x": [
+          1,
+          16
+        ]
+      },
+      "file": "select-1x16.ttir",
+      "sha256": "171d93a2c158f8ff204277cdc7daa23639bf2fea508f12fa70eadd2795203059",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              1,
+              16
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 16,
+          "BLOCK": 16,
+          "MODE": 7
+        },
+        "grid": [
+          1
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "8bd4474421bf19707ec67a78301e09c7cc596c4ac10781d8763089642afec5c0"
+    },
+    {
+      "name": "softmax-1x16",
+      "source": "reductions.py",
+      "entry": "softmax",
+      "inputs": {
+        "x": [
+          1,
+          16
+        ]
+      },
+      "file": "softmax-1x16.ttir",
+      "sha256": "a5419548a5183f637d1b0bfedee265a77cd142f834c5bef01ecbf44dd2c3252b",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              1,
+              16
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 16,
+          "BLOCK": 16,
+          "MODE": 8
+        },
+        "grid": [
+          1
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "e148c52f68a69609498e8bffc1a537cb73f146d240ce52ab06d9105b98dd3107"
+    },
+    {
+      "name": "layer_norm-1x16",
+      "source": "reductions.py",
+      "entry": "layer_norm",
+      "inputs": {
+        "x": [
+          1,
+          16
+        ]
+      },
+      "file": "layer_norm-1x16.ttir",
+      "sha256": "f4d0709e3a2243b2850b201fc9d1b4f80e81bdb23b2a3e4041b89a1701c74159",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              1,
+              16
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 16,
+          "BLOCK": 16,
+          "MODE": 9
+        },
+        "grid": [
+          1
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "a18bc7ac014691bc681143162306182a24efb0860a3026a08ceeea73dbea004a"
+    },
+    {
+      "name": "rms_norm-1x16",
+      "source": "reductions.py",
+      "entry": "rms_norm",
+      "inputs": {
+        "x": [
+          1,
+          16
+        ]
+      },
+      "file": "rms_norm-1x16.ttir",
+      "sha256": "214249bad6c4d1e7793abaf7bee2ff7efea21c30aa6ea89a937e60a3f36546bb",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              1,
+              16
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 16,
+          "BLOCK": 16,
+          "MODE": 10
+        },
+        "grid": [
+          1
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "7a6b4b463692ecdab979d320f58d17653a9da242fb7bdd2e51edbc7d9ce6bfc2"
+    },
+    {
+      "name": "sum_rows-3x13",
+      "source": "reductions.py",
+      "entry": "sum_rows",
+      "inputs": {
+        "x": [
+          3,
+          13
+        ]
+      },
+      "file": "sum_rows-3x13.ttir",
+      "sha256": "b7f21956696f28c2378870b35b87838be6dd1d9b2c20ffd58e5c69572c2541b9",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              1
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 0
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "d8d84bbf59ad8d682b82c458154e4f112ed1c313c2fca281d110bb5f9e4a3bb1"
+    },
+    {
+      "name": "max_rows-3x13",
+      "source": "reductions.py",
+      "entry": "max_rows",
+      "inputs": {
+        "x": [
+          3,
+          13
+        ]
+      },
+      "file": "max_rows-3x13.ttir",
+      "sha256": "cda2e02dbbfd9fc53d10fbfedc8f7390e41d31e6a38a805e591145f00234597c",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              1
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 1
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "db564ffa3ac5d91f4df3ab6663f119b9e604e93fb83a8ae16858fe82d0988d61"
+    },
+    {
+      "name": "exp-3x13",
+      "source": "reductions.py",
+      "entry": "exp",
+      "inputs": {
+        "x": [
+          3,
+          13
+        ]
+      },
+      "file": "exp-3x13.ttir",
+      "sha256": "d8fe1492d30e48170094e433fe418f5cb77c4c4d347077e83e0d5c902e24ebb9",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 2
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "d47eebb21c899b3edde608e3a925d8492e383a017cea03c617cdb6ec22845586"
+    },
+    {
+      "name": "log-3x13",
+      "source": "reductions.py",
+      "entry": "log",
+      "inputs": {
+        "x": [
+          3,
+          13
+        ]
+      },
+      "file": "log-3x13.ttir",
+      "sha256": "5f2882192ac82bdd72ff0a0f911ec9c1711d3e7b1276666642ebf0e357bf004b",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 3
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "45085b0ae29dc4a54d14e3590f420f6651f959677c2e62726e657209fcfc7098"
+    },
+    {
+      "name": "sqrt-3x13",
+      "source": "reductions.py",
+      "entry": "sqrt",
+      "inputs": {
+        "x": [
+          3,
+          13
+        ]
+      },
+      "file": "sqrt-3x13.ttir",
+      "sha256": "6232da466153ad0ca8d2fa91ca2e2d7dc3a90105d999ab55f9d85b6a9b4abd2d",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 4
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "f74b0506796d0c068eebd19cb2702271d5a95c67a35e900c28b468f4a2485a0f"
+    },
+    {
+      "name": "rsqrt-3x13",
+      "source": "reductions.py",
+      "entry": "rsqrt",
+      "inputs": {
+        "x": [
+          3,
+          13
+        ]
+      },
+      "file": "rsqrt-3x13.ttir",
+      "sha256": "db379579d9de6f375c196bf5d5fef09da26fbf3dae224292281b55fa4c331951",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 5
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "c4dcf3e3e82bf412d935c664c1a0e2e0f1193a5c93d19c9e472888895f3e0a4c"
+    },
+    {
+      "name": "abs-3x13",
+      "source": "reductions.py",
+      "entry": "abs",
+      "inputs": {
+        "x": [
+          3,
+          13
+        ]
+      },
+      "file": "abs-3x13.ttir",
+      "sha256": "09f05f6ea2ab61c55d15f3051fab2f059a59669659c38f5c36a940f9710f5263",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 6
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "2ad082dac055592d1315ed5fa035e8758014420060e71d66d747b9fb5c448ed2"
+    },
+    {
+      "name": "select-3x13",
+      "source": "reductions.py",
+      "entry": "select",
+      "inputs": {
+        "x": [
+          3,
+          13
+        ]
+      },
+      "file": "select-3x13.ttir",
+      "sha256": "6f8c52c684d6779928754d1083d7d8d7b05e50a44d2ecc5262b69972c2e1045a",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 7
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "ac472d8aa728717c7e481ef4a67ac731f11f2b37e4101cd852ad60d32cc9b015"
+    },
+    {
+      "name": "softmax-3x13",
+      "source": "reductions.py",
+      "entry": "softmax",
+      "inputs": {
+        "x": [
+          3,
+          13
+        ]
+      },
+      "file": "softmax-3x13.ttir",
+      "sha256": "76200988b056774a61d569846f207c927152caa27adab9fc8fe9e107a81d2823",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 8
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "df08890a4908071aaf77e72f66819d7ff084ad68fe450a52d182cdf20b0834e0"
+    },
+    {
+      "name": "layer_norm-3x13",
+      "source": "reductions.py",
+      "entry": "layer_norm",
+      "inputs": {
+        "x": [
+          3,
+          13
+        ]
+      },
+      "file": "layer_norm-3x13.ttir",
+      "sha256": "1dc91b2a169b24813fb4870dd9aeebc3a6642463da9f9a52a6f97d60c577dd77",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 9
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "50fc4e24920033cf4513ed2176d5e6a3239e20741c9585c2f2907721edc8b3f8"
+    },
+    {
+      "name": "rms_norm-3x13",
+      "source": "reductions.py",
+      "entry": "rms_norm",
+      "inputs": {
+        "x": [
+          3,
+          13
+        ]
+      },
+      "file": "rms_norm-3x13.ttir",
+      "sha256": "c4a3ef82e40b099c22e7bfecce9882ab4f6e991af646f7c08df79604678cd416",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              13
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 13,
+          "BLOCK": 16,
+          "MODE": 10
+        },
+        "grid": [
+          3
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "67424e40f5a3a273ac96792083ae73416509e681514a33aca1533a0df90b6606"
+    },
+    {
+      "name": "sum_rows-2x33",
+      "source": "reductions.py",
+      "entry": "sum_rows",
+      "inputs": {
+        "x": [
+          2,
+          33
+        ]
+      },
+      "file": "sum_rows-2x33.ttir",
+      "sha256": "811bd533b2fb9af6d554a0a7a6a62ec89443dcd4919b6da5348a29a7488abdfb",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              2,
+              1
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 33,
+          "BLOCK": 64,
+          "MODE": 0
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "189a07f5781d9b382aef57c6b92b22a8347232c2d4027f8dae0da4bff0177d84"
+    },
+    {
+      "name": "max_rows-2x33",
+      "source": "reductions.py",
+      "entry": "max_rows",
+      "inputs": {
+        "x": [
+          2,
+          33
+        ]
+      },
+      "file": "max_rows-2x33.ttir",
+      "sha256": "5c59706860e84238df005d1849590425ce21974891974da1d0de96a2f46d015d",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              2,
+              1
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 33,
+          "BLOCK": 64,
+          "MODE": 1
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "754a66ab0ec5c26ef0d683cce9172e9b9d7c6e961193de3bc04e2cec6c287af9"
+    },
+    {
+      "name": "exp-2x33",
+      "source": "reductions.py",
+      "entry": "exp",
+      "inputs": {
+        "x": [
+          2,
+          33
+        ]
+      },
+      "file": "exp-2x33.ttir",
+      "sha256": "f4551324c44548d24007b1288471ef95adb53751d072cc74c51954e15582aa9a",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 33,
+          "BLOCK": 64,
+          "MODE": 2
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "a165f0ddbb6d78868cff2f0b2ee672cc0d9277a95a76160965711e0529ce6501"
+    },
+    {
+      "name": "log-2x33",
+      "source": "reductions.py",
+      "entry": "log",
+      "inputs": {
+        "x": [
+          2,
+          33
+        ]
+      },
+      "file": "log-2x33.ttir",
+      "sha256": "05914c03d396a87b7c6a8f583d6bbeb45fb94bff5e4e5967931ede320194bf24",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 33,
+          "BLOCK": 64,
+          "MODE": 3
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "0e65dcacfb5a3a6154b42bd647a63ec81624f16488c9b204aec2a42e9e7c6c91"
+    },
+    {
+      "name": "sqrt-2x33",
+      "source": "reductions.py",
+      "entry": "sqrt",
+      "inputs": {
+        "x": [
+          2,
+          33
+        ]
+      },
+      "file": "sqrt-2x33.ttir",
+      "sha256": "474848a831d9ca32dd76bb5a2f4e4d9ad13e2d28124a2642c227d7643ca1c7cf",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 33,
+          "BLOCK": 64,
+          "MODE": 4
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "d6b11b8e75710991414841933a014c45d181e772812d69ea20c6f597e50218a8"
+    },
+    {
+      "name": "rsqrt-2x33",
+      "source": "reductions.py",
+      "entry": "rsqrt",
+      "inputs": {
+        "x": [
+          2,
+          33
+        ]
+      },
+      "file": "rsqrt-2x33.ttir",
+      "sha256": "cc4b161d07f148cdaecf393062b8a5ee1c8de4984aad4cbcdbea029fa2aaf113",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 33,
+          "BLOCK": 64,
+          "MODE": 5
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "72df1b637a67c8bf3e4d53db2f1faa40309bb6bc1c0cdf6bfcd07817e95a6912"
+    },
+    {
+      "name": "abs-2x33",
+      "source": "reductions.py",
+      "entry": "abs",
+      "inputs": {
+        "x": [
+          2,
+          33
+        ]
+      },
+      "file": "abs-2x33.ttir",
+      "sha256": "3fab12f87df96fe9a07036aa49d5a94c839ae4dafbc72817ef23fdea2f482feb",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 33,
+          "BLOCK": 64,
+          "MODE": 6
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "2de9f817adf5f6ce647cae38a53e8b31356f5c32a32d288284b12634c365404b"
+    },
+    {
+      "name": "select-2x33",
+      "source": "reductions.py",
+      "entry": "select",
+      "inputs": {
+        "x": [
+          2,
+          33
+        ]
+      },
+      "file": "select-2x33.ttir",
+      "sha256": "e9acb6c388c0105c44360fa9de7f5737573f2f53ff3eb0ea06717cfeb4a135f7",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 33,
+          "BLOCK": 64,
+          "MODE": 7
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "3670b076e2c013859873cbf390b3e0d36fd91e6bedaa3210f12ac95f8d9ba61b"
+    },
+    {
+      "name": "softmax-2x33",
+      "source": "reductions.py",
+      "entry": "softmax",
+      "inputs": {
+        "x": [
+          2,
+          33
+        ]
+      },
+      "file": "softmax-2x33.ttir",
+      "sha256": "cf63a15ecdfb67381aa8db91f7a4310a15c65e8097ebe026014abc6cec94da30",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 33,
+          "BLOCK": 64,
+          "MODE": 8
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "42a9a4cebbaa035ab8457423f88164ba72998140dc882debde91563f56de4c70"
+    },
+    {
+      "name": "layer_norm-2x33",
+      "source": "reductions.py",
+      "entry": "layer_norm",
+      "inputs": {
+        "x": [
+          2,
+          33
+        ]
+      },
+      "file": "layer_norm-2x33.ttir",
+      "sha256": "3c0e1554cfcfa66c87780c29a12615a7675d107c91e0be3852f8d798f4b9f073",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 33,
+          "BLOCK": 64,
+          "MODE": 9
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "e010bc4ae8d5ff6319978b178df009921cc16a0212c70914725e56df23f180e1"
+    },
+    {
+      "name": "rms_norm-2x33",
+      "source": "reductions.py",
+      "entry": "rms_norm",
+      "inputs": {
+        "x": [
+          2,
+          33
+        ]
+      },
+      "file": "rms_norm-2x33.ttir",
+      "sha256": "a63862ab6e210cdf151a50b29e1cfbed22568c16baaa8d196239c63d5a81c094",
+      "source_sha256": "272572875053a65c02756672df1e76c5b9179931d4c57e4d4819583dce5b22ba",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              2,
+              33
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "C": 33,
+          "BLOCK": 64,
+          "MODE": 10
+        },
+        "grid": [
+          2
+        ],
+        "block": 64,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "dccd6e76aad796049426e6bb3c922558770700dd8abbd824c44b000c540bbde7"
+    },
+    {
+      "name": "matmul-16x16x16",
+      "source": "matmul.py",
+      "entry": "matmul",
+      "inputs": {
+        "a": [
+          16,
+          16
+        ],
+        "b": [
+          16,
+          16
+        ]
+      },
+      "weight_shapes": {},
+      "file": "matmul-16x16x16.ttir",
+      "sha256": "1a52cbb810d1582576b858bc9e4d82950fb6a0dc080c1cf46dc6ade571ac8244",
+      "source_sha256": "1b7e9705f0c9a238f659ccfda2d59c9698caa3b006256639dd22eba2f2c04bcd",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "A",
+            "role": "input",
+            "shape": [
+              16,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "B",
+            "role": "input",
+            "shape": [
+              16,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              16,
+              16
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "M": 16,
+          "N": 16,
+          "K": 16,
+          "BM": 16,
+          "BN": 16,
+          "BK": 16
+        },
+        "grid": [
+          1,
+          1
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "23a045f2e5f2dcb711d152dd8db8df63a102cc5885e367a7d8a137b81a76fff0"
+    },
+    {
+      "name": "frozen-16x16x16",
+      "source": "matmul.py",
+      "entry": "frozen",
+      "inputs": {
+        "a": [
+          16,
+          16
+        ]
+      },
+      "weight_shapes": {
+        "b": [
+          16,
+          16
+        ]
+      },
+      "file": "frozen-16x16x16.ttir",
+      "sha256": "1a52cbb810d1582576b858bc9e4d82950fb6a0dc080c1cf46dc6ade571ac8244",
+      "source_sha256": "1b7e9705f0c9a238f659ccfda2d59c9698caa3b006256639dd22eba2f2c04bcd",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "A",
+            "role": "input",
+            "shape": [
+              16,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "B",
+            "role": "weight",
+            "shape": [
+              16,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              16,
+              16
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "M": 16,
+          "N": 16,
+          "K": 16,
+          "BM": 16,
+          "BN": 16,
+          "BK": 16
+        },
+        "grid": [
+          1,
+          1
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "23a045f2e5f2dcb711d152dd8db8df63a102cc5885e367a7d8a137b81a76fff0"
+    },
+    {
+      "name": "bias_relu-16x16x16",
+      "source": "matmul.py",
+      "entry": "bias_relu",
+      "inputs": {
+        "a": [
+          16,
+          16
+        ],
+        "b": [
+          16,
+          16
+        ],
+        "bias": [
+          16
+        ]
+      },
+      "weight_shapes": {},
+      "file": "bias_relu-16x16x16.ttir",
+      "sha256": "6f596321904c7fe1b5c5471ef9f58bed856e055d61430509a54d5f8c8a309efa",
+      "source_sha256": "1b7e9705f0c9a238f659ccfda2d59c9698caa3b006256639dd22eba2f2c04bcd",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "A",
+            "role": "input",
+            "shape": [
+              16,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "B",
+            "role": "input",
+            "shape": [
+              16,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Bias",
+            "role": "input",
+            "shape": [
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              16,
+              16
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "M": 16,
+          "N": 16,
+          "K": 16,
+          "BM": 16,
+          "BN": 16,
+          "BK": 16,
+          "RELU": true
+        },
+        "grid": [
+          1,
+          1
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "f3922f54dcbc26c2ab131a2f25b03519326f5e6e867b0b9dd9a5746ed45662d4"
+    },
+    {
+      "name": "frozen_bias_relu-16x16x16",
+      "source": "matmul.py",
+      "entry": "frozen_bias_relu",
+      "inputs": {
+        "a": [
+          16,
+          16
+        ]
+      },
+      "weight_shapes": {
+        "b": [
+          16,
+          16
+        ],
+        "bias": [
+          16
+        ]
+      },
+      "file": "frozen_bias_relu-16x16x16.ttir",
+      "sha256": "6f596321904c7fe1b5c5471ef9f58bed856e055d61430509a54d5f8c8a309efa",
+      "source_sha256": "1b7e9705f0c9a238f659ccfda2d59c9698caa3b006256639dd22eba2f2c04bcd",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "A",
+            "role": "input",
+            "shape": [
+              16,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "B",
+            "role": "weight",
+            "shape": [
+              16,
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Bias",
+            "role": "bias",
+            "shape": [
+              16
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              16,
+              16
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "M": 16,
+          "N": 16,
+          "K": 16,
+          "BM": 16,
+          "BN": 16,
+          "BK": 16,
+          "RELU": true
+        },
+        "grid": [
+          1,
+          1
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "f3922f54dcbc26c2ab131a2f25b03519326f5e6e867b0b9dd9a5746ed45662d4"
+    },
+    {
+      "name": "matmul-19x23x21",
+      "source": "matmul.py",
+      "entry": "matmul",
+      "inputs": {
+        "a": [
+          19,
+          23
+        ],
+        "b": [
+          23,
+          21
+        ]
+      },
+      "weight_shapes": {},
+      "file": "matmul-19x23x21.ttir",
+      "sha256": "1d1a444de29deeaa36ba1cef8836e85f0d8eff2348a39b6dfb224dd3b951f8a9",
+      "source_sha256": "1b7e9705f0c9a238f659ccfda2d59c9698caa3b006256639dd22eba2f2c04bcd",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "A",
+            "role": "input",
+            "shape": [
+              19,
+              23
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "B",
+            "role": "input",
+            "shape": [
+              23,
+              21
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              19,
+              21
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "M": 19,
+          "N": 21,
+          "K": 23,
+          "BM": 16,
+          "BN": 16,
+          "BK": 16
+        },
+        "grid": [
+          2,
+          2
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "4af8e13e9233191a70b56f23303de9f2ca23dd871178bfb7f14e12e282ee2ed6"
+    },
+    {
+      "name": "frozen-19x23x21",
+      "source": "matmul.py",
+      "entry": "frozen",
+      "inputs": {
+        "a": [
+          19,
+          23
+        ]
+      },
+      "weight_shapes": {
+        "b": [
+          23,
+          21
+        ]
+      },
+      "file": "frozen-19x23x21.ttir",
+      "sha256": "1d1a444de29deeaa36ba1cef8836e85f0d8eff2348a39b6dfb224dd3b951f8a9",
+      "source_sha256": "1b7e9705f0c9a238f659ccfda2d59c9698caa3b006256639dd22eba2f2c04bcd",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "A",
+            "role": "input",
+            "shape": [
+              19,
+              23
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "B",
+            "role": "weight",
+            "shape": [
+              23,
+              21
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              19,
+              21
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "M": 19,
+          "N": 21,
+          "K": 23,
+          "BM": 16,
+          "BN": 16,
+          "BK": 16
+        },
+        "grid": [
+          2,
+          2
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "4af8e13e9233191a70b56f23303de9f2ca23dd871178bfb7f14e12e282ee2ed6"
+    },
+    {
+      "name": "bias_relu-19x23x21",
+      "source": "matmul.py",
+      "entry": "bias_relu",
+      "inputs": {
+        "a": [
+          19,
+          23
+        ],
+        "b": [
+          23,
+          21
+        ],
+        "bias": [
+          21
+        ]
+      },
+      "weight_shapes": {},
+      "file": "bias_relu-19x23x21.ttir",
+      "sha256": "e12bf473d2a707256558653d5f5e171ef8152e1bd370236ae139bb3bd545e5af",
+      "source_sha256": "1b7e9705f0c9a238f659ccfda2d59c9698caa3b006256639dd22eba2f2c04bcd",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "A",
+            "role": "input",
+            "shape": [
+              19,
+              23
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "B",
+            "role": "input",
+            "shape": [
+              23,
+              21
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Bias",
+            "role": "input",
+            "shape": [
+              21
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              19,
+              21
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "M": 19,
+          "N": 21,
+          "K": 23,
+          "BM": 16,
+          "BN": 16,
+          "BK": 16,
+          "RELU": true
+        },
+        "grid": [
+          2,
+          2
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "36d903bbb624519c2320805f4297fae98685f7c7014e7eefc06184921f28a171"
+    },
+    {
+      "name": "frozen_bias_relu-19x23x21",
+      "source": "matmul.py",
+      "entry": "frozen_bias_relu",
+      "inputs": {
+        "a": [
+          19,
+          23
+        ]
+      },
+      "weight_shapes": {
+        "b": [
+          23,
+          21
+        ],
+        "bias": [
+          21
+        ]
+      },
+      "file": "frozen_bias_relu-19x23x21.ttir",
+      "sha256": "e12bf473d2a707256558653d5f5e171ef8152e1bd370236ae139bb3bd545e5af",
+      "source_sha256": "1b7e9705f0c9a238f659ccfda2d59c9698caa3b006256639dd22eba2f2c04bcd",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "A",
+            "role": "input",
+            "shape": [
+              19,
+              23
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "B",
+            "role": "weight",
+            "shape": [
+              23,
+              21
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Bias",
+            "role": "bias",
+            "shape": [
+              21
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              19,
+              21
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "M": 19,
+          "N": 21,
+          "K": 23,
+          "BM": 16,
+          "BN": 16,
+          "BK": 16,
+          "RELU": true
+        },
+        "grid": [
+          2,
+          2
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "36d903bbb624519c2320805f4297fae98685f7c7014e7eefc06184921f28a171"
+    },
+    {
+      "name": "matmul-3x7x5",
+      "source": "matmul.py",
+      "entry": "matmul",
+      "inputs": {
+        "a": [
+          3,
+          7
+        ],
+        "b": [
+          7,
+          5
+        ]
+      },
+      "weight_shapes": {},
+      "file": "matmul-3x7x5.ttir",
+      "sha256": "3beca36d2176d1e92db66bc69912a3273e4d94448162e892781a3ef0a89a8326",
+      "source_sha256": "1b7e9705f0c9a238f659ccfda2d59c9698caa3b006256639dd22eba2f2c04bcd",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "A",
+            "role": "input",
+            "shape": [
+              3,
+              7
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "B",
+            "role": "input",
+            "shape": [
+              7,
+              5
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              5
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "M": 3,
+          "N": 5,
+          "K": 7,
+          "BM": 16,
+          "BN": 16,
+          "BK": 16
+        },
+        "grid": [
+          1,
+          1
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "9096cdb81e50a528dc846970fcfc3ee64b9ffc6954bd78129ad0232d0525f373"
+    },
+    {
+      "name": "frozen-3x7x5",
+      "source": "matmul.py",
+      "entry": "frozen",
+      "inputs": {
+        "a": [
+          3,
+          7
+        ]
+      },
+      "weight_shapes": {
+        "b": [
+          7,
+          5
+        ]
+      },
+      "file": "frozen-3x7x5.ttir",
+      "sha256": "3beca36d2176d1e92db66bc69912a3273e4d94448162e892781a3ef0a89a8326",
+      "source_sha256": "1b7e9705f0c9a238f659ccfda2d59c9698caa3b006256639dd22eba2f2c04bcd",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "A",
+            "role": "input",
+            "shape": [
+              3,
+              7
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "B",
+            "role": "weight",
+            "shape": [
+              7,
+              5
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              5
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "M": 3,
+          "N": 5,
+          "K": 7,
+          "BM": 16,
+          "BN": 16,
+          "BK": 16
+        },
+        "grid": [
+          1,
+          1
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "9096cdb81e50a528dc846970fcfc3ee64b9ffc6954bd78129ad0232d0525f373"
+    },
+    {
+      "name": "bias_relu-3x7x5",
+      "source": "matmul.py",
+      "entry": "bias_relu",
+      "inputs": {
+        "a": [
+          3,
+          7
+        ],
+        "b": [
+          7,
+          5
+        ],
+        "bias": [
+          5
+        ]
+      },
+      "weight_shapes": {},
+      "file": "bias_relu-3x7x5.ttir",
+      "sha256": "2f1389d3a73ae0d84d0160de8395a9d55c89c2be02c7bdb6a6233eeb4986195d",
+      "source_sha256": "1b7e9705f0c9a238f659ccfda2d59c9698caa3b006256639dd22eba2f2c04bcd",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "A",
+            "role": "input",
+            "shape": [
+              3,
+              7
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "B",
+            "role": "input",
+            "shape": [
+              7,
+              5
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Bias",
+            "role": "input",
+            "shape": [
+              5
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              5
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "M": 3,
+          "N": 5,
+          "K": 7,
+          "BM": 16,
+          "BN": 16,
+          "BK": 16,
+          "RELU": true
+        },
+        "grid": [
+          1,
+          1
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "48553a3dbc09513830c63594e4f644859d09c4fee0e53dcc784883e56ca58aed"
+    },
+    {
+      "name": "frozen_bias_relu-3x7x5",
+      "source": "matmul.py",
+      "entry": "frozen_bias_relu",
+      "inputs": {
+        "a": [
+          3,
+          7
+        ]
+      },
+      "weight_shapes": {
+        "b": [
+          7,
+          5
+        ],
+        "bias": [
+          5
+        ]
+      },
+      "file": "frozen_bias_relu-3x7x5.ttir",
+      "sha256": "2f1389d3a73ae0d84d0160de8395a9d55c89c2be02c7bdb6a6233eeb4986195d",
+      "source_sha256": "1b7e9705f0c9a238f659ccfda2d59c9698caa3b006256639dd22eba2f2c04bcd",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "A",
+            "role": "input",
+            "shape": [
+              3,
+              7
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "B",
+            "role": "weight",
+            "shape": [
+              7,
+              5
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Bias",
+            "role": "bias",
+            "shape": [
+              5
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              3,
+              5
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "M": 3,
+          "N": 5,
+          "K": 7,
+          "BM": 16,
+          "BN": 16,
+          "BK": 16,
+          "RELU": true
+        },
+        "grid": [
+          1,
+          1
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "48553a3dbc09513830c63594e4f644859d09c4fee0e53dcc784883e56ca58aed"
+    },
+    {
+      "name": "matmul-33x35x17",
+      "source": "matmul.py",
+      "entry": "matmul",
+      "inputs": {
+        "a": [
+          33,
+          35
+        ],
+        "b": [
+          35,
+          17
+        ]
+      },
+      "weight_shapes": {},
+      "file": "matmul-33x35x17.ttir",
+      "sha256": "545c743e6c43d234168d23ae91042c083cbd3999363ca1622e8df2c1b360a267",
+      "source_sha256": "1b7e9705f0c9a238f659ccfda2d59c9698caa3b006256639dd22eba2f2c04bcd",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "A",
+            "role": "input",
+            "shape": [
+              33,
+              35
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "B",
+            "role": "input",
+            "shape": [
+              35,
+              17
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              33,
+              17
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "M": 33,
+          "N": 17,
+          "K": 35,
+          "BM": 16,
+          "BN": 16,
+          "BK": 16
+        },
+        "grid": [
+          3,
+          2
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "5e2094156bb83bae18395e4bc3a5182a9b9fada7d273bbab858210b4e98b8d74"
+    },
+    {
+      "name": "frozen-33x35x17",
+      "source": "matmul.py",
+      "entry": "frozen",
+      "inputs": {
+        "a": [
+          33,
+          35
+        ]
+      },
+      "weight_shapes": {
+        "b": [
+          35,
+          17
+        ]
+      },
+      "file": "frozen-33x35x17.ttir",
+      "sha256": "545c743e6c43d234168d23ae91042c083cbd3999363ca1622e8df2c1b360a267",
+      "source_sha256": "1b7e9705f0c9a238f659ccfda2d59c9698caa3b006256639dd22eba2f2c04bcd",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "A",
+            "role": "input",
+            "shape": [
+              33,
+              35
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "B",
+            "role": "weight",
+            "shape": [
+              35,
+              17
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              33,
+              17
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "M": 33,
+          "N": 17,
+          "K": 35,
+          "BM": 16,
+          "BN": 16,
+          "BK": 16
+        },
+        "grid": [
+          3,
+          2
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "5e2094156bb83bae18395e4bc3a5182a9b9fada7d273bbab858210b4e98b8d74"
+    },
+    {
+      "name": "bias_relu-33x35x17",
+      "source": "matmul.py",
+      "entry": "bias_relu",
+      "inputs": {
+        "a": [
+          33,
+          35
+        ],
+        "b": [
+          35,
+          17
+        ],
+        "bias": [
+          17
+        ]
+      },
+      "weight_shapes": {},
+      "file": "bias_relu-33x35x17.ttir",
+      "sha256": "b583ac4b30a4f20485418a398aa42255892bc01ab783a306a0bca147df953428",
+      "source_sha256": "1b7e9705f0c9a238f659ccfda2d59c9698caa3b006256639dd22eba2f2c04bcd",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "A",
+            "role": "input",
+            "shape": [
+              33,
+              35
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "B",
+            "role": "input",
+            "shape": [
+              35,
+              17
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Bias",
+            "role": "input",
+            "shape": [
+              17
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              33,
+              17
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "M": 33,
+          "N": 17,
+          "K": 35,
+          "BM": 16,
+          "BN": 16,
+          "BK": 16,
+          "RELU": true
+        },
+        "grid": [
+          3,
+          2
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "d4ce50be44a843ab65f6a1d8f9f78e2205b68a621d833a82810d09f887e21521"
+    },
+    {
+      "name": "frozen_bias_relu-33x35x17",
+      "source": "matmul.py",
+      "entry": "frozen_bias_relu",
+      "inputs": {
+        "a": [
+          33,
+          35
+        ]
+      },
+      "weight_shapes": {
+        "b": [
+          35,
+          17
+        ],
+        "bias": [
+          17
+        ]
+      },
+      "file": "frozen_bias_relu-33x35x17.ttir",
+      "sha256": "b583ac4b30a4f20485418a398aa42255892bc01ab783a306a0bca147df953428",
+      "source_sha256": "1b7e9705f0c9a238f659ccfda2d59c9698caa3b006256639dd22eba2f2c04bcd",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "A",
+            "role": "input",
+            "shape": [
+              33,
+              35
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "B",
+            "role": "weight",
+            "shape": [
+              35,
+              17
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Bias",
+            "role": "bias",
+            "shape": [
+              17
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              33,
+              17
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "M": 33,
+          "N": 17,
+          "K": 35,
+          "BM": 16,
+          "BN": 16,
+          "BK": 16,
+          "RELU": true
+        },
+        "grid": [
+          3,
+          2
+        ],
+        "block": 16,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "d4ce50be44a843ab65f6a1d8f9f78e2205b68a621d833a82810d09f887e21521"
+    },
+    {
+      "name": "matmul_tiled32-35x37x21",
+      "source": "matmul.py",
+      "entry": "matmul_tiled32",
+      "inputs": {
+        "a": [
+          35,
+          37
+        ],
+        "b": [
+          37,
+          21
+        ]
+      },
+      "weight_shapes": {},
+      "file": "matmul_tiled32-35x37x21.ttir",
+      "sha256": "afcbaec60f0739cb70f8a9cedcc3a1b4002240488a05c9a6f4bb2a3a18260fff",
+      "source_sha256": "1b7e9705f0c9a238f659ccfda2d59c9698caa3b006256639dd22eba2f2c04bcd",
+      "invocation": {
+        "arguments": [
+          {
+            "name": "A",
+            "role": "input",
+            "shape": [
+              35,
+              37
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "B",
+            "role": "input",
+            "shape": [
+              37,
+              21
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "Z",
+            "role": "output",
+            "shape": [
+              35,
+              21
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "M": 35,
+          "N": 21,
+          "K": 37,
+          "BM": 32,
+          "BN": 16,
+          "BK": 32
+        },
+        "grid": [
+          2,
+          2
+        ],
+        "block": 32,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "canonical_sha256": "f41ce18460536d0a9d39ef317515027263ebab6abd39dcb28d0628bcefcc6624"
+    }
+  ]
+}

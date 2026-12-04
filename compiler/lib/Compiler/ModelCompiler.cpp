@@ -1,6 +1,7 @@
 #include "triton2tpu/Compiler/ModelCompiler.h"
 #include "triton2tpu/Compiler/KernelCompiler.h"
 #include "triton2tpu/IR/Dialects.h"
+#include "triton2tpu/Conversion/Structured.h"
 #include "mlir/Dialect/Func/IR/FuncOps.h"
 #include "mlir/Dialect/Tensor/IR/Tensor.h"
 #include "mlir/IR/Builders.h"
@@ -229,7 +230,7 @@ FailureOr<OwningOpRef<ModuleOp>> compileModel(MLIRContext &ctx,const ModelCompil
         if(!mapping.contains(input.getInput())) {(void)error(ctx,"unbound Top input");return failure();}
         mapping.map(input.getResult(),mapping.lookup(input.getInput()));continue;
       }
-      if(auto weight=dyn_cast<top::WeightOp>(op)) {
+      if(auto weight=dyn_cast<top::WeightOp>(op);weight && !op.hasAttr("t2t.scalar_value")) {
         if(generic) {
           auto loc=dyn_cast<NameLoc>(weight.getLoc());
           auto source=loc?constantSources.lookup(loc.getName()):Value();
@@ -260,7 +261,7 @@ FailureOr<OwningOpRef<ModuleOp>> compileModel(MLIRContext &ctx,const ModelCompil
   if(failed(verify(*model)))return failure();
   llvm::json::Array outputJson;for(const auto &name:selected)outputJson.push_back(name);
   report=llvm::json::Object{{"status","passed"},{"real_ttir_kernels",realKernels},{"explicit_views",views},
-      {"weights",weightCount},{"outputs",std::move(outputJson)},{"kernels",std::move(kernels)}};
+      {"generated_constants",generatedConstants(*model)},{"weights",weightCount},{"outputs",std::move(outputJson)},{"kernels",std::move(kernels)}};
   return std::move(model);
 }
 }

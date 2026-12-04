@@ -163,8 +163,8 @@ class _Builder:
         launch_grid = grid(constants) if callable(grid) else grid
         if isinstance(launch_grid, int):
             launch_grid = (launch_grid,)
-        if len(launch_grid) != 1 or type(launch_grid[0]) is not int or launch_grid[0] <= 0:
-            raise NotImplementedError("The native compiler currently requires a positive one-axis grid")
+        if not 1 <= len(launch_grid) <= 3 or any(type(n) is not int or n <= 0 for n in launch_grid):
+            raise NotImplementedError("The native compiler currently requires a positive static grid with one to three axes")
         block = constants[wrapper.block] if isinstance(wrapper.block, str) else wrapper.block
         if type(block) is not int or block <= 0:
             raise ValueError("The program block size must be a positive compile-time integer")

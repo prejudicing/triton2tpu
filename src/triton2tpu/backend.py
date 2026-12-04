@@ -47,6 +47,13 @@ def main():
             run("native-model", [request["compiler"], "--source", str(out),
                 *(["--finite-values"] if request.get("finite_values", True) else []),
                 "--outputs="+",".join(request["outputs"]), "-o", "model.top_origin.mlir", "--report", "frontend.json"])
+        proof = native if request["kind"] == "kernel" else json.loads((out/"frontend.json").read_text())
+        generated = proof.get("generated_constants", [])
+        if generated:
+            arrays = dict(np.load(out/"weights.npz"))
+            for item in generated:
+                arrays[item["name"]] = np.full(item["shape"], item["value"], dtype=np.float32)
+            np.savez(out/"weights.npz", **arrays)
         backend = OfficialBackend()
         backend.compile(run)
         report.update(status="passed", model_sha256=sha(out/"model.cvimodel"), model_bytes=(out/"model.cvimodel").stat().st_size)

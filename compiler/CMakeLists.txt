@@ -36,9 +36,9 @@ add_mlir_dialect_library(Triton2TPUIR lib/IR/Dialects.cpp
   DEPENDS Triton2TPUOpsIncGen
   LINK_LIBS PUBLIC MLIRIR MLIRSideEffectInterfaces)
 add_mlir_conversion_library(Triton2TPUConversion lib/Conversion/TTIRToTop.cpp
-  lib/Conversion/TTIRConvToTop.cpp lib/Analysis/ConvAnalysis.cpp
+  lib/Conversion/MatMulToTop.cpp lib/Conversion/RowToTop.cpp lib/Conversion/TTIRConvToTop.cpp lib/Analysis/ConvAnalysis.cpp
   lib/Analysis/IntegerProgram.cpp lib/Analysis/PoolAnalysis.cpp lib/Conversion/HeadToTop.cpp
-  LINK_LIBS PUBLIC Triton2TPUIR MLIRArithDialect MLIRFuncDialect MLIRSCFDialect MLIRTensorDialect MLIRPass MLIRTransforms)
+  LINK_LIBS PUBLIC Triton2TPUIR MLIRArithDialect MLIRMathDialect MLIRFuncDialect MLIRSCFDialect MLIRTensorDialect MLIRPass MLIRTransforms)
 add_executable(triton2tpu-opt tools/triton2tpu-opt.cpp)
 target_link_libraries(triton2tpu-opt PRIVATE Triton2TPUConversion MLIROptLib)
 add_mlir_library(Triton2TPUCompiler lib/Compiler/ModelCompiler.cpp lib/Compiler/KernelCompiler.cpp
@@ -61,6 +61,9 @@ if(BUILD_TESTING)
   add_test(NAME pointwise-extended
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/check_pointwise_extended.py
       $<TARGET_FILE:triton2tpu-kernel> $<TARGET_FILE:triton2tpu-opt> ${CMAKE_CURRENT_SOURCE_DIR}/test/PointwiseExtendedInputs)
+  add_test(NAME structured
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/check_structured.py
+      $<TARGET_FILE:triton2tpu-kernel> ${CMAKE_CURRENT_SOURCE_DIR}/test/StructuredInputs $<TARGET_FILE:triton2tpu-opt>)
   add_test(NAME ttir-conv-to-top
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/check_conv.py
       $<TARGET_FILE:triton2tpu-opt> ${CMAKE_CURRENT_SOURCE_DIR}/test/ConvInputs)
@@ -76,7 +79,7 @@ if(BUILD_TESTING)
   if(TRITON2TPU_ENABLE_ASAN)
     # The installed LLVM SDK is not ASan-instrumented: disable its mixed-build
     # bump-allocator poison annotations, retaining automatic heap UAF checking.
-    set_tests_properties(ttir-to-top pointwise-dag pointwise-extended ttir-conv-to-top ttir-head-to-top model-compiler kernel-compiler
+    set_tests_properties(ttir-to-top pointwise-dag pointwise-extended structured ttir-conv-to-top ttir-head-to-top model-compiler kernel-compiler
       PROPERTIES ENVIRONMENT "ASAN_OPTIONS=detect_leaks=0:allow_user_poisoning=0")
   endif()
 endif()

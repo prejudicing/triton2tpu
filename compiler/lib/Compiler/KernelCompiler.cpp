@@ -1,5 +1,6 @@
 #include "triton2tpu/Compiler/KernelCompiler.h"
 #include "triton2tpu/IR/Dialects.h"
+#include "triton2tpu/Conversion/Structured.h"
 #include "mlir/Dialect/Func/IR/FuncOps.h"
 #include "mlir/IR/Diagnostics.h"
 #include "mlir/IR/Verifier.h"
@@ -29,10 +30,10 @@ FailureOr<OwningOpRef<ModuleOp>> compileKernel(MLIRContext &ctx,StringRef text,
   SmallVector<Argument> args;SmallVector<unsigned> inputs;int weight=-1,bias=-1,output=-1;
   auto entries=invocation.getArray("arguments");auto grid=invocation.getArray("grid");
   auto block=invocation.getInteger("block");
-  if(!entries || !grid || grid->size()!=1 || !(*grid)[0].getAsInteger() || !block ||
+  if(!entries || !grid || grid->empty() || grid->size()>3 || !(*grid)[0].getAsInteger() || !block ||
      invocation.getString("aliasing")!=std::optional<StringRef>("disjoint") ||
      invocation.getString("layout")!=std::optional<StringRef>("contiguous")) {
-    (void)reject(ctx,"requires arguments, one-axis grid, block, disjoint aliasing and contiguous layout");return failure();
+    (void)reject(ctx,"requires arguments, static grid, block, disjoint aliasing and contiguous layout");return failure();
   }
   llvm::StringSet<> names;
   for(const auto &entry:*entries) {
@@ -89,10 +90,10 @@ FailureOr<OwningOpRef<ModuleOp>> compileKernel(MLIRContext &ctx,StringRef text,
   bool finite=invocation.getBoolean("finite_values").value_or(false);
   std::string finiteOption="finite-values="+std::string(finite?"true ":"false ");
   SmallVector<std::string> candidates;
-  if(pointwise && (x.shape.size()==1 || x.shape.size()==2 || x.shape.size()==4) &&
+  if(grid->size()==1 && pointwise && (x.shape.size()==1 || x.shape.size()==2 || x.shape.size()==4) &&
      llvm::all_of(inputs,[&](unsigned i){return args[i].shape==x.shape;}))
     candidates.push_back("convert-ttir-to-top{"+common+finiteOption+"num-elements="+std::to_string(count(x))+" logical-shape="+list(x.shape)+"}");
-  if(weight>=0 && inputs.size()==1) {
+  if(grid->size()==1 && weight>=0 && inputs.size()==1) {
     auto &w=args[weight];
     if(x.shape.size()==2 && w.shape.size()==2 && x.shape[0]==1 && x.shape[1]==w.shape[1] &&
        z.shape==SmallVector<int64_t,4>({1,w.shape[0]}) && bias>=0 && args[bias].shape==SmallVector<int64_t,4>({w.shape[0]}))
@@ -109,12 +110,23 @@ FailureOr<OwningOpRef<ModuleOp>> compileKernel(MLIRContext &ctx,StringRef text,
       }
     }
   }
-  if(weight<0 && inputs.size()==1 && x.shape.size()==4 && z.shape.size()==4 && x.shape[0]==1 && z.shape[0]==1 && x.shape[1]==z.shape[1]) {
+  if(grid->size()==1 && weight<0 && inputs.size()==1 && x.shape.size()==4 && z.shape.size()==4 && x.shape[0]==1 && z.shape[0]==1 && x.shape[1]==z.shape[1]) {
     std::string prefix="convert-ttir-pool-to-top{"+common+finiteOption+"layout=NCHW input-shape="+list(x.shape);
     if(z.shape[2]==(x.shape[2]+1)/2 && z.shape[3]==(x.shape[3]+1)/2)
       candidates.push_back(prefix+" kernel-shape=3,3 strides=2,2 pads=1,1,1,1}");
     if(z.shape[2]==1 && z.shape[3]==1)
       candidates.push_back(prefix+" kernel-shape="+list({x.shape[2],x.shape[3]})+" strides=1,1 pads=0,0,0,0}");
+  }
+  if(grid->size()==1 && weight<0 && inputs.size()==1 && x.shape.size()==2 && z.shape.size()==2)
+    candidates.push_back("convert-ttir-rows-to-top{"+common+finiteOption+"input-shape="+list(x.shape)+" output-shape="+list(z.shape)+"}");
+  if(grid->size()==2 && ((weight<0 && (inputs.size()==2 || inputs.size()==3)) || (weight>=0 && inputs.size()==1))) {
+    auto &a=args[inputs[0]];auto &b=args[weight>=0?weight:inputs[1]];
+    if(a.shape.size()==2 && b.shape.size()==2 && a.shape[1]==b.shape[0] && z.shape==SmallVector<int64_t,4>({a.shape[0],b.shape[1]})) {
+      bool hasBias=bias>=0 || inputs.size()==3;
+      if(hasBias && args[bias>=0?bias:inputs[2]].shape!=SmallVector<int64_t,4>({b.shape[1]})){(void)reject(ctx,"matmul bias must be [N]");return failure();}
+      SmallVector<int64_t> launch;for(auto &g:*grid) {auto n=g.getAsInteger();if(!n || *n<=0){(void)reject(ctx,"invalid static grid");return failure();}launch.push_back(*n);}
+      candidates.push_back("convert-ttir-matmul-to-top{left-shape="+list(a.shape)+" right-shape="+list(b.shape)+" grid-shape="+list(launch)+" block="+std::to_string(*block)+" bias="+(hasBias?"true":"false")+" constant-right="+(weight>=0?"true ":"false ")+"disjoint-io=true "+finiteOption+"}");
+    }
   }
   llvm::json::Array attempts;
   for(const auto &pipeline:candidates) {
@@ -149,7 +161,7 @@ FailureOr<OwningOpRef<ModuleOp>> compileKernel(MLIRContext &ctx,StringRef text,
     auto digest=llvm::SHA256::hash(llvm::arrayRefFromStringRef(text));
     report=llvm::json::Object{{"status","passed"},{"ttir_sha256",llvm::toHex(ArrayRef<uint8_t>(digest),true)},
       {"pipeline",pipeline},{"inputs",std::move(runtime)},{"constants",std::move(constants)},
-      {"output",z.name},{"operations",std::move(operations)},{"rejected_candidates",std::move(attempts)}};
+      {"generated_constants",generatedConstants(*candidate)},{"output",z.name},{"operations",std::move(operations)},{"rejected_candidates",std::move(attempts)}};
     return std::move(candidate);
   }
   (void)reject(ctx,"unsupported Triton kernel: no candidate passed native semantic proof");

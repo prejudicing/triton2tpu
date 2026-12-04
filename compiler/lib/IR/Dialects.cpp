@@ -26,7 +26,7 @@ Type ttir::PointerType::getPointee() const { return getImpl()->pointee; }
 void ttir::TTIRDialect::initialize() {
   addTypes<ttir::PointerType>();
   addOperations<ttir::FuncOp, ttir::ReturnOp, ttir::GetProgramIdOp,
-                ttir::MakeRangeOp, ttir::SplatOp, ttir::AddPtrOp, ttir::LoadOp, ttir::StoreOp>();
+                ttir::MakeRangeOp, ttir::SplatOp, ttir::AddPtrOp, ttir::LoadOp, ttir::StoreOp, ttir::ReduceOp, ttir::ReduceReturnOp, ttir::ExpandDimsOp, ttir::BroadcastOp, ttir::DotOp>();
 }
 Type ttir::TTIRDialect::parseType(DialectAsmParser &p) const {
   Type pointee;
@@ -41,7 +41,8 @@ void top::TopDialect::initialize() {
   addOperations<top::InputOp, top::AddOp, top::SubOp, top::MulOp, top::ReluOp,
                 top::AddConstOp, top::SubConstOp, top::MulConstOp, top::CopyOp,
                 top::WeightOp, top::NoneOp, top::ConvOp,top::MaxPoolOp,top::AvgPoolOp,
-                top::PermuteOp,top::MatMulOp,top::ReshapeOp>();
+                top::PermuteOp,top::MatMulOp,top::ReshapeOp, top::ExpOp, top::LogOp, top::SqrtOp, top::AbsOp,
+                top::PowOp, top::DivOp, top::ReduceOp>();
 }
 
 ParseResult ttir::FuncOp::parse(OpAsmParser &p, OperationState &s) {
@@ -107,45 +108,34 @@ void ttir::AddPtrOp::print(OpAsmPrinter &p) {
   p.printOptionalAttrDict((*this)->getAttrs());
   p << " : " << getPtr().getType() << ", " << getOffset().getType();
 }
+static Type element(Type t) { if(auto r=dyn_cast<RankedTensorType>(t))return r.getElementType();return t; }
+static Type memoryValue(Type ptr, Type elementType) {
+  if(auto r=dyn_cast<RankedTensorType>(ptr))return RankedTensorType::get(r.getShape(),elementType);
+  return elementType;
+}
 ParseResult ttir::LoadOp::parse(OpAsmParser &p, OperationState &s) {
-  SmallVector<OpAsmParser::UnresolvedOperand> operands;
-  Type ptrType;
-  if (p.parseOperandList(operands, 3) || p.parseOptionalAttrDict(s.attributes) || p.parseColonType(ptrType))
-    return failure();
-  auto tensor = dyn_cast<RankedTensorType>(ptrType);
-  auto pointer = tensor ? dyn_cast<ttir::PointerType>(tensor.getElementType()) : ttir::PointerType();
-  if (!pointer) return p.emitError(p.getCurrentLocation(), "expected tensor of tt.ptr");
-  auto valueType = RankedTensorType::get(tensor.getShape(), pointer.getPointee());
-  auto maskType = RankedTensorType::get(tensor.getShape(), p.getBuilder().getI1Type());
-  if (p.resolveOperand(operands[0], ptrType, s.operands) ||
-      p.resolveOperand(operands[1], maskType, s.operands) ||
-      p.resolveOperand(operands[2], valueType, s.operands)) return failure();
-  s.addTypes(valueType);
-  return success();
+  SmallVector<OpAsmParser::UnresolvedOperand> operands; Type ptr;
+  if(p.parseOperandList(operands) || p.parseOptionalAttrDict(s.attributes) || p.parseColonType(ptr))return failure();
+  auto pointer=dyn_cast<ttir::PointerType>(element(ptr));
+  if(!pointer || operands.size()!=3)return p.emitError(p.getCurrentLocation(),"requires pointer, mask and other load operands");
+  Type value=memoryValue(ptr,pointer.getPointee()),mask=memoryValue(ptr,p.getBuilder().getI1Type());
+  for(unsigned i=0;i<operands.size();++i)if(p.resolveOperand(operands[i],i==0?ptr:i==1?mask:value,s.operands))return failure();
+  s.addTypes(value);return success();
 }
 void ttir::LoadOp::print(OpAsmPrinter &p) {
-  p << " " << getPtr() << ", " << getMask() << ", " << getOther();
-  p.printOptionalAttrDict((*this)->getAttrs());
-  p << " : " << getPtr().getType();
+  p << " " << getOperation()->getOperands();p.printOptionalAttrDict((*this)->getAttrs());p << " : " << getPtr().getType();
 }
 ParseResult ttir::StoreOp::parse(OpAsmParser &p, OperationState &s) {
-  SmallVector<OpAsmParser::UnresolvedOperand> operands;
-  Type ptrType;
-  if (p.parseOperandList(operands, 3) || p.parseOptionalAttrDict(s.attributes) || p.parseColonType(ptrType))
-    return failure();
-  auto tensor = dyn_cast<RankedTensorType>(ptrType);
-  auto pointer = tensor ? dyn_cast<ttir::PointerType>(tensor.getElementType()) : ttir::PointerType();
-  if (!pointer) return p.emitError(p.getCurrentLocation(), "expected tensor of tt.ptr");
-  auto valueType = RankedTensorType::get(tensor.getShape(), pointer.getPointee());
-  auto maskType = RankedTensorType::get(tensor.getShape(), p.getBuilder().getI1Type());
-  return failure(p.resolveOperand(operands[0], ptrType, s.operands) ||
-                 p.resolveOperand(operands[1], valueType, s.operands) ||
-                 p.resolveOperand(operands[2], maskType, s.operands));
+  SmallVector<OpAsmParser::UnresolvedOperand> operands;Type ptr;
+  if(p.parseOperandList(operands) || p.parseOptionalAttrDict(s.attributes) || p.parseColonType(ptr))return failure();
+  auto pointer=dyn_cast<ttir::PointerType>(element(ptr));
+  if(!pointer || operands.size()<2 || operands.size()>3)return p.emitError(p.getCurrentLocation(),"invalid store operands");
+  Type value=memoryValue(ptr,pointer.getPointee()),mask=memoryValue(ptr,p.getBuilder().getI1Type());
+  for(unsigned i=0;i<operands.size();++i)if(p.resolveOperand(operands[i],i==0?ptr:i==1?value:mask,s.operands))return failure();
+  return success();
 }
 void ttir::StoreOp::print(OpAsmPrinter &p) {
-  p << " " << getPtr() << ", " << getValue() << ", " << getMask();
-  p.printOptionalAttrDict((*this)->getAttrs());
-  p << " : " << getPtr().getType();
+  p << " " << getOperation()->getOperands();p.printOptionalAttrDict((*this)->getAttrs());p << " : " << getPtr().getType();
 }
 LogicalResult ttir::FuncOp::verify() {
   auto type = dyn_cast<FunctionType>(getFunctionType());
@@ -183,27 +173,31 @@ LogicalResult ttir::AddPtrOp::verify() {
   return success();
 }
 static LogicalResult verifyMemory(Operation *op, Value ptr, Value value, Value mask) {
-  auto tensor = dyn_cast<RankedTensorType>(ptr.getType());
-  auto pointer = tensor ? dyn_cast<ttir::PointerType>(tensor.getElementType()) : ttir::PointerType();
-  if (!pointer || value.getType() != RankedTensorType::get(tensor.getShape(), pointer.getPointee()) ||
-      mask.getType() != RankedTensorType::get(tensor.getShape(), IntegerType::get(op->getContext(),1)))
-    return op->emitOpError("requires matching pointer/value/mask tensor types");
+  auto pointer=dyn_cast<ttir::PointerType>(element(ptr.getType()));
+  if(!pointer || value.getType()!=memoryValue(ptr.getType(),pointer.getPointee()) ||
+     (mask && mask.getType()!=memoryValue(ptr.getType(),IntegerType::get(op->getContext(),1))))
+    return op->emitOpError("inconsistent memory pointer/value/mask types");
   return success();
 }
 LogicalResult ttir::LoadOp::verify() {
-  if (getOther().getType() != getResult().getType()) return emitOpError("other/result types must match");
-  return verifyMemory(*this, getPtr(), getResult(), getMask());
+  if(getOther().getType()!=getResult().getType())return emitOpError("other/result types must match");
+  return verifyMemory(*this,getPtr(),getResult(),getMask());
 }
-LogicalResult ttir::StoreOp::verify() { return verifyMemory(*this, getPtr(), getValue(), getMask()); }
+LogicalResult ttir::StoreOp::verify() {return verifyMemory(*this,getPtr(),getValue(),getMask());}
 static LogicalResult verifyBinary(Operation *op) {
-  if (op->getNumOperands() != 2) return op->emitOpError("requires exactly two inputs in this subset");
-  for (auto v : op->getOperands())
-    if (v.getType() != op->getResult(0).getType()) return op->emitOpError("requires identical input/output shapes");
+  if(op->getNumOperands()!=2)return op->emitOpError("requires two operands");
+  auto y=dyn_cast<RankedTensorType>(op->getResult(0).getType());
+  for(Value v:op->getOperands()) {
+    auto x=dyn_cast<RankedTensorType>(v.getType());
+    if(!x || !y || !x.hasStaticShape() || !y.hasStaticShape() || x.getRank()>y.getRank() || x.getElementType()!=y.getElementType())return op->emitOpError("inconsistent broadcast types");
+    for(int i=1;i<=x.getRank();++i)if(x.getDimSize(x.getRank()-i)!=1 && x.getDimSize(x.getRank()-i)!=y.getDimSize(y.getRank()-i))return op->emitOpError("incompatible broadcast shape");
+  }
   return success();
 }
 LogicalResult top::AddOp::verify() { return verifyBinary(*this); }
 LogicalResult top::SubOp::verify() { return verifyBinary(*this); }
 LogicalResult top::MulOp::verify() { return verifyBinary(*this); }
+LogicalResult top::DivOp::verify() { return verifyBinary(*this); }
 LogicalResult top::ConvOp::verify() {
   auto x = getInput().getType(), w = getWeight().getType(), y = getResult().getType();
   if (x.getRank() != 4 || w.getRank() != 4 || y.getRank() != 4 ||
@@ -256,11 +250,13 @@ LogicalResult top::PermuteOp::verify() {
   return success();
 }
 LogicalResult top::MatMulOp::verify() {
-  auto a=getLeft().getType(),b=getRight().getType(),y=getResult().getType(),bias=getBias().getType();
-  if(a.getRank()!=2 || b.getRank()!=2 || y.getRank()!=2 || bias.getRank()!=1 ||
-     !a.hasStaticShape() || !b.hasStaticShape() || !y.hasStaticShape() || !bias.hasStaticShape() ||
-     !a.getElementType().isF32() || b.getElementType()!=a.getElementType() || y.getElementType()!=a.getElementType() || bias.getElementType()!=a.getElementType() ||
-     a.getDimSize(1)!=b.getDimSize(0) || y.getDimSize(0)!=a.getDimSize(0) || y.getDimSize(1)!=b.getDimSize(1) || bias.getDimSize(0)!=b.getDimSize(1)) return emitOpError("requires FP32 [M,K] x [K,N] + [N] -> [M,N]");
+  auto a=getLeft().getType(),b=getRight().getType(),y=getResult().getType();
+  auto bias=dyn_cast<RankedTensorType>(getBias().getType());
+  bool noBias=isa<NoneType>(getBias().getType());
+  if(a.getRank()!=2 || b.getRank()!=2 || y.getRank()!=2 || (!noBias && (!bias || bias.getRank()!=1)) ||
+     !a.hasStaticShape() || !b.hasStaticShape() || !y.hasStaticShape() || (!noBias && !bias.hasStaticShape()) ||
+     !a.getElementType().isF32() || b.getElementType()!=a.getElementType() || y.getElementType()!=a.getElementType() || (!noBias && bias.getElementType()!=a.getElementType()) ||
+     a.getDimSize(1)!=b.getDimSize(0) || y.getDimSize(0)!=a.getDimSize(0) || y.getDimSize(1)!=b.getDimSize(1) || (!noBias && bias.getDimSize(0)!=b.getDimSize(1))) return emitOpError("requires FP32 [M,K] x [K,N] + [N] -> [M,N]");
   return success();
 }
 LogicalResult top::ReshapeOp::verify() {

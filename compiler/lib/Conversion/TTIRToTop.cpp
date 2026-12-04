@@ -177,7 +177,7 @@ LogicalResult analyze(ttir::FuncOp fn, Contract c, Analysis &result) {
       out = {Symbolic::Tensor, {}, -1, tensor.mask};
     } else if (auto store = dyn_cast<ttir::StoreOp>(op)) {
       if (!op.getAttrs().empty()) return reject(&op, "store modifiers are not supported");
-      if (inputs[0].kind != Symbolic::Pointer || inputs[0].argument != static_cast<int>(outputArgument) ||
+      if (inputs.size()!=3 || inputs[0].kind != Symbolic::Pointer || inputs[0].argument != static_cast<int>(outputArgument) ||
           !(inputs[0].address == canonical) || inputs[1].kind != Symbolic::Tensor ||
           inputs[2].kind != Symbolic::Mask ||
           inputs[1].mask != store.getMask())

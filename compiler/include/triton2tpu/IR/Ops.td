@@ -44,7 +44,7 @@ def TTIR_LoadOp : TTIR_Op<"load"> {
   let hasVerifier = 1;
 }
 def TTIR_StoreOp : TTIR_Op<"store"> {
-  let arguments = (ins AnyType:$ptr, AnyType:$value, AnyType:$mask);
+  let arguments = (ins AnyType:$ptr, AnyType:$value, Optional<AnyType>:$mask);
   let hasCustomAssemblyFormat = 1;
   let hasVerifier = 1;
 }
@@ -104,7 +104,7 @@ def Top_PermuteOp : Top_Op<"Permute",[Pure]> {
   let hasVerifier = 1;
 }
 def Top_MatMulOp : Top_Op<"MatMul",[Pure]> {
-  let arguments = (ins AnyRankedTensor:$left,AnyRankedTensor:$right,AnyRankedTensor:$bias);
+  let arguments = (ins AnyRankedTensor:$left,AnyRankedTensor:$right,AnyType:$bias);
   let results = (outs AnyRankedTensor:$result);
   let hasVerifier = 1;
 }
@@ -112,4 +112,45 @@ def Top_ReshapeOp : Top_Op<"Reshape",[Pure]> {
   let arguments = (ins AnyRankedTensor:$input,I64ArrayAttr:$shape);
   let results = (outs AnyRankedTensor:$result);
   let hasVerifier = 1;
+}
+
+// Registered upstream TTIR syntax. Semantic legality is established by passes.
+def TTIR_ReduceOp : TTIR_Op<"reduce", [Pure]> {
+  let arguments = (ins AnyRankedTensor:$input, I32Attr:$axis);
+  let results = (outs AnyType:$result);
+  let regions = (region AnyRegion:$combine);
+}
+def TTIR_ReduceReturnOp : TTIR_Op<"reduce.return", [Pure, Terminator]> {
+  let arguments = (ins AnyType:$value);
+  let assemblyFormat = "$value attr-dict `:` type($value)";
+}
+def TTIR_ExpandDimsOp : TTIR_Op<"expand_dims", [Pure]> {
+  let arguments = (ins AnyRankedTensor:$src, I32Attr:$axis);
+  let results = (outs AnyRankedTensor:$result);
+  let assemblyFormat = "$src attr-dict `:` type($src) `->` type($result)";
+}
+def TTIR_BroadcastOp : TTIR_Op<"broadcast", [Pure]> {
+  let arguments = (ins AnyRankedTensor:$src);
+  let results = (outs AnyRankedTensor:$result);
+  let assemblyFormat = "$src attr-dict `:` type($src) `->` type($result)";
+}
+def TTIR_DotOp : TTIR_Op<"dot", [Pure, AllTypesMatch<["c", "result"]>]> {
+  let arguments = (ins AnyRankedTensor:$a, AnyRankedTensor:$b, AnyRankedTensor:$c,
+    OptionalAttr<StrAttr>:$inputPrecision, OptionalAttr<I32Attr>:$maxNumImpreciseAcc);
+  let results = (outs AnyRankedTensor:$result);
+  let assemblyFormat = "$a `,` $b `,` $c attr-dict `:` type($a) `*` type($b) `->` type($result)";
+}
+class Top_UnaryOp<string name> : Top_Op<name, [Pure, SameOperandsAndResultType]> {
+  let arguments = (ins AnyRankedTensor:$input);
+  let results = (outs AnyRankedTensor:$result);
+}
+def Top_PowOp : Top_UnaryOp<"Pow">;
+def Top_ExpOp : Top_UnaryOp<"Exp">;
+def Top_LogOp : Top_UnaryOp<"Log">;
+def Top_SqrtOp : Top_UnaryOp<"Sqrt">;
+def Top_AbsOp : Top_UnaryOp<"Abs">;
+def Top_DivOp : Top_BinaryOp<"Div">;
+def Top_ReduceOp : Top_Op<"Reduce", [Pure]> {
+  let arguments = (ins AnyRankedTensor:$input, I64ArrayAttr:$axes, BoolAttr:$keepdims, StrAttr:$mode);
+  let results = (outs AnyRankedTensor:$result);
 }
