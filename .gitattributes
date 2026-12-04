@@ -1,0 +1,2 @@
+# Preserve upstream SDK bytes, including existing CRLF and whitespace.
+third_party/tpu-sdk-sg200x/** -text -whitespace
