@@ -1,13 +1,26 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "triton2tpu"
-version = "0.1.0"
-description = "Restricted Triton TTIR to TPU-MLIR adaptation experiments"
-requires-python = ">=3.11,<3.12"
-dependencies = [
-    "numpy==1.24.3",
-    "torch==2.15.0",
-    "triton==3.9.0",
-]
+version = "0.1.0rc2"
+description = "Restricted Triton TTIR to CV181X compiler driver"
+requires-python = ">=3.10,<3.12"
+readme = "README.md"
+dependencies = []
 
-[tool.uv]
-package = false
+[project.scripts]
+triton2tpu = "triton2tpu.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# Keep the original development uv workflow; deployed package dependencies remain
+# in the two independently locked environments, not in the compiler wheel.
+[dependency-groups]
+dev = [
+    "numpy==1.24.3",
+    "torch==2.15.0; python_version >= '3.11'",
+    "triton==3.9.0; python_version >= '3.11'",
+]

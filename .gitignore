@@ -1,5 +1,7 @@
 .venv*/
 .tools/
+.local/
+/output/
 __pycache__/
 *.pyc
 

@@ -1,0 +1,13 @@
+[project]
+name = "triton2tpu"
+version = "0.1.0"
+description = "Restricted Triton TTIR to TPU-MLIR adaptation experiments"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "numpy==1.24.3",
+    "torch==2.15.0",
+    "triton==3.9.0",
+]
+
+[tool.uv]
+package = false
