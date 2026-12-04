@@ -1,0 +1,9 @@
+# 通用模型导出示例
+
+这里的模型通过普通 Python 组合符号张量和真实 Triton kernel，不手写 graph.json 或 invocation.json。
+
+- [model.py](model.py)：Add→ReLU 和带残差、多输出的第二个入口。
+- [weighted.py](weighted.py)：Conv→MaxPool→AvgPool→Flatten→FC，包含冻结参数。
+- [make_weights.py](make_weights.py)：生成小分类器的受控权重，仅用于流程和计算正确性测试。
+
+安装、编译命令、Python API、验证和当前限制见 [通用导出接口](../../docs/GENERIC_EXPORT.md)。编译命令只生成 `.cvimodel`，不执行模型或数值验证。

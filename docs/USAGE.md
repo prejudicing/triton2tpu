@@ -4,6 +4,8 @@
 
 ## 命令
 
+通用静态模型接口：`triton2tpu compile model.py --entry model --input x=1,1,1,1025 ...`，无需手写调用 JSON，详见 [通用导出接口](GENERIC_EXPORT.md)。
+
 - `triton2tpu compile-kernel`：编译一个受支持的 JIT 函数。
 - `triton2tpu compile-model`：编译已有的显式 TTIR 模型包。
 - `triton2tpu compile-resnet18`：从 checkpoint 和静态输入形状编译已适配的 Triton ResNet18。

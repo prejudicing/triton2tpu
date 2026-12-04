@@ -1,4 +1,5 @@
 #include "triton2tpu/Compiler/ModelCompiler.h"
+#include "triton2tpu/Compiler/KernelCompiler.h"
 #include "triton2tpu/IR/Dialects.h"
 #include "mlir/Dialect/Func/IR/FuncOps.h"
 #include "mlir/Dialect/Tensor/IR/Tensor.h"
@@ -144,24 +145,41 @@ FailureOr<OwningOpRef<ModuleOp>> compileModel(MLIRContext &ctx,const ModelCompil
     if(!bindingObject || failed(strings(ctx,bindingObject->getArray("inputs"),bindings)) || bindings!=n.inputs || bindingObject->getString("output")!=std::optional<StringRef>(n.name)) {
       (void)error(ctx,"graph/contract binding mismatch in "+n.name);return failure();
     }
-    std::string pipeline;if(failed(optionsFor(ctx,n,*c,o.finite,pipeline)))return failure();
+    bool generic=n.op=="kernel";
+    std::string pipeline;
+    if(!generic && failed(optionsFor(ctx,n,*c,o.finite,pipeline)))return failure();
     OwningOpRef<ModuleOp> local;llvm::json::Object item{{"name",n.name},{"candidate",n.op},{"pipeline",pipeline}};
     auto contractBuffer=llvm::MemoryBuffer::getFile(path(folder,"contract.json"));
     if(!contractBuffer) {(void)error(ctx,"cannot read contract provenance");return failure();}
     item["contract_sha256"]=sha((*contractBuffer)->getBuffer());
+    llvm::json::Object kernelProof;
     if(n.op=="Reshape") {local=viewModule(ctx,*c);++views;item["origin"]="explicit contiguous host view; not TTIR";}
     else {
       auto filename=path(folder,"kernel.ttir");auto buffer=llvm::MemoryBuffer::getFile(filename);
       if(!buffer) {(void)error(ctx,"cannot read real TTIR "+filename);return failure();}
       item["ttir_sha256"]=sha((*buffer)->getBuffer());
-      local=parseSourceString<ModuleOp>((*buffer)->getBuffer(),&ctx,filename);++realKernels;
+      if(generic) {
+        auto invocation=jsonFile(path(folder,"invocation.json"));
+        auto abi=invocation?invocation->getAsObject():nullptr;
+        if(!abi) {(void)error(ctx,"missing generated kernel invocation in "+n.name);return failure();}
+        if(abi->getBoolean("finite_values").value_or(false) && !o.finite) {
+          (void)error(ctx,"kernel finite-values assumption requires the model finite-values contract");return failure();
+        }
+        auto proven=compileKernel(ctx,(*buffer)->getBuffer(),*abi,kernelProof);
+        if(failed(proven))return failure();
+        local=std::move(*proven);
+        item["pipeline"]=kernelProof.getString("pipeline").value_or("").str();
+      } else local=parseSourceString<ModuleOp>((*buffer)->getBuffer(),&ctx,filename);
+      ++realKernels;
     }
     if(!local)return failure();
-    PassManager pm(&ctx);if(failed(parsePassPipeline(pipeline,pm)) || failed(pm.run(*local)))return failure();
+    if(!generic) {
+      PassManager pm(&ctx);if(failed(parsePassPipeline(pipeline,pm)) || failed(pm.run(*local)))return failure();
+    }
     auto functions=local->getOps<func::FuncOp>();if(!llvm::hasSingleElement(functions)) {(void)error(ctx,"native kernel did not produce one function");return failure();}
     auto fn=*functions.begin();auto ret=dyn_cast<func::ReturnOp>(fn.front().back());
     if(!ret || ret.getNumOperands()!=1 || ret.getOperand(0).getType()!=types.lookup(n.name) ||
-        !ret.getOperand(0).getDefiningOp() || ret.getOperand(0).getDefiningOp()->getName().getStringRef()!="top."+n.op) {
+        !ret.getOperand(0).getDefiningOp() || (!generic && ret.getOperand(0).getDefiningOp()->getName().getStringRef()!="top."+n.op)) {
       (void)error(ctx,"native result op/shape disagrees with graph candidate "+n.name);return failure();
     }
     unsigned runtimeCount=n.inputs.size();
@@ -170,10 +188,38 @@ FailureOr<OwningOpRef<ModuleOp>> compileModel(MLIRContext &ctx,const ModelCompil
       runtimeCount=1;
       for(unsigned i=1;i<n.inputs.size();++i) if(!values.lookup(n.inputs[i]).getDefiningOp<top::WeightOp>()) {(void)error(ctx,"W/B must be frozen graph weights");return failure();}
     }
+    SmallVector<Value> runtimeSources;
+    llvm::StringMap<Value> constantSources;
+    if(generic) {
+      auto arguments=c->getObject("arguments");
+      auto destination=kernelProof.getString("output");
+      if(!arguments || !destination || arguments->getString(*destination)!=std::optional<StringRef>(n.name)) {
+        (void)error(ctx,"kernel output argument binding disagrees with graph in "+n.name);return failure();
+      }
+      auto resolve=[&](const llvm::json::Value &entry)->Value {
+        auto object=entry.getAsObject();
+        auto argument=object?object->getString("argument"):std::nullopt;
+        auto tensor=argument && arguments?arguments->getString(*argument):std::nullopt;
+        if(!tensor || !llvm::is_contained(n.inputs,tensor->str()))return {};
+        return values.lookup(*tensor);
+      };
+      for(const auto &entry:*kernelProof.getArray("inputs")) {
+        auto value=resolve(entry);
+        if(!value || value.getDefiningOp<top::WeightOp>()) {(void)error(ctx,"invalid runtime argument binding in "+n.name);return failure();}
+        runtimeSources.push_back(value);
+      }
+      for(const auto &entry:*kernelProof.getArray("constants")) {
+        auto value=resolve(entry);
+        if(!value || !value.getDefiningOp<top::WeightOp>()) {(void)error(ctx,"kernel constant must bind a frozen graph weight in "+n.name);return failure();}
+        constantSources[*entry.getAsObject()->getString("tensor")]=value;
+      }
+      runtimeCount=runtimeSources.size();
+      item["native_proof"]=std::move(kernelProof);
+    } else for(unsigned i=0;i<runtimeCount;++i)runtimeSources.push_back(values.lookup(n.inputs[i]));
     IRMapping mapping;
     for(auto [i,arg]:llvm::enumerate(fn.getArguments())) {
       if(i>=runtimeCount) {if(!arg.use_empty()) {(void)error(ctx,"unbound live kernel input");return failure();}continue;}
-      auto value=values.lookup(n.inputs[i]);if(value.getType()!=arg.getType()) {(void)error(ctx,"logical input shape mismatch at "+n.name);return failure();}mapping.map(arg,value);
+      auto value=runtimeSources[i];if(value.getType()!=arg.getType()) {(void)error(ctx,"logical input shape mismatch at "+n.name);return failure();}mapping.map(arg,value);
     }
     if(runtimeCount>fn.getNumArguments()) {(void)error(ctx,"extra runtime bindings");return failure();}
     unsigned ordinal=0;
@@ -184,6 +230,12 @@ FailureOr<OwningOpRef<ModuleOp>> compileModel(MLIRContext &ctx,const ModelCompil
         mapping.map(input.getResult(),mapping.lookup(input.getInput()));continue;
       }
       if(auto weight=dyn_cast<top::WeightOp>(op)) {
+        if(generic) {
+          auto loc=dyn_cast<NameLoc>(weight.getLoc());
+          auto source=loc?constantSources.lookup(loc.getName()):Value();
+          if(!source || source.getType()!=weight.getResult().getType()) {(void)error(ctx,"constant shape/name mismatch at "+n.name);return failure();}
+          mapping.map(weight.getResult(),source);continue;
+        }
         auto loc=dyn_cast<NameLoc>(weight.getLoc());unsigned i=loc && loc.getName()=="W"?1:loc && loc.getName()=="B"?2:0;
         if(!i || i>=n.inputs.size() || values.lookup(n.inputs[i]).getType()!=weight.getResult().getType()) {(void)error(ctx,"constant shape/name mismatch at "+n.name);return failure();}
         mapping.map(weight.getResult(),values.lookup(n.inputs[i]));continue;

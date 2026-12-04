@@ -79,3 +79,7 @@ uv run --locked python compiler/scripts/compile_triton.py \
 uv run --locked python compiler/scripts/validate_source.py \
   --output compiler/results/my-source-stage-validation
 ```
+
+## 通用模型前端开发
+
+2026-12-04 开始在 `dev/generic-model-export` 从调用规格生成图和契约，保留原生 Pass 负责 TTIR 语义恢复。接口和可复现命令见 [通用导出接口](../docs/GENERIC_EXPORT.md)。该阶段不等同于任意 Python 模型或透明 JIT 支持。

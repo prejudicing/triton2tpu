@@ -1,5 +1,9 @@
 # Triton2TPU
 
+当前开发分支：`dev/generic-model-export`。新接口说明见 [通用静态模型导出](docs/GENERIC_EXPORT.md)，示例见 [examples/generic_model](examples/generic_model/README.md)。前端从符号张量和 kernel 调用自动生成图及契约，编译命令不执行推理。`release/0.1` 保持独立。
+
+开发包现使用根目录 `src/`、`pyproject.toml` 和固定 GPU dev 依赖组；旧的 `uv run --locked` GPU 工作流保留，后端仍为独立 Python3.10 环境。以下历史实验记录按其原阶段保留，旧实验的 `--run` 不属于新的纯编译接口。
+
 PyTorch/Triton 对照示例：[ResNet18 模型定义与图片推理](examples/pytorch_resnet18/README.md)，展示 BasicBlock、完整 forward、Triton kernel 与权重加载过程。
 
 该示例新增 `compile.py` 整模型入口：从本地原始权重/图片与 Triton 模型源码重新生成 TTIR、图、契约和 `.cvimodel`，全部产物集中到一个输出目录，支持一条命令编译并验证 CModel。

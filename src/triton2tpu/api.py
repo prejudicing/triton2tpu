@@ -110,19 +110,46 @@ def compile_kernel(source, function, invocation, output, *, backend_python, nati
     return out/"model.cvimodel"
 
 
+def _build_model(source, out, request, report, outputs=None):
+    source = Path(source).resolve()
+    shutil.copy2(source/"graph.json", out/"graph.json")
+    shutil.copytree(source/"layers", out/"layers")
+    shutil.copy2(source/"weights.npz", out/"weights.source.npz")
+    graph = json.loads((out/"graph.json").read_text())
+    request.update(outputs=outputs or graph["outputs"], finite_values=graph.get("finite_values", True))
+    write_json(out/"request.json", request)
+    worker(out, request, report, "backend")
+    report.update(status="passed", model_sha256=sha(out/"model.cvimodel"))
+
+
+def compile_source(source, entry, inputs, output, *, backend_python, native_dir=None,
+                   weights=None, finite_values=False, cuda_arch=86):
+    """Capture an explicit static model entry and compile it without inference."""
+    from .frontend import export_model
+    out, request, report = start(output, "model", backend_python, native_dir)
+    try:
+        model = getattr(load_source(source), entry)
+        if isinstance(weights, (str, Path)):
+            import numpy as np
+            with np.load(weights) as arrays:
+                weights = dict(arrays)
+        package = export_model(model, inputs, out/"source", weights=weights,
+                               finite_values=finite_values, cuda_arch=cuda_arch)
+        _build_model(package, out, request, report)
+        report.update(source_sha256=sha(source), entry=entry, frontend="static-symbolic")
+    except Exception as error:
+        report.update(status="failed", error=str(error))
+        raise
+    finally:
+        write_json(out/"report.json", report)
+    return out/"model.cvimodel"
+
+
 def compile_model(source, output, *, backend_python, native_dir=None, outputs=None):
     """Compile an explicit graph/TTIR/contract/weights model package."""
     out, request, report = start(output, "model", backend_python, native_dir)
     try:
-        source = Path(source).resolve()
-        shutil.copy2(source/"graph.json", out/"graph.json")
-        shutil.copytree(source/"layers", out/"layers")
-        shutil.copy2(source/"weights.npz", out/"weights.source.npz")
-        graph = json.loads((out/"graph.json").read_text())
-        request.update(outputs=outputs or graph["outputs"])
-        write_json(out/"request.json", request)
-        worker(out, request, report, "backend")
-        report.update(status="passed", model_sha256=sha(out/"model.cvimodel"))
+        _build_model(source, out, request, report, outputs)
     except Exception as error:
         report.update(status="failed", error=str(error))
         raise

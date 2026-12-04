@@ -44,7 +44,8 @@ def main():
             if request["kind"] == "model":
                 arrays = dict(np.load(out/"weights.source.npz"))
                 np.savez(out/"weights.npz", **arrays)
-            run("native-model", [request["compiler"], "--source", str(out), "--finite-values",
+            run("native-model", [request["compiler"], "--source", str(out),
+                *(["--finite-values"] if request.get("finite_values", True) else []),
                 "--outputs="+",".join(request["outputs"]), "-o", "model.top_origin.mlir", "--report", "frontend.json"])
         backend = OfficialBackend()
         backend.compile(run)
