@@ -108,7 +108,7 @@ uv run --locked triton2tpu compile examples/generic_model/weighted.py \
 - 每个 kernel 一个目的指针、一维 grid；tile constexpr 名可配置，默认 `BLOCK`。
 - 新输出由 `empty()` / `empty_like()` 创建。拒绝原地写入、读未产生的缓冲区和基于张量值的 Python 分支。
 - `flatten()` 复用已有 NCHW rank4→rank2 的连续 view 子集。
-- 可转换的计算仍取决于已有 C++ Pass：逐元素受限模式、Conv、Pool 和冻结权重 FC 等；例如 rank1 TensorSpec 可用于导出，但现有逐元素目标转换仍限定 rank4。
+- 可转换的计算仍取决于已有 C++ Pass：逐元素受限模式、Conv、Pool 和冻结权重 FC 等；逐元素目标转换现支持 rank1/rank2/rank4、多个同 shape 输入和 FP32 标量常量，详见 [P2](POINTWISE_EXTENDED.md)。
 - 不是任意 PyTorch/Triton 混合模型捕获，不自动截获未经包装的 `@triton.jit` 调用，不提供透明 TPU JIT 或板端 runtime。
 - 当前目标后端固定 CV181X BF16，`cuda_arch` 仅用于 Triton 源端特化，不能理解为最终部署到 NVIDIA GPU。
 
@@ -136,3 +136,5 @@ CUDA_VISIBLE_DEVICES='' uv run --locked python compiler/test/check_frontend.py \
 `compiler/results/generic-frontend-final/report.json` 为 passed，包含四个模型的原生编译、官方代码生成和独立 CModel 精确比较，以及契约/不支持语义的拒绝检查。原生 CTest 五组共 198 项通过。CLI 的残差和带权重分类器纯编译分别位于 `compiler/results/generic-cli-final/`、`compiler/results/generic-weighted-cli-final/`；编译报告只有编译阶段，未执行 CModel。以上为受控小模型软件验证，没有重新运行 ImageNetV2 全量，也没有板端指标。
 
 逐元素内核的多步组合、共享值和分支汇合已在 [P1 升级](POINTWISE_DAG.md) 完成，rank/广播/常量的限制见该说明。
+
+P2 接口和精度更新见 [扩展逐元素接口](POINTWISE_EXTENDED.md)，不再受 P1 的两输入/rank4 限制；广播、动态 shape 等仍未支持。

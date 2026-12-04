@@ -1,5 +1,7 @@
 # P1：可组合逐元素表达式
 
+本文保留 P1 阶段的范围和验收记录。后续标量常量、多输入、rank1/rank2 升级见 [P2 当前说明](POINTWISE_EXTENDED.md)。
+
 2026-12-04 在 `dev/generic-model-export` 扩展原生 `--convert-ttir-to-top`。本轮 P1 指对话中的“逐元素表达式 DAG”，对应开发路线 S1-2 的两输入表达式组合与复用；不代表旧路线 P1 中的普通 rank 接口、更多输入和标量运算也已完成。
 
 ## 新增能力

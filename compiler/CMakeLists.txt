@@ -58,6 +58,9 @@ if(BUILD_TESTING)
   add_test(NAME pointwise-dag
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/check_pointwise_dag.py
       $<TARGET_FILE:triton2tpu-opt> ${CMAKE_CURRENT_SOURCE_DIR}/test/PointwiseDAGInputs)
+  add_test(NAME pointwise-extended
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/check_pointwise_extended.py
+      $<TARGET_FILE:triton2tpu-kernel> $<TARGET_FILE:triton2tpu-opt> ${CMAKE_CURRENT_SOURCE_DIR}/test/PointwiseExtendedInputs)
   add_test(NAME ttir-conv-to-top
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/check_conv.py
       $<TARGET_FILE:triton2tpu-opt> ${CMAKE_CURRENT_SOURCE_DIR}/test/ConvInputs)
@@ -73,7 +76,7 @@ if(BUILD_TESTING)
   if(TRITON2TPU_ENABLE_ASAN)
     # The installed LLVM SDK is not ASan-instrumented: disable its mixed-build
     # bump-allocator poison annotations, retaining automatic heap UAF checking.
-    set_tests_properties(ttir-to-top pointwise-dag ttir-conv-to-top ttir-head-to-top model-compiler kernel-compiler
+    set_tests_properties(ttir-to-top pointwise-dag pointwise-extended ttir-conv-to-top ttir-head-to-top model-compiler kernel-compiler
       PROPERTIES ENVIRONMENT "ASAN_OPTIONS=detect_leaks=0:allow_user_poisoning=0")
   endif()
 endif()

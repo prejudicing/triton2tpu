@@ -1,5 +1,7 @@
 # Triton2TPU 原生编译器
 
+2026-12-04：[P2 逐元素扩展](../docs/POINTWISE_EXTENDED.md) 支持 FP32 标量常量、多输入以及 rank1/rank2/rank4；当前273项原生检查和45个新端到端用例通过。标量 BF16 LUT 精度与 Top FP32 正确性分开记录。以下保留各阶段历史说明，最新范围以上述文档为准。
+
 2026-12-04：[P1 逐元素 DAG 升级](../docs/POINTWISE_DAG.md) 已支持 Add/Sub/Mul/ReLU 多步组合、分支和同值复用。当前原生回归共 222 项通过，16 个新模型的 Top/Tpu/CModel 受控精确比较通过。
 
 这是正式 C++/MLIR 编译器工程的入口。原生Pass已支持逐元素、[Conv与CI循环归约](CONV.md)、[Pool/FC/连续View](HEAD_AND_VIEWS.md)，构造Top IR，再交给官方TPU-MLIR后端生成CV181X BF16 `.cvimodel`。

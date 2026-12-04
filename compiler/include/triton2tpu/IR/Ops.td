@@ -62,6 +62,18 @@ class Top_BinaryOp<string name> : Top_Op<name, [Pure]> {
 def Top_AddOp : Top_BinaryOp<"Add">;
 def Top_SubOp : Top_BinaryOp<"Sub">;
 def Top_MulOp : Top_BinaryOp<"Mul">;
+class Top_ScalarOp<string name> : Top_Op<name, [Pure, SameOperandsAndResultType]> {
+  let arguments = (ins AnyRankedTensor:$input, F64Attr:$const_val);
+  let results = (outs AnyRankedTensor:$result);
+}
+def Top_AddConstOp : Top_ScalarOp<"AddConst">;
+def Top_SubConstOp : Top_ScalarOp<"SubConst">;
+def Top_MulConstOp : Top_ScalarOp<"MulConst">;
+def Top_CopyOp : Top_Op<"Copy", [Pure, SameOperandsAndResultType]> {
+  let arguments = (ins AnyRankedTensor:$input, I64ArrayAttr:$shape,
+                       I64ArrayAttr:$input_stride, I64ArrayAttr:$output_stride);
+  let results = (outs AnyRankedTensor:$result);
+}
 def Top_ReluOp : Top_Op<"Relu", [Pure, SameOperandsAndResultType]> {
   let arguments = (ins AnyRankedTensor:$input);
   let results = (outs AnyRankedTensor:$result);

@@ -1,5 +1,7 @@
 # Triton2TPU
 
+最新：[P2 标量、多输入和 rank 接口](docs/POINTWISE_EXTENDED.md) 已支持向量/矩阵逻辑形状；273项原生检查和45个新部署/执行用例通过。BF16 标量路径包含官方 LUT 近似，精度边界单独记录。
+
 最新升级：[P1 可组合逐元素表达式](docs/POINTWISE_DAG.md)，支持一个 kernel 内多步 Add/Sub/Mul/ReLU、分支与共享值。222项原生检查及16个目标模型受控数值比较通过。
 
 当前开发分支：`dev/generic-model-export`。新接口说明见 [通用静态模型导出](docs/GENERIC_EXPORT.md)，示例见 [examples/generic_model](examples/generic_model/README.md)。前端从符号张量和 kernel 调用自动生成图及契约，编译命令不执行推理。`release/0.1` 保持独立。

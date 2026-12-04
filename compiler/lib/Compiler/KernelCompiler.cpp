@@ -56,8 +56,8 @@ FailureOr<OwningOpRef<ModuleOp>> compileKernel(MLIRContext &ctx,StringRef text,
     }
     args.push_back(std::move(a));
   }
-  if(inputs.empty() || inputs.size()>2 || output<0 || (bias>=0 && weight<0)) {
-    (void)reject(ctx,"unsupported pointer roles: one/two inputs, one output, optional frozen W/B");return failure();
+  if(inputs.empty() || output<0 || (bias>=0 && weight<0)) {
+    (void)reject(ctx,"unsupported pointer roles: inputs, one output, optional frozen W/B");return failure();
   }
   auto original=parseSourceString<ModuleOp>(text,&ctx,"user-kernel.ttir");if(!original)return failure();
   auto functions=original->getOps<ttir::FuncOp>();
@@ -72,17 +72,16 @@ FailureOr<OwningOpRef<ModuleOp>> compileKernel(MLIRContext &ctx,StringRef text,
   SmallVector<int> order;for(auto i:inputs)order.push_back(i);
   bool pointwise=weight<0 && args[inputs[0]].shape==args[output].shape;
   if(weight>=0) {order.push_back(weight);if(bias>=0)order.push_back(bias);}
-  if(pointwise && inputs.size()==1)order.push_back(-1); // unused Y for existing unary pass
   order.push_back(output);
   auto &body=fn.getBody().front();unsigned oldCount=body.getNumArguments();
   SmallVector<Type> types;SmallVector<BlockArgument> replacement;
   for(int index:order) {
-    Type type=index<0?ttir::PointerType::get(&ctx,Float32Type::get(&ctx)):body.getArgument(index).getType();
+    Type type=body.getArgument(index).getType();
     auto ptr=dyn_cast<ttir::PointerType>(type);
     if(!ptr || !ptr.getPointee().isF32()) {(void)reject(ctx,"only float32 pointers are supported");return failure();}
     types.push_back(type);replacement.push_back(body.addArgument(type,fn.getLoc()));
   }
-  for(auto [i,index]:llvm::enumerate(order))if(index>=0)body.getArgument(index).replaceAllUsesWith(replacement[i]);
+  for(auto [i,index]:llvm::enumerate(order))body.getArgument(index).replaceAllUsesWith(replacement[i]);
   body.eraseArguments(0,oldCount);fn->setAttr("function_type",TypeAttr::get(FunctionType::get(&ctx,types,{})));
   fn->removeAttr("arg_attrs");
   auto &x=args[inputs[0]];auto &z=args[output];
@@ -90,7 +89,8 @@ FailureOr<OwningOpRef<ModuleOp>> compileKernel(MLIRContext &ctx,StringRef text,
   bool finite=invocation.getBoolean("finite_values").value_or(false);
   std::string finiteOption="finite-values="+std::string(finite?"true ":"false ");
   SmallVector<std::string> candidates;
-  if(pointwise && x.shape.size()==4 && llvm::all_of(inputs,[&](unsigned i){return args[i].shape==x.shape;}))
+  if(pointwise && (x.shape.size()==1 || x.shape.size()==2 || x.shape.size()==4) &&
+     llvm::all_of(inputs,[&](unsigned i){return args[i].shape==x.shape;}))
     candidates.push_back("convert-ttir-to-top{"+common+finiteOption+"num-elements="+std::to_string(count(x))+" logical-shape="+list(x.shape)+"}");
   if(weight>=0 && inputs.size()==1) {
     auto &w=args[weight];
@@ -137,7 +137,8 @@ FailureOr<OwningOpRef<ModuleOp>> compileKernel(MLIRContext &ctx,StringRef text,
       if(i>=inputs.size() || arg.getType()!=RankedTensorType::get(args[inputs[i]].shape,Float32Type::get(&ctx))) {
         (void)reject(ctx,"proven runtime shape differs from invocation");return failure();
       }
-      runtime.push_back(llvm::json::Object{{"argument",args[inputs[i]].name},{"tensor",i==0?"X":"Y"}});
+      std::string tensorName = i == 0 ? "X" : i == 1 ? "Y" : "X"+std::to_string(i);
+      runtime.push_back(llvm::json::Object{{"argument",args[inputs[i]].name},{"tensor",tensorName}});
     }
     main.eraseArguments(unused);
     if(failed(verify(*candidate)))return failure();

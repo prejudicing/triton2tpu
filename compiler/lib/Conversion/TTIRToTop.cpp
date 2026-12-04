@@ -26,12 +26,15 @@ struct Symbolic {
   int argument = -1;
   Value mask;
   bool isZero = false;
+  FloatAttr scalar;
 };
 struct Contract { int64_t n, grid, block; bool disjoint, finite; SmallVector<int64_t,4> logicalShape; };
 struct Computation {
   StringRef target;
   Value result;
   SmallVector<Value, 2> operands;
+  FloatAttr scalar;
+  bool reverse = false;
 };
 struct Analysis {
   llvm::DenseMap<Value, int> loads;
@@ -45,7 +48,8 @@ LogicalResult analyze(ttir::FuncOp fn, Contract c, Analysis &result) {
   };
   if (!c.disjoint) return reject(fn, "requires explicit disjoint-io contract");
   __int128 elements=1;
-  if(c.logicalShape.size()!=4) return reject(fn,"logical-shape must be rank4");
+  if(c.logicalShape.size()!=1 && c.logicalShape.size()!=2 && c.logicalShape.size()!=4)
+    return reject(fn,"logical-shape must be rank1, rank2 or rank4");
   for(int64_t extent:c.logicalShape) {
     if(extent<=0 || extent>INT32_MAX) return reject(fn,"invalid logical-shape extent");
     elements*=extent;if(elements>INT32_MAX) return reject(fn,"logical-shape exceeds i32 element count");
@@ -56,9 +60,10 @@ LogicalResult analyze(ttir::FuncOp fn, Contract c, Analysis &result) {
       c.grid > std::numeric_limits<int32_t>::max()/c.block)
     return reject(fn, "requires positive static N/block, grid=ceil(N/block), and non-overflowing i32 indices");
   auto &body = fn.getBody();
-  if (!llvm::hasSingleElement(body) || body.front().getNumArguments() != 3)
-    return reject(fn, "requires one block and X/Y/Z pointer arguments");
+  if (!llvm::hasSingleElement(body) || body.front().getNumArguments() < 2)
+    return reject(fn, "requires one block, input pointers and a final output pointer");
   Block &block = body.front();
+  unsigned outputArgument = block.getNumArguments()-1;
   llvm::DenseMap<Value, Symbolic> values;
   for (auto [i, arg] : llvm::enumerate(block.getArguments())) {
     auto ptr = dyn_cast<ttir::PointerType>(arg.getType());
@@ -87,6 +92,7 @@ LogicalResult analyze(ttir::FuncOp fn, Contract c, Analysis &result) {
         } else if (dense.getElementType().isF32()) {
           out.kind = Symbolic::Float;
           out.isZero = dense.getSplatValue<APFloat>().isZero();
+          out.scalar = FloatAttr::get(Float32Type::get(fn.getContext()), dense.getSplatValue<APFloat>());
         }
         else return reject(&op, "unsupported constant type");
       } else if (auto integer = dyn_cast<IntegerAttr>(attr)) {
@@ -95,6 +101,7 @@ LogicalResult analyze(ttir::FuncOp fn, Contract c, Analysis &result) {
       } else if (auto floating = dyn_cast<FloatAttr>(attr); floating && floating.getType().isF32()) {
         out.kind = Symbolic::Float;
         out.isZero = floating.getValue().isZero();
+        out.scalar = floating;
       } else return reject(&op, "unsupported constant");
     } else if (auto pid = dyn_cast<ttir::GetProgramIdOp>(op)) {
       if (pid.getAxis() != 0) return reject(&op, "only program_id(0) is supported");
@@ -131,21 +138,33 @@ LogicalResult analyze(ttir::FuncOp fn, Contract c, Analysis &result) {
       out.address = {out.address.program+b.program, out.address.lane+b.lane, out.address.constant+b.constant};
     } else if (auto load = dyn_cast<ttir::LoadOp>(op)) {
       if (!op.getAttrs().empty()) return reject(&op, "load modifiers are not supported");
-      if (inputs[0].kind != Symbolic::Pointer || inputs[0].argument == 2 ||
+      if (inputs[0].kind != Symbolic::Pointer || inputs[0].argument == static_cast<int>(outputArgument) ||
           !(inputs[0].address == canonical) || inputs[1].kind != Symbolic::Mask ||
           inputs[2].kind != Symbolic::Float || load.getResult().getType() != vec)
-        return reject(&op, "load must read X/Y at the exact flat index with the canonical mask");
+        return reject(&op, "load must read an input at the exact flat index with the canonical mask");
       out = {Symbolic::Tensor, {}, inputs[0].argument, load.getMask()};
       result.loads.insert({load.getResult(), inputs[0].argument});
     } else if (isa<arith::AddFOp, arith::SubFOp, arith::MulFOp>(op)) {
       auto fastmath = cast<arith::ArithFastMathInterface>(op).getFastMathFlagsAttr().getValue();
-      if (inputs[0].kind != Symbolic::Tensor || inputs[1].kind != Symbolic::Tensor ||
-          inputs[0].mask != inputs[1].mask || op.getResult(0).getType() != vec ||
-          fastmath != arith::FastMathFlags::none)
-        return reject(&op, "binary op requires tensor expressions with identical masks and no fast-math");
       StringRef target = isa<arith::AddFOp>(op) ? "top.Add" : isa<arith::SubFOp>(op) ? "top.Sub" : "top.Mul";
-      result.computations.push_back({target, op.getResult(0), {op.getOperand(0), op.getOperand(1)}});
-      out = {Symbolic::Tensor, {}, -1, inputs[0].mask};
+      if (op.getResult(0).getType() != vec || fastmath != arith::FastMathFlags::none)
+        return reject(&op, "binary op requires a block-sized FP32 result and no fast-math");
+      if (inputs[0].kind == Symbolic::Tensor && inputs[1].kind == Symbolic::Tensor) {
+        if (inputs[0].mask != inputs[1].mask)
+          return reject(&op, "binary tensor expressions require identical masks");
+        result.computations.push_back({target, op.getResult(0), {op.getOperand(0), op.getOperand(1)}});
+        out = {Symbolic::Tensor, {}, -1, inputs[0].mask};
+      } else {
+        unsigned tensorIndex = inputs[0].kind == Symbolic::Tensor ? 0 : 1;
+        auto tensor = inputs[tensorIndex], constant = inputs[1-tensorIndex];
+        if (tensor.kind != Symbolic::Tensor || constant.kind != Symbolic::Float ||
+            !constant.scalar || !constant.scalar.getValue().isFinite())
+          return reject(&op, "scalar arithmetic requires a tensor expression and a finite FP32 constant");
+        target = isa<arith::AddFOp>(op) ? "top.AddConst" : isa<arith::SubFOp>(op) ? "top.SubConst" : "top.MulConst";
+        result.computations.push_back({target, op.getResult(0), {op.getOperand(tensorIndex)},
+                                       constant.scalar, tensorIndex == 1});
+        out = {Symbolic::Tensor, {}, -1, tensor.mask};
+      }
     } else if (isa<arith::MaximumFOp, arith::MaxNumFOp>(op)) {
       if (!c.finite) return reject(&op, "ReLU requires an explicit finite-values contract; NaN semantics are not supported");
       unsigned tensorIndex = inputs[0].kind == Symbolic::Tensor ? 0 : 1;
@@ -158,9 +177,9 @@ LogicalResult analyze(ttir::FuncOp fn, Contract c, Analysis &result) {
       out = {Symbolic::Tensor, {}, -1, tensor.mask};
     } else if (auto store = dyn_cast<ttir::StoreOp>(op)) {
       if (!op.getAttrs().empty()) return reject(&op, "store modifiers are not supported");
-      if (inputs[0].kind != Symbolic::Pointer || inputs[0].argument != 2 ||
+      if (inputs[0].kind != Symbolic::Pointer || inputs[0].argument != static_cast<int>(outputArgument) ||
           !(inputs[0].address == canonical) || inputs[1].kind != Symbolic::Tensor ||
-          inputs[1].argument != -1 || inputs[2].kind != Symbolic::Mask ||
+          inputs[2].kind != Symbolic::Mask ||
           inputs[1].mask != store.getMask())
         return reject(&op, "store must write the computed result to Z with matching flat index/mask");
       result.output = store.getValue();
@@ -184,7 +203,7 @@ LogicalResult analyze(ttir::FuncOp fn, Contract c, Analysis &result) {
       values.insert({op.getResult(0), out});
     }
   }
-  if (stores != 1 || result.computations.empty() || result.computations.back().result != result.output)
+  if (stores != 1 || (!result.computations.empty() && result.computations.back().result != result.output))
     return reject(fn, "requires one pointwise result rooted in the final computation");
   // The source block already gives a topological SSA order. Walk backwards from
   // the stored value to prove that all retained arithmetic belongs to this DAG.
@@ -205,13 +224,15 @@ struct ConvertPointwise : OpRewritePattern<ttir::FuncOp> {
     Analysis analysis;
     if (failed(analyze(fn, contract, analysis))) return failure();
     auto type = RankedTensorType::get(contract.logicalShape, rewriter.getF32Type());
-    auto functionType = rewriter.getFunctionType({type,type}, {type});
+    SmallVector<Type> inputTypes(fn.getBody().front().getNumArguments()-1, type);
+    auto functionType = rewriter.getFunctionType(inputTypes, {type});
     auto function = rewriter.create<func::FuncOp>(fn.getLoc(), "main", functionType);
     Block *entry = function.addEntryBlock();
     rewriter.setInsertionPointToStart(entry);
     SmallVector<Value> inputs;
     for (auto [i, arg] : llvm::enumerate(entry->getArguments())) {
-      OperationState state(NameLoc::get(rewriter.getStringAttr(i == 0 ? "X" : "Y")), top::InputOp::getOperationName());
+      std::string inputName = i == 0 ? "X" : i == 1 ? "Y" : "X"+std::to_string(i);
+      OperationState state(NameLoc::get(rewriter.getStringAttr(inputName)), top::InputOp::getOperationName());
       state.addOperands(arg); state.addTypes(type);
       state.addAttribute("do_preprocess", rewriter.getBoolAttr(false));
       inputs.push_back(rewriter.create(state)->getResult(0));
@@ -228,11 +249,25 @@ struct ConvertPointwise : OpRewritePattern<ttir::FuncOp> {
         state.addAttribute("do_relu", rewriter.getBoolAttr(false));
         state.addAttribute("is_scalar", rewriter.getBoolAttr(false));
       }
-      if (computation.target == "top.Sub") state.addAttribute("is_reverse", rewriter.getBoolAttr(false));
+      if (computation.scalar)
+        state.addAttribute("const_val", rewriter.getF64FloatAttr(computation.scalar.getValueAsDouble()));
+      if (computation.target == "top.Sub" || computation.target == "top.SubConst")
+        state.addAttribute("is_reverse", rewriter.getBoolAttr(computation.scalar && computation.reverse));
       state.addAttribute("relu_limit", rewriter.getF64FloatAttr(-1.));
       tensors.insert({computation.result, rewriter.create(state)->getResult(0)});
     }
-    rewriter.create<func::ReturnOp>(fn.getLoc(), tensors.lookup(analysis.output));
+    Value output = tensors.lookup(analysis.output);
+    if (analysis.computations.empty()) {
+      // Keep a real copy operation: a bare input-return module has no executable
+      // subnet in the fixed CV181X backend. Flat copy preserves the logical rank.
+      OperationState state(NameLoc::get(rewriter.getStringAttr("result")), top::CopyOp::getOperationName());
+      state.addOperands(output);state.addTypes(type);
+      state.addAttribute("shape", rewriter.getI64ArrayAttr({1,1,1,contract.n}));
+      state.addAttribute("input_stride", rewriter.getI64ArrayAttr({contract.n,contract.n,contract.n,1}));
+      state.addAttribute("output_stride", rewriter.getI64ArrayAttr({contract.n,contract.n,contract.n,1}));
+      output = rewriter.create(state)->getResult(0);
+    }
+    rewriter.create<func::ReturnOp>(fn.getLoc(), output);
     rewriter.eraseOp(fn);
     return success();
   }
@@ -249,9 +284,9 @@ struct TTIRToTopPass : PassWrapper<TTIRToTopPass, OperationPass<ModuleOp>> {
   Option<int64_t> n{*this,"num-elements",llvm::cl::desc("Static logical element count"),llvm::cl::init(0)};
   Option<int64_t> grid{*this,"grid",llvm::cl::desc("Number of programs on axis 0"),llvm::cl::init(0)};
   Option<int64_t> block{*this,"block",llvm::cl::desc("Lanes per program"),llvm::cl::init(0)};
-  Option<bool> disjoint{*this,"disjoint-io",llvm::cl::desc("Caller guarantees distinct X/Y/Z storage"),llvm::cl::init(false)};
+  Option<bool> disjoint{*this,"disjoint-io",llvm::cl::desc("Caller guarantees disjoint input/output storage"),llvm::cl::init(false)};
   Option<bool> finite{*this,"finite-values",llvm::cl::desc("Caller guarantees finite values for ReLU; no NaN equivalence is claimed"),llvm::cl::init(false)};
-  ListOption<int64_t> logicalShape{*this,"logical-shape",llvm::cl::desc("Contiguous rank4 logical shape; defaults to 1,1,1,N")};
+  ListOption<int64_t> logicalShape{*this,"logical-shape",llvm::cl::desc("Contiguous rank1/2/4 logical shape; defaults to 1,1,1,N")};
   void runOnOperation() override {
     auto module = getOperation();
     if (!llvm::hasSingleElement(module.getBody()->getOperations()) ||

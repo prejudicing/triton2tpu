@@ -33,6 +33,10 @@ for record in provenance['kernels']:
     text = (fixtures/record['file']).read_text()
     assert hashlib.sha256(text.encode()).hexdigest() == record['sha256']
     records[record['file']] = (text, record)
+    # This genuine P1 rejection fixture becomes legal after P2 scalar support.
+    # Preserve its original provenance; explicitly check the expanded behavior.
+    if record['entry'] == 'reject-scalar':
+        record = dict(record, expected='accept', dag=[['Add', ['X', 'Y']], ['AddConst', [0]]])
     if record['expected'] == 'reject':
         reject(text, record, record['diagnostic'])
         continue

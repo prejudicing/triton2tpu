@@ -83,3 +83,7 @@ uv run --locked python compiler/scripts/validate_source.py \
 ## 通用模型前端开发
 
 2026-12-04 开始在 `dev/generic-model-export` 从调用规格生成图和契约，保留原生 Pass 负责 TTIR 语义恢复。接口和可复现命令见 [通用导出接口](../docs/GENERIC_EXPORT.md)。该阶段不等同于任意 Python 模型或透明 JIT 支持。
+
+## P2 逐元素接口升级
+
+FP32标量常量、多输入、rank1/rank2/rank4及CVI ABI已实现，说明见[P2](../docs/POINTWISE_EXTENDED.md)。273项原生检查通过；新模型的Top FP32正确性与官方BF16 LUT误差分开报告，不能套用P1的逐位一致结论。

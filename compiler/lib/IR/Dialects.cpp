@@ -39,6 +39,7 @@ void ttir::TTIRDialect::printType(Type t, DialectAsmPrinter &p) const {
 }
 void top::TopDialect::initialize() {
   addOperations<top::InputOp, top::AddOp, top::SubOp, top::MulOp, top::ReluOp,
+                top::AddConstOp, top::SubConstOp, top::MulConstOp, top::CopyOp,
                 top::WeightOp, top::NoneOp, top::ConvOp,top::MaxPoolOp,top::AvgPoolOp,
                 top::PermuteOp,top::MatMulOp,top::ReshapeOp>();
 }

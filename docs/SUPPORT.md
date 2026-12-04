@@ -4,9 +4,11 @@
 
 | 计算 | 当前边界 |
 | --- | --- |
-| Add/Sub/Mul | 同 shape、rank4 连续 FP32、统一地址和 Mask；支持输入/中间结果的组合及同值复用 |
+| Add/Sub/Mul | 同 shape、rank1/rank2/rank4 连续 FP32、统一地址和 Mask；支持输入/中间结果的组合及同值复用 |
 | ReLU | 零阈值 maximum/maxnum；有限值约定，源码入口可用两个指针 |
-| 逐元素组合 DAG | Add/Sub/Mul/零阈值 ReLU 的多步连通组合、分支汇合、共享值；最多两个输入缓冲区、单输出 |
+| 逐元素组合 DAG | Add/Sub/Mul/零阈值 ReLU 的多步连通组合、分支汇合、共享值；多个同 shape 输入缓冲区、单输出 |
+| 标量 Add/Sub/Mul | FP32 编译期有限常量，支持左右方向及 DAG 组合；官方 BF16 标量乘减有 LUT 近似 |
+| 连续 Copy | 完整扁平 load→store；显式 Top Copy，逻辑 rank 保留，目标仍为 BF16 |
 | Conv | batch1、NCHW/OIHW、冻结 W/[B]、group1/dilation1；KH/KW 为1/3/7，stride1/2；静态展开或受限 CI 循环 |
 | MaxPool | 静态窗口展开，已适配 k3/s2/p1，负无穷 padding |
 | GlobalAvgPool | 静态全空间求和后缩放，无空间 padding，输出1×1 |
@@ -24,3 +26,5 @@ ReLU/Pool 的有限值约定由调用者保证（ReLU 包括其消费的中间�
 生产使用前仍需在实际 Runtime/板卡和业务数据上验收。权重/图片由用户显式提供，不通过本仓库分发。
 
 P1 组合表达式的范围、命令和证据见 [逐元素 DAG](POINTWISE_DAG.md)。
+
+P2 标量、多输入、rank/ABI 与已测精度边界见 [扩展逐元素接口](POINTWISE_EXTENDED.md)。
