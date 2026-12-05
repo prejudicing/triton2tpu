@@ -1,2 +1,5 @@
 # Preserve upstream SDK bytes, including existing CRLF and whitespace.
 third_party/tpu-sdk-sg200x/** -text -whitespace
+# Preserve verbatim upstream license texts and their recorded checksums.
+LICENSE -text -whitespace
+licenses/*.txt -text -whitespace

@@ -1,0 +1,80 @@
+{
+  "audited_on": "2026-12-05",
+  "files": [
+    {
+      "file": "LICENSE",
+      "source": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "file": "licenses/LLVM-20.1.2.txt",
+      "source": "https://raw.githubusercontent.com/llvm/llvm-project/llvmorg-20.1.2/llvm/LICENSE.TXT",
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee"
+    },
+    {
+      "file": "licenses/FlatBuffers-1.11.0.txt",
+      "source": "https://raw.githubusercontent.com/google/flatbuffers/v1.11.0/LICENSE.txt",
+      "sha256": "7ec9661a8afafab1eee3523d6f1a193eff76314a5ab10b4ce96aefd87621b0c3"
+    },
+    {
+      "file": "licenses/OpenCV-3.2.0.txt",
+      "source": "https://raw.githubusercontent.com/opencv/opencv/3.2.0/LICENSE",
+      "sha256": "e974db937899a2505f0eb43ece9d2f2eb36e8580ad88785e3ffac0d697ebaf5d"
+    },
+    {
+      "file": "licenses/cnpy.txt",
+      "source": "https://raw.githubusercontent.com/rogersce/cnpy/master/LICENSE",
+      "sha256": "1ff6fa94ad29d941ceb3bdd5ebfb260ddba4c3e962c50fb7a66c899e769de1ff"
+    },
+    {
+      "file": "licenses/TorchVision-0.25.0.txt",
+      "source": "installed backend distribution: torchvision-0.25.0+cpu.dist-info/LICENSE",
+      "sha256": "6502f676851cfe25f8af75531dfb32375b7325b73c37e7b43741fa422893e71d"
+    },
+    {
+      "file": "licenses/Triton-3.9.0.txt",
+      "source": "installed gpu distribution: triton-3.9.0.dist-info/licenses/LICENSE",
+      "sha256": "92640fb97222fd0a698ff28ce0c3782c172623f8d6c609b557636a80f28fb946"
+    },
+    {
+      "file": "licenses/TPU-MLIR-1.30.2.txt",
+      "source": "installed backend distribution: tpu_mlir-1.30.2.dist-info/licenses/LICENSE",
+      "sha256": "049ddff994afe3e281bef193512e60b3c33114f9a04e99e1851d528310666004"
+    },
+    {
+      "file": "licenses/PyTorch-2.15.0.txt",
+      "source": "installed gpu distribution: torch-2.15.0.dist-info/licenses/LICENSE",
+      "sha256": "bd018feef8825e88181c84eb7e3aa4eafb8f08a20d9fd6ef948569610c4a3e43"
+    },
+    {
+      "file": "licenses/PyTorch-2.10.0.txt",
+      "source": "installed backend distribution: torch-2.10.0+cpu.dist-info/licenses/LICENSE",
+      "sha256": "2e311cbf8c7646e764a54621ab15663bbfcfeb5bb94f1d634d79adfd49ae3191"
+    },
+    {
+      "file": "licenses/PyTorch-2.10.0-NOTICE.txt",
+      "source": "installed backend distribution: torch-2.10.0+cpu.dist-info/licenses/NOTICE",
+      "sha256": "c2cc7bf0caec7652c2b460a8a470bea1677f241e4ab8e431df34cf17f5a9fec0"
+    },
+    {
+      "file": "licenses/NumPy-1.24.3.txt",
+      "source": "installed backend distribution: numpy-1.24.3.dist-info/LICENSE.txt",
+      "sha256": "01376151d4645efbadf8aa1badc575ebf0b35db1fae4545604d545f5c9b32fde"
+    },
+    {
+      "file": "licenses/NumPy-1.24.3-bundled.txt",
+      "source": "installed backend distribution: numpy-1.24.3.dist-info/LICENSES_bundled.txt",
+      "sha256": "572237b9b267fe755d82a28e213f69176bd56afa162a5a641b37a06e300728d1"
+    },
+    {
+      "file": "licenses/OpenCV-Python-4.8.0.74.txt",
+      "source": "installed backend distribution: opencv_python_headless-4.8.0.74.dist-info/LICENSE.txt",
+      "sha256": "09d719058e782ac7bc71ba21c944e1136cde2bb957c0e888121f0218d6b5f02c"
+    },
+    {
+      "file": "licenses/OpenCV-Python-4.8.0.74-third-party.txt",
+      "source": "installed backend distribution: opencv_python_headless-4.8.0.74.dist-info/LICENSE-3RD-PARTY.txt",
+      "sha256": "79bf59c6137971ca7ed725839f8a629c1e4fd0af88785eba3224cc7a213f66f8"
+    }
+  ]
+}

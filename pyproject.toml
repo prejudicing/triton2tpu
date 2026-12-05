@@ -8,6 +8,8 @@ version = "0.2.0rc1"
 description = "Restricted Triton TTIR to CV181X compiler driver"
 requires-python = ">=3.10,<3.12"
 readme = "README.md"
+license = "Apache-2.0 AND BSD-3-Clause"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "licenses/*.txt", "licenses/*.json"]
 dependencies = []
 
 [project.scripts]

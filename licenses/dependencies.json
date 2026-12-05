@@ -1,0 +1,1540 @@
+{
+  "audited_on": "2026-12-05",
+  "scope": "Installed locked-environment snapshot; metadata is not a legal clearance or a complete per-file bill of materials.",
+  "dependencies": [
+    {
+      "profile": "gpu",
+      "name": "cuda-bindings",
+      "version": "13.5.0",
+      "license_expression": "Apache-2.0",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "cuda_bindings-13.5.0.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "cuda-pathfinder",
+      "version": "1.9.1",
+      "license_expression": "Apache-2.0",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "cuda_pathfinder-1.9.1.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "cuda-toolkit",
+      "version": "13.2.2",
+      "license_expression": null,
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "filelock",
+      "version": "4.3.1",
+      "license_expression": "MIT",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "filelock-4.3.1.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "license_expression": "BSD-3-Clause",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "fsspec-2026.9.0.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "license_expression": null,
+      "license_metadata_excerpt": "",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "jinja2-3.1.6.dist-info/licenses/LICENSE.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "license_expression": "BSD-3-Clause",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "markupsafe-3.0.4.dist-info/licenses/LICENSE.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "mpmath",
+      "version": "1.3.0",
+      "license_expression": null,
+      "license_metadata_excerpt": "BSD",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "mpmath-1.3.0.dist-info/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "networkx",
+      "version": "3.6.1",
+      "license_expression": "BSD-3-Clause",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "networkx-3.6.1.dist-info/licenses/LICENSE.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "numpy",
+      "version": "1.24.3",
+      "license_expression": null,
+      "license_metadata_excerpt": "BSD-3-Clause",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "numpy-1.24.3.dist-info/LICENSE.txt",
+        "numpy-1.24.3.dist-info/LICENSES_bundled.txt",
+        "numpy/LICENSE.txt",
+        "numpy/core/include/numpy/libdivide/LICENSE.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "nvidia-cublas",
+      "version": "13.4.1.3",
+      "license_expression": "LicenseRef-NVIDIA-Proprietary",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "nvidia_cublas-13.4.1.3.dist-info/licenses/License.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "nvidia-cuda-cccl",
+      "version": "13.3.5.0.6",
+      "license_expression": "LicenseRef-NVIDIA-Proprietary",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "nvidia/cu13/cccl/LICENSE",
+        "nvidia_cuda_cccl-13.3.5.0.6.dist-info/licenses/License.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "nvidia-cuda-cupti",
+      "version": "13.2.86",
+      "license_expression": "LicenseRef-NVIDIA-Proprietary",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "nvidia_cuda_cupti-13.2.86.dist-info/licenses/License.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "nvidia-cuda-nvrtc",
+      "version": "13.2.86",
+      "license_expression": "LicenseRef-NVIDIA-Proprietary",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "nvidia_cuda_nvrtc-13.2.86.dist-info/licenses/License.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "nvidia-cuda-runtime",
+      "version": "13.2.86",
+      "license_expression": "LicenseRef-NVIDIA-Proprietary",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "nvidia_cuda_runtime-13.2.86.dist-info/licenses/License.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "nvidia-cudnn-cu13",
+      "version": "9.26.0.51",
+      "license_expression": "LicenseRef-NVIDIA-Proprietary",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "nvidia_cudnn_cu13-9.26.0.51.dist-info/licenses/License.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "nvidia-cufft",
+      "version": "12.2.0.57",
+      "license_expression": "LicenseRef-NVIDIA-Proprietary",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "nvidia_cufft-12.2.0.57.dist-info/licenses/License.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "nvidia-cufile",
+      "version": "1.17.1.22",
+      "license_expression": "LicenseRef-NVIDIA-Proprietary",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "nvidia_cufile-1.17.1.22.dist-info/licenses/License.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "nvidia-cusolver",
+      "version": "12.2.0.11",
+      "license_expression": "LicenseRef-NVIDIA-Proprietary",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "nvidia_cusolver-12.2.0.11.dist-info/licenses/License.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "nvidia-cusparse",
+      "version": "12.7.10.12",
+      "license_expression": "LicenseRef-NVIDIA-Proprietary",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "nvidia_cusparse-12.7.10.12.dist-info/licenses/License.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "nvidia-cusparselt-cu13",
+      "version": "0.8.1",
+      "license_expression": null,
+      "license_metadata_excerpt": "NVIDIA Proprietary Software",
+      "license_classifiers": [],
+      "license_files": [
+        "nvidia/cusparselt/LICENSE.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "nvidia-nccl-cu13",
+      "version": "2.30.7",
+      "license_expression": "LicenseRef-NVIDIA-Proprietary",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "nvidia_nccl_cu13-2.30.7.dist-info/licenses/License.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "nvidia-nvjitlink",
+      "version": "13.5.37",
+      "license_expression": "LicenseRef-NVIDIA-Proprietary",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "nvidia_nvjitlink-13.5.37.dist-info/licenses/License.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "nvidia-nvshmem-cu13",
+      "version": "3.7.2",
+      "license_expression": "LicenseRef-NVIDIA-Proprietary",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "nvidia_nvshmem_cu13-3.7.2.dist-info/licenses/License.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "nvidia-nvtx",
+      "version": "13.2.86",
+      "license_expression": "LicenseRef-NVIDIA-Proprietary",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "nvidia_nvtx-13.2.86.dist-info/licenses/License.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "setuptools",
+      "version": "84.2.1",
+      "license_expression": "MIT",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "setuptools-84.2.1.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+        "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+        "setuptools/_vendor/importlib_metadata-8.7.1.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/jaraco.text-4.0.0.dist-info/LICENSE",
+        "setuptools/_vendor/jaraco_context-6.1.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/jaraco_functools-4.4.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/more_itertools-10.8.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+        "setuptools/_vendor/packaging-26.3.dist-info/licenses/LICENSE.BSD",
+        "setuptools/_vendor/packaging/licenses/__init__.py",
+        "setuptools/_vendor/packaging/licenses/_spdx.py",
+        "setuptools/_vendor/platformdirs-4.4.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/tomli-2.4.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/wheel-0.46.3.dist-info/licenses/LICENSE.txt",
+        "setuptools/_vendor/zipp-3.23.0.dist-info/licenses/LICENSE",
+        "setuptools/config/NOTICE",
+        "setuptools/config/_validate_pyproject/NOTICE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "sympy",
+      "version": "1.14.0",
+      "license_expression": null,
+      "license_metadata_excerpt": "BSD",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "sympy-1.14.0.dist-info/licenses/AUTHORS",
+        "sympy-1.14.0.dist-info/licenses/LICENSE",
+        "sympy/parsing/latex/LICENSE.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "torch",
+      "version": "2.15.0",
+      "license_expression": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "torch-2.15.0.dist-info/licenses/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/FP16/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/FXdiv/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/NNPACK/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/NVTX/LICENSE.txt",
+        "torch-2.15.0.dist-info/licenses/third_party/VulkanMemoryAllocator/LICENSE.txt",
+        "torch-2.15.0.dist-info/licenses/third_party/XNNPACK/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/aiter/3rdparty/composable_kernel/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/aiter/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/composable_kernel/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/concurrentqueue/moodycamel/LICENSE.md",
+        "torch-2.15.0.dist-info/licenses/third_party/cpp-httplib/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/cpuinfo/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/cpuinfo/deps/clog/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/cudnn_frontend/LICENSE-MIT.txt",
+        "torch-2.15.0.dist-info/licenses/third_party/cudnn_frontend/LICENSE.txt",
+        "torch-2.15.0.dist-info/licenses/third_party/cudnn_frontend/python/cudnn/moe_ep/_megamoe_backend/cutedsl_src/LICENSE.Apache-2.0",
+        "torch-2.15.0.dist-info/licenses/third_party/cutlass/LICENSE.txt",
+        "torch-2.15.0.dist-info/licenses/third_party/fbgemm/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/fbgemm/external/asmjit/LICENSE.md",
+        "torch-2.15.0.dist-info/licenses/third_party/fbgemm/external/composable_kernel/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/fbgemm/external/cpuinfo/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/fbgemm/external/cpuinfo/deps/clog/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/fbgemm/external/cutlass/LICENSE.txt",
+        "torch-2.15.0.dist-info/licenses/third_party/flash-attention/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/flash-attention/csrc/composable_kernel/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/flash-attention/csrc/cutlass/LICENSE.txt",
+        "torch-2.15.0.dist-info/licenses/third_party/flash-attention/flash_attn/cute/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/flash-attention/third_party/aiter/3rdparty/composable_kernel/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/flash-attention/third_party/aiter/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/flatbuffers/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/fmt/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/gemmlowp/gemmlowp/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/gloo/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/gloo/gloo/transport/uv/LICENSE.uvw",
+        "torch-2.15.0.dist-info/licenses/third_party/ideep/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/ideep/mkl-dnn/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/ideep/mkl-dnn/third_party/ittnotify/LICENSE.BSD",
+        "torch-2.15.0.dist-info/licenses/third_party/ideep/mkl-dnn/third_party/opencl/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/kineto/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/kineto/libkineto/third_party/dynolog_headers/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/llvm-openmp/LICENSE.txt",
+        "torch-2.15.0.dist-info/licenses/third_party/mimalloc/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/miniz-3.0.2/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/mslk/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/mslk/external/composable_kernel/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/mslk/external/cutlass/LICENSE.txt",
+        "torch-2.15.0.dist-info/licenses/third_party/mslk/mslk/attention/flash_attn/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/nlohmann/LICENSE.MIT",
+        "torch-2.15.0.dist-info/licenses/third_party/onnx/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/perfetto/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/pocketfft/LICENSE.md",
+        "torch-2.15.0.dist-info/licenses/third_party/protobuf/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/psimd/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/pthreadpool/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/pybind11/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/sleef/LICENSE.txt",
+        "torch-2.15.0.dist-info/licenses/third_party/tensorpipe/LICENSE.txt",
+        "torch-2.15.0.dist-info/licenses/third_party/tensorpipe/third_party/libnop/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/tensorpipe/third_party/libuv/LICENSE",
+        "torch-2.15.0.dist-info/licenses/third_party/tensorpipe/third_party/libuv/LICENSE-extra",
+        "torch/_vendor/packaging/LICENSE",
+        "torch/_vendor/packaging/LICENSE.APACHE",
+        "torch/_vendor/packaging/LICENSE.BSD",
+        "torch/_vendor/quack/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "triton",
+      "version": "3.9.0",
+      "license_expression": null,
+      "license_metadata_excerpt": "MIT",
+      "license_classifiers": [],
+      "license_files": [
+        "triton-3.9.0.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "gpu",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "license_expression": "PSF-2.0",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "annotated-doc",
+      "version": "0.0.6",
+      "license_expression": "MIT",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "annotated_doc-0.0.6.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "license_expression": "MIT",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "annotated_types-0.8.0.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "anyio",
+      "version": "4.16.0",
+      "license_expression": "MIT",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "anyio-4.16.0.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "license_expression": null,
+      "license_metadata_excerpt": "MPL-2.0",
+      "license_classifiers": [
+        "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+      ],
+      "license_files": [
+        "certifi-2026.11.20.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "click",
+      "version": "8.5.1",
+      "license_expression": "BSD-3-Clause",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "click-8.5.1.dist-info/licenses/LICENSE.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "cloudpickle",
+      "version": "3.1.3",
+      "license_expression": "BSD-3-Clause",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "cloudpickle-3.1.3.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "coloredlogs",
+      "version": "15.0.1",
+      "license_expression": null,
+      "license_metadata_excerpt": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "coloredlogs-15.0.1.dist-info/LICENSE.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "contourpy",
+      "version": "1.3.2",
+      "license_expression": null,
+      "license_metadata_excerpt": "BSD 3-Clause License\n\n Copyright (c) 2021-2025, ContourPy Developers.\n All rights reserved.\n\n Redistribution and use in source and binary forms, with or without\n modification, are permitted provided that the following conditions are met:\n\n ",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "contourpy-1.3.2.dist-info/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "cycler",
+      "version": "0.12.1",
+      "license_expression": null,
+      "license_metadata_excerpt": "Copyright (c) 2015, matplotlib project\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n* Redistributions of source code mu",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "cycler-0.12.1.dist-info/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "exceptiongroup",
+      "version": "1.3.2",
+      "license_expression": null,
+      "license_metadata_excerpt": "",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "exceptiongroup-1.3.2.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "filelock",
+      "version": "3.20.0",
+      "license_expression": "Unlicense",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [
+        "License :: OSI Approved :: The Unlicense (Unlicense)"
+      ],
+      "license_files": [
+        "filelock-3.20.0.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "flatbuffers",
+      "version": "24.12.23",
+      "license_expression": null,
+      "license_metadata_excerpt": "Apache 2.0",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [
+        "flatbuffers-24.12.23.dist-info/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "fonttools",
+      "version": "4.65.0",
+      "license_expression": null,
+      "license_metadata_excerpt": "MIT",
+      "license_classifiers": [],
+      "license_files": [
+        "fonttools-4.65.0.dist-info/licenses/LICENSE",
+        "fonttools-4.65.0.dist-info/licenses/LICENSE.external"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "fsspec",
+      "version": "2026.9.0",
+      "license_expression": "BSD-3-Clause",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "fsspec-2026.9.0.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "graphviz",
+      "version": "0.20.1",
+      "license_expression": null,
+      "license_metadata_excerpt": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "graphviz-0.20.1.dist-info/LICENSE.txt",
+        "graphviz/copying.py"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "h11",
+      "version": "0.16.0",
+      "license_expression": null,
+      "license_metadata_excerpt": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "h11-0.16.0.dist-info/licenses/LICENSE.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "hf-xet",
+      "version": "1.8.0",
+      "license_expression": "Apache-2.0",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [
+        "hf_xet-1.8.0.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "license_expression": "BSD-3-Clause",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "httpcore-1.0.9.dist-info/licenses/LICENSE.md"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "httpx",
+      "version": "0.29.0",
+      "license_expression": "BSD-3-Clause",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "httpx-0.29.0.dist-info/licenses/LICENSE.md"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "huggingface_hub",
+      "version": "1.33.0",
+      "license_expression": null,
+      "license_metadata_excerpt": "Apache-2.0",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [
+        "huggingface_hub-1.33.0.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "humanfriendly",
+      "version": "10.0",
+      "license_expression": null,
+      "license_metadata_excerpt": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "humanfriendly-10.0.dist-info/LICENSE.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "idna",
+      "version": "3.20",
+      "license_expression": "BSD-3-Clause",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "idna-3.20.dist-info/licenses/LICENSE.md"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "ImageIO",
+      "version": "2.38.0",
+      "license_expression": "BSD-2-Clause",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "imageio-2.38.0.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "Jinja2",
+      "version": "3.1.6",
+      "license_expression": null,
+      "license_metadata_excerpt": "",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "jinja2-3.1.6.dist-info/licenses/LICENSE.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "joblib",
+      "version": "1.6.0",
+      "license_expression": "BSD-3-Clause",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "joblib-1.6.0.dist-info/licenses/LICENSE.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "kiwisolver",
+      "version": "1.5.1",
+      "license_expression": null,
+      "license_metadata_excerpt": "=========================\n The Kiwi licensing terms\n=========================\nKiwi is licensed under the terms of the Modified BSD License (also known as\nNew or Revised BSD), as follows:\n\nCopyright (c) 2013-2026, Nucleic Development Team\n\nA",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "kiwisolver-1.5.1.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "lazy-loader",
+      "version": "0.6",
+      "license_expression": "BSD-3-Clause",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "lazy_loader-0.6.dist-info/licenses/LICENSE.md"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "markdown-it-py",
+      "version": "4.3.0",
+      "license_expression": null,
+      "license_metadata_excerpt": "",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "markdown_it_py-4.3.0.dist-info/licenses/LICENSE",
+        "markdown_it_py-4.3.0.dist-info/licenses/LICENSE.markdown-it"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "MarkupSafe",
+      "version": "3.0.4",
+      "license_expression": "BSD-3-Clause",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "markupsafe-3.0.4.dist-info/licenses/LICENSE.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "matplotlib",
+      "version": "3.10.9",
+      "license_expression": null,
+      "license_metadata_excerpt": "License agreement for matplotlib versions 1.3.0 and later\n =========================================================\n\n 1. This LICENSE AGREEMENT is between the Matplotlib Development Team\n (\"MDT\"), and the Individual or Organization (\"Licen",
+      "license_classifiers": [
+        "License :: OSI Approved :: Python Software Foundation License"
+      ],
+      "license_files": [
+        "matplotlib-3.10.9.dist-info/LICENSE",
+        "matplotlib/mpl-data/fonts/ttf/LICENSE_DEJAVU",
+        "matplotlib/mpl-data/fonts/ttf/LICENSE_STIX"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "mdurl",
+      "version": "0.1.2",
+      "license_expression": null,
+      "license_metadata_excerpt": "",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "mdurl-0.1.2.dist-info/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "mpmath",
+      "version": "1.3.0",
+      "license_expression": null,
+      "license_metadata_excerpt": "BSD",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "mpmath-1.3.0.dist-info/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "networkx",
+      "version": "3.4.2",
+      "license_expression": null,
+      "license_metadata_excerpt": "",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "networkx-3.4.2.dist-info/LICENSE.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "numpy",
+      "version": "1.24.3",
+      "license_expression": null,
+      "license_metadata_excerpt": "BSD-3-Clause",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "numpy-1.24.3.dist-info/LICENSE.txt",
+        "numpy-1.24.3.dist-info/LICENSES_bundled.txt",
+        "numpy/LICENSE.txt",
+        "numpy/core/include/numpy/libdivide/LICENSE.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "onnx",
+      "version": "1.14.1",
+      "license_expression": null,
+      "license_metadata_excerpt": "Apache License v2.0",
+      "license_classifiers": [],
+      "license_files": [
+        "onnx-1.14.1.dist-info/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "onnxruntime",
+      "version": "1.16.3",
+      "license_expression": null,
+      "license_metadata_excerpt": "MIT License",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "onnxruntime/LICENSE",
+        "onnxruntime/ThirdPartyNotices.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "onnxruntime_extensions",
+      "version": "0.14.0",
+      "license_expression": null,
+      "license_metadata_excerpt": "MIT License",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "onnxruntime_extensions-0.14.0.dist-info/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "onnxsim",
+      "version": "0.4.17",
+      "license_expression": null,
+      "license_metadata_excerpt": "Apache License v2.0",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [
+        "onnxsim-0.4.17.dist-info/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "opencv-python-headless",
+      "version": "4.8.0.74",
+      "license_expression": null,
+      "license_metadata_excerpt": "Apache 2.0",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [
+        "cv2/LICENSE-3RD-PARTY.txt",
+        "cv2/LICENSE.txt",
+        "cv2/data/haarcascade_license_plate_rus_16stages.xml",
+        "opencv_python_headless-4.8.0.74.dist-info/LICENSE-3RD-PARTY.txt",
+        "opencv_python_headless-4.8.0.74.dist-info/LICENSE.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "packaging",
+      "version": "26.4",
+      "license_expression": "Apache-2.0 OR BSD-2-Clause",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "packaging-26.4.dist-info/licenses/LICENSE",
+        "packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+        "packaging-26.4.dist-info/licenses/LICENSE.BSD",
+        "packaging/licenses/__init__.py",
+        "packaging/licenses/_spdx.py"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "pandas",
+      "version": "2.0.3",
+      "license_expression": null,
+      "license_metadata_excerpt": "BSD 3-Clause License\n\nCopyright (c) 2008-2011, AQR Capital Management, LLC, Lambda Foundry, Inc. and PyData Development Team\nAll rights reserved.\n\nCopyright (c) 2011-2023, Open source contributors.\n\nRedistribution and use in source and bina",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "pandas-2.0.3.dist-info/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "Pillow",
+      "version": "10.0.0",
+      "license_expression": null,
+      "license_metadata_excerpt": "HPND",
+      "license_classifiers": [
+        "License :: OSI Approved :: Historical Permission Notice and Disclaimer (HPND)"
+      ],
+      "license_files": [
+        "Pillow-10.0.0.dist-info/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "plotly",
+      "version": "5.15.0",
+      "license_expression": null,
+      "license_metadata_excerpt": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "../../../share/jupyter/labextensions/jupyterlab-plotly/static/478.247fddac0148cc4e151b.js.LICENSE.txt",
+        "../../../share/jupyter/labextensions/jupyterlab-plotly/static/486.6450efe6168c2f8caddb.js.LICENSE.txt",
+        "../../../share/jupyter/labextensions/jupyterlab-plotly/static/third-party-licenses.json",
+        "../../../share/jupyter/nbextensions/jupyterlab-plotly/index.js.LICENSE.txt",
+        "jupyterlab_plotly/labextension/static/478.247fddac0148cc4e151b.js.LICENSE.txt",
+        "jupyterlab_plotly/labextension/static/486.6450efe6168c2f8caddb.js.LICENSE.txt",
+        "jupyterlab_plotly/labextension/static/third-party-licenses.json",
+        "jupyterlab_plotly/nbextension/index.js.LICENSE.txt",
+        "plotly-5.15.0.dist-info/LICENSE.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "protobuf",
+      "version": "3.20.3",
+      "license_expression": null,
+      "license_metadata_excerpt": "BSD-3-Clause",
+      "license_classifiers": [],
+      "license_files": [],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "psutil",
+      "version": "7.0.0",
+      "license_expression": null,
+      "license_metadata_excerpt": "BSD-3-Clause",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "psutil-7.0.0.dist-info/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "pycocotools",
+      "version": "2.0.6",
+      "license_expression": null,
+      "license_metadata_excerpt": "FreeBSD",
+      "license_classifiers": [],
+      "license_files": [],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "license_expression": "MIT",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "pydantic-2.14.4.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "license_expression": "MIT",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "pydantic_core-2.50.5.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "Pygments",
+      "version": "2.21.0",
+      "license_expression": "BSD-2-Clause",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "pygments-2.21.0.dist-info/licenses/AUTHORS",
+        "pygments-2.21.0.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "pyparsing",
+      "version": "3.3.3",
+      "license_expression": "MIT",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "pyparsing-3.3.3.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "python-dateutil",
+      "version": "3.0.0",
+      "license_expression": null,
+      "license_metadata_excerpt": "Dual License",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License",
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [
+        "python_dateutil-3.0.0.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "pytz",
+      "version": "2026.6",
+      "license_expression": null,
+      "license_metadata_excerpt": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "pytz-2026.6.dist-info/LICENSE.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "PyWavelets",
+      "version": "1.8.0",
+      "license_expression": null,
+      "license_metadata_excerpt": "Copyright (c) 2006-2012 Filip Wasilewski <http://en.ig.ma/>\n Copyright (c) 2012-2020 The PyWavelets Developers <https://github.com/PyWavelets/pywt>\n\n Permission is hereby granted, free of charge, to any person obtaining a copy of\n this soft",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "pywavelets-1.8.0.dist-info/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "PyYAML",
+      "version": "6.0.4",
+      "license_expression": null,
+      "license_metadata_excerpt": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "pyyaml-6.0.4.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "regex",
+      "version": "2026.9.29",
+      "license_expression": "Apache-2.0 AND CNRI-Python",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "regex-2026.9.29.dist-info/licenses/LICENSE.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "rich",
+      "version": "15.0.0",
+      "license_expression": null,
+      "license_metadata_excerpt": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "rich-15.0.0.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "safetensors",
+      "version": "0.8.0",
+      "license_expression": null,
+      "license_metadata_excerpt": "",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [
+        "safetensors-0.8.0.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "scikit-image",
+      "version": "0.21.0",
+      "license_expression": null,
+      "license_metadata_excerpt": "Files: *\nCopyright: 2009-2022 the scikit-image team\nLicense: BSD-3-Clause\n\nFiles: doc/source/themes/scikit-image/layout.html\nCopyright: 2007-2010 the Sphinx team\nLicense: BSD-3-Clause\n\nFiles: skimage/feature/_canny.py\n       skimage/filters",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "scikit_image-0.21.0.dist-info/LICENSE.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "scikit-learn",
+      "version": "1.6.1",
+      "license_expression": null,
+      "license_metadata_excerpt": "BSD 3-Clause License\n\n Copyright (c) 2007-2024 The scikit-learn developers.\n All rights reserved.\n\n Redistribution and use in source and binary forms, with or without\n modification, are permitted provided that the following conditions are m",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "scikit_learn-1.6.1.dist-info/COPYING"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "scipy",
+      "version": "1.11.1",
+      "license_expression": null,
+      "license_metadata_excerpt": "Copyright (c) 2001-2002 Enthought, Inc. 2003-2023, SciPy Developers.\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions\nare met:\n\n1. Re",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "scipy-1.11.1.dist-info/LICENSE.txt",
+        "scipy/_lib/_uarray/LICENSE",
+        "scipy/fft/_pocketfft/LICENSE.md",
+        "scipy/sparse/linalg/_eigen/arpack/COPYING",
+        "scipy/spatial/qhull_src/COPYING.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "setuptools",
+      "version": "80.9.0",
+      "license_expression": "MIT",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "setuptools-80.9.0.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/autocommand-2.2.2.dist-info/LICENSE",
+        "setuptools/_vendor/backports.tarfile-1.2.0.dist-info/LICENSE",
+        "setuptools/_vendor/importlib_metadata-8.0.0.dist-info/LICENSE",
+        "setuptools/_vendor/inflect-7.3.1.dist-info/LICENSE",
+        "setuptools/_vendor/jaraco.collections-5.1.0.dist-info/LICENSE",
+        "setuptools/_vendor/jaraco.context-5.3.0.dist-info/LICENSE",
+        "setuptools/_vendor/jaraco.functools-4.0.1.dist-info/LICENSE",
+        "setuptools/_vendor/jaraco.text-3.12.1.dist-info/LICENSE",
+        "setuptools/_vendor/more_itertools-10.3.0.dist-info/LICENSE",
+        "setuptools/_vendor/packaging-24.2.dist-info/LICENSE",
+        "setuptools/_vendor/packaging-24.2.dist-info/LICENSE.APACHE",
+        "setuptools/_vendor/packaging-24.2.dist-info/LICENSE.BSD",
+        "setuptools/_vendor/packaging/licenses/__init__.py",
+        "setuptools/_vendor/packaging/licenses/_spdx.py",
+        "setuptools/_vendor/platformdirs-4.2.2.dist-info/licenses/LICENSE",
+        "setuptools/_vendor/tomli-2.0.1.dist-info/LICENSE",
+        "setuptools/_vendor/typeguard-4.3.0.dist-info/LICENSE",
+        "setuptools/_vendor/typing_extensions-4.12.2.dist-info/LICENSE",
+        "setuptools/_vendor/wheel-0.45.1.dist-info/LICENSE.txt",
+        "setuptools/_vendor/wheel/vendored/packaging/LICENSE",
+        "setuptools/_vendor/wheel/vendored/packaging/LICENSE.APACHE",
+        "setuptools/_vendor/wheel/vendored/packaging/LICENSE.BSD",
+        "setuptools/_vendor/zipp-3.19.2.dist-info/LICENSE",
+        "setuptools/config/NOTICE",
+        "setuptools/config/_validate_pyproject/NOTICE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "shellingham",
+      "version": "1.5.4",
+      "license_expression": null,
+      "license_metadata_excerpt": "ISC License",
+      "license_classifiers": [
+        "License :: OSI Approved :: ISC License (ISCL)"
+      ],
+      "license_files": [
+        "shellingham-1.5.4.dist-info/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "six",
+      "version": "1.17.0",
+      "license_expression": null,
+      "license_metadata_excerpt": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_files": [
+        "six-1.17.0.dist-info/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "sympy",
+      "version": "1.14.0",
+      "license_expression": null,
+      "license_metadata_excerpt": "BSD",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_files": [
+        "sympy-1.14.0.dist-info/licenses/AUTHORS",
+        "sympy-1.14.0.dist-info/licenses/LICENSE",
+        "sympy/parsing/latex/LICENSE.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "tenacity",
+      "version": "9.2.1",
+      "license_expression": "Apache-2.0",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "tenacity-9.2.1.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "threadpoolctl",
+      "version": "3.8.0",
+      "license_expression": "BSD-3-Clause",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "threadpoolctl-3.8.0.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "tifffile",
+      "version": "2025.5.10",
+      "license_expression": null,
+      "license_metadata_excerpt": "BSD-3-Clause",
+      "license_classifiers": [],
+      "license_files": [
+        "tifffile-2025.5.10.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "tokenizers",
+      "version": "0.22.2",
+      "license_expression": null,
+      "license_metadata_excerpt": "",
+      "license_classifiers": [
+        "License :: OSI Approved :: Apache Software License"
+      ],
+      "license_files": [],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "tomli",
+      "version": "2.5.0",
+      "license_expression": "MIT",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "tomli-2.5.0.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "torch",
+      "version": "2.10.0+cpu",
+      "license_expression": null,
+      "license_metadata_excerpt": "BSD-3-Clause",
+      "license_classifiers": [],
+      "license_files": [
+        "torch-2.10.0+cpu.dist-info/licenses/LICENSE",
+        "torch-2.10.0+cpu.dist-info/licenses/NOTICE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "torchvision",
+      "version": "0.25.0+cpu",
+      "license_expression": null,
+      "license_metadata_excerpt": "BSD",
+      "license_classifiers": [],
+      "license_files": [
+        "torchvision-0.25.0+cpu.dist-info/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "tpu_mlir",
+      "version": "1.30.2",
+      "license_expression": null,
+      "license_metadata_excerpt": "2-Clause BSD",
+      "license_classifiers": [],
+      "license_files": [
+        "tpu_mlir-1.30.2.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "tqdm",
+      "version": "4.65.0",
+      "license_expression": null,
+      "license_metadata_excerpt": "MPLv2.0, MIT Licences",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License",
+        "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+      ],
+      "license_files": [],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "transformers",
+      "version": "5.6.2",
+      "license_expression": null,
+      "license_metadata_excerpt": "Apache 2.0 License",
+      "license_classifiers": [],
+      "license_files": [
+        "transformers-5.6.2.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "typer",
+      "version": "0.29.1",
+      "license_expression": "MIT",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "typer-0.29.1.dist-info/licenses/LICENSE",
+        "typer/_click/LICENSE.txt"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "license_expression": "MIT",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "typing_inspection-0.4.5.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "license_expression": "PSF-2.0",
+      "license_metadata_excerpt": "",
+      "license_classifiers": [],
+      "license_files": [
+        "typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    },
+    {
+      "profile": "backend",
+      "name": "tzdata",
+      "version": "2026.6",
+      "license_expression": null,
+      "license_metadata_excerpt": "Apache-2.0",
+      "license_classifiers": [],
+      "license_files": [
+        "tzdata-2026.6.dist-info/licenses/LICENSE",
+        "tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE"
+      ],
+      "review_status": "metadata-inventory; inspect bundled license files before redistribution"
+    }
+  ]
+}

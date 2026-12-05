@@ -9,6 +9,7 @@
 
 <p align="center">
   <img alt="Version" src="https://img.shields.io/badge/version-0.2.0rc1-536dfe">
+  <a href="LICENSE"><img alt="Original code: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
   <img alt="C++17" src="https://img.shields.io/badge/C%2B%2B-17-00599c">
   <img alt="MLIR20" src="https://img.shields.io/badge/MLIR-20-6554c0">
   <img alt="Python" src="https://img.shields.io/badge/Python-3.11%20%7C%203.10-3776ab">
@@ -30,7 +31,7 @@
 
 **`release/0.2` · 0.2.0rc1 · 发布候选**
 
-此分支提供 Python 前端、C++/MLIR 编译器源码、锁定依赖和用户示例。开发历史与完整实验工具保留在 `main`。本版本尚未完成全新 checkout 的安装与使用验收。
+此分支提供 Python 前端、C++/MLIR 编译器源码、锁定依赖和用户示例。开发历史与完整实验工具保留在 `main`。维护者已于2026-12-05完成本版本全新 checkout 的安装与使用手动验收，通用 Add→ReLU 部署包编译及 Top/TPU/CModel 对 NumPy 比对通过。
 
 将受支持的静态 Triton 程序编译为 CV181X BF16 `.cvimodel`，用于 Milk-V Duo S 对应 TPU Runtime。源码版本 **0.2.0rc1**，发布候选分支 **release/0.2**。
 
@@ -42,7 +43,7 @@ Triton 模型源码 + 静态输入规格 + 可选冻结权重
     → model.cvimodel
 ```
 
-Python 前端、C++/MLIR 编译器和示例源码均在本分支。当前支持限定静态子集，范围及精度约束见 [SUPPORT](docs/SUPPORT.md)。本版本为发布候选，尚未完成全新 checkout 的安装与使用验收。
+Python 前端、C++/MLIR 编译器和示例源码均在本分支。当前支持限定静态子集，范围及精度约束见 [SUPPORT](docs/SUPPORT.md)。版本号仍保留0.2.0rc1；安装与通用 Add→ReLU 流程已通过维护者手动验收。
 
 ## 安装
 
@@ -106,7 +107,7 @@ python examples/generic_model/check_add.py --model-dir output/generic-add
 
 ## 项目实测
 
-下表为项目已有开发实验：同批 100 张 ImageNetV2，ResNet18、batch=1、内部 BF16。它们不替代本发布候选的全新安装和使用验收。
+下表为项目已有开发实验：同批 100 张 ImageNetV2，ResNet18、batch=1、内部 BF16。本发布候选的安装与通用 Add→ReLU 使用流程另已通过维护者手动验收。
 
 | 路线 | Top-1 | Top-5 | 冷启动进程平均 | 常驻 forward 平均 |
 | --- | --- | --- | --- | --- |
@@ -119,4 +120,4 @@ python examples/generic_model/check_add.py --model-dir output/generic-add
 
 ## 致谢与许可
 
-基于 Triton、LLVM/MLIR、TPU-MLIR 和 Milk-V SDK 构建，是独立项目。项目级许可证尚待补充；第三方文件保留各自已有的版权和许可声明，参见[第三方来源](third_party/README.md)。
+基于 Triton、LLVM/MLIR、TPU-MLIR 和 Milk-V SDK 构建，是独立项目。项目自有代码采用 [Apache-2.0](LICENSE)；ResNet18 参考实现保留 BSD-3-Clause，见 [NOTICE](NOTICE)。第三方依赖与 SDK 不由本项目重新授权；完整清单、分发要求及尚未确认的 SDK 授权见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
