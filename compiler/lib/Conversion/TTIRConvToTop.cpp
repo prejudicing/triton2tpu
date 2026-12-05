@@ -38,8 +38,8 @@ struct ConvertConv : OpRewritePattern<ttir::FuncOp> {
     attrs.set("kernel_shape",r.getI64ArrayAttr(ArrayRef<int64_t>(contract.weight).drop_front(2)));
     attrs.set("strides",r.getI64ArrayAttr(contract.strides));
     attrs.set("pads",r.getI64ArrayAttr(contract.pads));
-    attrs.set("dilations",r.getI64ArrayAttr({1,1}));
-    attrs.set("group",r.getI64IntegerAttr(1));
+    attrs.set("dilations",r.getI64ArrayAttr(contract.dilations));
+    attrs.set("group",r.getI64IntegerAttr(contract.group));
     attrs.set("do_relu",r.getBoolAttr(false));
     attrs.set("relu_limit",r.getF64FloatAttr(-1));
     auto result=make("top.Conv","result",output,{x,w,b},attrs);
@@ -64,12 +64,13 @@ struct TTIRConvToTopPass : PassWrapper<TTIRConvToTopPass,OperationPass<ModuleOp>
   ListOption<int64_t> weight{*this,"weight-shape",llvm::cl::desc("Static OIHW weight shape")};
   ListOption<int64_t> strides{*this,"strides",llvm::cl::desc("Height/width strides")};
   ListOption<int64_t> pads{*this,"pads",llvm::cl::desc("Top/left/bottom/right padding")};
-  ListOption<int64_t> dilations{*this,"dilations",llvm::cl::desc("Must be 1,1; default 1,1")};
+  ListOption<int64_t> dilations{*this,"dilations",llvm::cl::desc("Positive height/width dilations; default 1,1")};
   Option<std::string> layout{*this,"layout",llvm::cl::init("NCHW")};
   Option<std::string> weightLayout{*this,"weight-layout",llvm::cl::init("OIHW")};
   Option<int64_t> group{*this,"group",llvm::cl::init(1)};
   Option<int64_t> grid{*this,"grid",llvm::cl::init(0)};
   Option<int64_t> block{*this,"block",llvm::cl::init(0)};
+  Option<bool> low{*this,"low-precision",llvm::cl::init(false)};
   Option<bool> bias{*this,"bias",llvm::cl::init(true)};
   Option<bool> disjoint{*this,"disjoint-io",llvm::cl::init(false)};
   Option<bool> constants{*this,"constant-weights",llvm::cl::desc("Caller binds W/[B] to weights.npz constants"),llvm::cl::init(false)};
@@ -90,7 +91,7 @@ struct TTIRConvToTopPass : PassWrapper<TTIRConvToTopPass,OperationPass<ModuleOp>
     contract.strides.assign(strides.begin(),strides.end()); contract.pads.assign(pads.begin(),pads.end());
     if (!dilations.empty()) contract.dilations.assign(dilations.begin(),dilations.end());
     contract.layout=layout; contract.weightLayout=weightLayout; contract.group=group;
-    contract.grid=grid; contract.block=block; contract.bias=bias; contract.disjoint=disjoint;
+    contract.grid=grid; contract.block=block; contract.bias=bias; contract.disjoint=disjoint;contract.lowPrecision=low;
     ConvProof proof;
     auto fn=cast<ttir::FuncOp>(module.getBody()->front());
     if (failed(analyzeConv(fn,contract,proof))) return signalPassFailure();

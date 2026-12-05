@@ -37,14 +37,14 @@ def TTIR_AddPtrOp : TTIR_Op<"addptr", [Pure]> {
   let hasCustomAssemblyFormat = 1;
   let hasVerifier = 1;
 }
-def TTIR_LoadOp : TTIR_Op<"load"> {
-  let arguments = (ins AnyType:$ptr, AnyType:$mask, AnyType:$other);
-  let results = (outs AnyRankedTensor:$result);
+def TTIR_LoadOp : TTIR_Op<"load", [SameVariadicOperandSize]> {
+  let arguments = (ins AnyType:$ptr, Optional<AnyType>:$mask, Optional<AnyType>:$other);
+  let results = (outs AnyType:$result);
   let hasCustomAssemblyFormat = 1;
   let hasVerifier = 1;
 }
 def TTIR_StoreOp : TTIR_Op<"store"> {
-  let arguments = (ins AnyType:$ptr, AnyType:$value, AnyType:$mask);
+  let arguments = (ins AnyType:$ptr, AnyType:$value, Optional<AnyType>:$mask);
   let hasCustomAssemblyFormat = 1;
   let hasVerifier = 1;
 }
@@ -62,6 +62,26 @@ class Top_BinaryOp<string name> : Top_Op<name, [Pure]> {
 def Top_AddOp : Top_BinaryOp<"Add">;
 def Top_SubOp : Top_BinaryOp<"Sub">;
 def Top_MulOp : Top_BinaryOp<"Mul">;
+def Top_MaxOp : Top_BinaryOp<"Max">;
+def Top_MinOp : Top_BinaryOp<"Min">;
+class Top_ScalarOp<string name> : Top_Op<name, [Pure, SameOperandsAndResultType]> {
+  let arguments = (ins AnyRankedTensor:$input, F64Attr:$const_val);
+  let results = (outs AnyRankedTensor:$result);
+}
+def Top_AddConstOp : Top_ScalarOp<"AddConst">;
+def Top_SubConstOp : Top_ScalarOp<"SubConst">;
+def Top_MulConstOp : Top_ScalarOp<"MulConst">;
+def Top_MaxConstOp : Top_ScalarOp<"MaxConst">;
+def Top_MinConstOp : Top_ScalarOp<"MinConst">;
+def Top_LeakyReluOp : Top_Op<"LeakyRelu", [Pure, SameOperandsAndResultType]> {
+  let arguments = (ins AnyRankedTensor:$input, F64Attr:$alpha);
+  let results = (outs AnyRankedTensor:$result);
+}
+def Top_CopyOp : Top_Op<"Copy", [Pure]> {
+  let arguments = (ins AnyRankedTensor:$input, I64ArrayAttr:$shape,
+                       I64ArrayAttr:$input_stride, I64ArrayAttr:$output_stride);
+  let results = (outs AnyRankedTensor:$result);
+}
 def Top_ReluOp : Top_Op<"Relu", [Pure, SameOperandsAndResultType]> {
   let arguments = (ins AnyRankedTensor:$input);
   let results = (outs AnyRankedTensor:$result);
@@ -92,7 +112,7 @@ def Top_PermuteOp : Top_Op<"Permute",[Pure]> {
   let hasVerifier = 1;
 }
 def Top_MatMulOp : Top_Op<"MatMul",[Pure]> {
-  let arguments = (ins AnyRankedTensor:$left,AnyRankedTensor:$right,AnyRankedTensor:$bias);
+  let arguments = (ins AnyRankedTensor:$left,AnyRankedTensor:$right,AnyType:$bias);
   let results = (outs AnyRankedTensor:$result);
   let hasVerifier = 1;
 }
@@ -100,4 +120,76 @@ def Top_ReshapeOp : Top_Op<"Reshape",[Pure]> {
   let arguments = (ins AnyRankedTensor:$input,I64ArrayAttr:$shape);
   let results = (outs AnyRankedTensor:$result);
   let hasVerifier = 1;
+}
+
+// Registered upstream TTIR syntax. Semantic legality is established by passes.
+def TTIR_ReduceOp : TTIR_Op<"reduce", [Pure]> {
+  let arguments = (ins AnyRankedTensor:$input, I32Attr:$axis);
+  let results = (outs AnyType:$result);
+  let regions = (region AnyRegion:$combine);
+}
+def TTIR_ReduceReturnOp : TTIR_Op<"reduce.return", [Pure, Terminator]> {
+  let arguments = (ins AnyType:$value);
+  let assemblyFormat = "$value attr-dict `:` type($value)";
+}
+def TTIR_ExpandDimsOp : TTIR_Op<"expand_dims", [Pure]> {
+  let arguments = (ins AnyRankedTensor:$src, I32Attr:$axis);
+  let results = (outs AnyRankedTensor:$result);
+  let assemblyFormat = "$src attr-dict `:` type($src) `->` type($result)";
+}
+def TTIR_BroadcastOp : TTIR_Op<"broadcast", [Pure]> {
+  let arguments = (ins AnyRankedTensor:$src);
+  let results = (outs AnyRankedTensor:$result);
+  let assemblyFormat = "$src attr-dict `:` type($src) `->` type($result)";
+}
+def TTIR_DotOp : TTIR_Op<"dot", [Pure, AllTypesMatch<["c", "result"]>]> {
+  let arguments = (ins AnyRankedTensor:$a, AnyRankedTensor:$b, AnyRankedTensor:$c,
+    OptionalAttr<StrAttr>:$inputPrecision, OptionalAttr<I32Attr>:$maxNumImpreciseAcc);
+  let results = (outs AnyRankedTensor:$result);
+  let assemblyFormat = "$a `,` $b `,` $c attr-dict `:` type($a) `*` type($b) `->` type($result)";
+}
+class Top_UnaryOp<string name> : Top_Op<name, [Pure, SameOperandsAndResultType]> {
+  let arguments = (ins AnyRankedTensor:$input);
+  let results = (outs AnyRankedTensor:$result);
+}
+def Top_PowOp : Top_UnaryOp<"Pow">;
+def Top_ExpOp : Top_UnaryOp<"Exp">;
+def Top_LogOp : Top_UnaryOp<"Log">;
+def Top_SqrtOp : Top_UnaryOp<"Sqrt">;
+def Top_AbsOp : Top_UnaryOp<"Abs">;
+def Top_DivOp : Top_BinaryOp<"Div">;
+def Top_ReduceOp : Top_Op<"Reduce", [Pure]> {
+  let arguments = (ins AnyRankedTensor:$input, I64ArrayAttr:$axes, BoolAttr:$keepdims, StrAttr:$mode);
+  let results = (outs AnyRankedTensor:$result);
+}
+
+def TTIR_TransOp : TTIR_Op<"trans", [Pure]> {
+ let arguments = (ins AnyRankedTensor:$src, DenseI32ArrayAttr:$order);
+ let results = (outs AnyRankedTensor:$result);
+ let assemblyFormat = "$src attr-dict `:` type($src) `->` type($result)";
+}
+def TTIR_ReshapeOp : TTIR_Op<"reshape", [Pure]> {
+ let arguments = (ins AnyRankedTensor:$src);
+ let results = (outs AnyRankedTensor:$result);
+ let assemblyFormat = "$src attr-dict `:` type($src) `->` type($result)";
+}
+def Top_TileOp : Top_Op<"Tile", [Pure]> {
+ let arguments = (ins AnyRankedTensor:$input, I64ArrayAttr:$tile);
+ let results = (outs AnyRankedTensor:$result);
+}
+def Top_SliceOp : Top_Op<"Slice", [Pure]> {
+ let arguments = (ins AnyRankedTensor:$input, AnyType:$offsetT, AnyType:$endsT, AnyType:$stepsT,
+   I64ArrayAttr:$offset, I64ArrayAttr:$steps, I64ArrayAttr:$ends);
+ let results = (outs AnyRankedTensor:$result);
+}
+def Top_ConcatOp : Top_Op<"Concat", [Pure]> {
+ let arguments = (ins Variadic<AnyRankedTensor>:$inputs, SI32Attr:$axis);
+ let results = (outs AnyRankedTensor:$result);
+}
+def Top_CompareConstOp : Top_UnaryOp<"CompareConst">;
+
+def TTIR_BitcastOp : TTIR_Op<"bitcast", [Pure]> {
+ let arguments = (ins AnyType:$src);
+ let results = (outs AnyType:$result);
+ let assemblyFormat = "$src attr-dict `:` type($src) `->` type($result)";
 }

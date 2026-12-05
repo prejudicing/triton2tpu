@@ -1,6 +1,12 @@
 # Triton2TPU 开发阶段与转换清单
 
-更新时间：2026-12-01。状态依据当前 `compiler/` 源码、测试 fixture 和已保存实验报告核对。本次仅整理文档，没有新增转换规则或重跑编译、推理。
+最新：[静态轴/非连续归约升级](../docs/AXIS_REDUCTIONS.md)。1035项原生/13组，152个新GPU/CModel配置及144个旧配置通过，最终二进制296例产物复核一致。低方差Norm仍有两例2.43%目标精度超限，详见专题。
+
+上一轮：[等价写法升级](../docs/EQUIVALENT_FORMS.md)，711项原生/12组，41个新配置及114个旧配置回归通过。空间几何发现已不依赖constexpr参数名。
+
+更早的组合扩展验收见[组合/Batch MatMul/Attention/Conv-Pool升级](../docs/ADVANCED_COMPOSITION.md)：580项原生检查、60个新配置和138个旧配置回归通过。下文早期基线保留为历史，不作为当前未支持项清单。
+
+更新时间：2026-12-05。当前新增计算与实际验收见[张量/精度升级](../docs/TENSOR_UPGRADES.md)、[条件选择](../docs/SELECT.md)和[P3/P4](../docs/STRUCTURED_P3_P4.md)。以下2026-12-01基线叙述保留作为历史，当前支持范围以转换清单及专题说明为准。
 
 2026-12-03 入口进展：[ResNet18 示例](../examples/pytorch_resnet18/README.md) 已支持在一个目录中用 `compile.py` 串起权重准备、真实导出、C++ 编译与 CModel 验证，产物全部集中保存；本例模型仍显式提供拓扑，不表示 P6 的通用图捕获已完成。原 198 项检查和语言支持范围不因封装入口而增加。
 
@@ -13,6 +19,7 @@
 | 文档 | 用途 |
 | --- | --- |
 | [CONVERSION_MATRIX.md](CONVERSION_MATRIX.md) | 当前支持哪些计算、支持哪种写法、对应源码、限制与验证证据 |
+| [P3/P4](../docs/STRUCTURED_P3_P4.md) | 新增行归约/数学/Softmax/Norm、分块MatMul与目标限制、复现命令 |
 | [ROADMAP.md](ROADMAP.md) | 后续开发优先级、任务编号、依赖和验收条件 |
 | [现有源码入口](../compiler/SOURCE_ENTRY.md) | 当前怎样把用户 Triton 函数编译成 `.cvimodel` |
 | [现有模型编译器](../compiler/MODEL_COMPILER.md) | 怎样把已提供拓扑的多个 kernel 连接成完整模型 |
@@ -79,3 +86,11 @@ uv run --locked python compiler/scripts/compile_triton.py \
 uv run --locked python compiler/scripts/validate_source.py \
   --output compiler/results/my-source-stage-validation
 ```
+
+## 通用模型前端开发
+
+2026-12-04 开始在 `dev/generic-model-export` 从调用规格生成图和契约，保留原生 Pass 负责 TTIR 语义恢复。接口和可复现命令见 [通用导出接口](../docs/GENERIC_EXPORT.md)。该阶段不等同于任意 Python 模型或透明 JIT 支持。
+
+## P2 逐元素接口升级
+
+FP32标量常量、多输入、rank1/rank2/rank4及CVI ABI已实现，说明见[P2](../docs/POINTWISE_EXTENDED.md)。273项原生检查通过；新模型的Top FP32正确性与官方BF16 LUT误差分开报告，不能套用P1的逐位一致结论。

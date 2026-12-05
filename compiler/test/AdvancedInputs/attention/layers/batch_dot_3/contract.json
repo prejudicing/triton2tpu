@@ -1,0 +1,15 @@
+{
+  "bindings": {
+    "inputs": [
+      "rows_2",
+      "v"
+    ],
+    "output": "batch_dot_3"
+  },
+  "arguments": {
+    "A": "rows_2",
+    "B": "v",
+    "Z": "batch_dot_3"
+  },
+  "ttir_sha256": "4b1009ea57ebfc3835e8c03df5f39479c0d815b613f2987586b1e2d24123dbd0"
+}

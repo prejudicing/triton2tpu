@@ -1,0 +1,1979 @@
+{
+  "upstream_url": "https://github.com/milkv-duo/tpu-sdk-sg200x.git",
+  "upstream_commit": "6fa0d80a635db13b6b9dc061d68b8da0593b79f3",
+  "upstream_tree": "fd04997ac5cd1d5eafa70529b0fc6357581cdfda",
+  "imported_on": "2026-12-04",
+  "integration": "ordinary directory tracked by parent Git; no submodule or nested .git",
+  "license_note": "No standalone LICENSE/COPYING file in this upstream commit; original per-file notices retained; no new license granted.",
+  "upstream_file_count": 281,
+  "upstream_total_bytes": 34712048,
+  "files": [
+    {
+      "path": "bin/cvimodel_tool",
+      "git_mode": "100755",
+      "git_blob_sha1": "59cd2e6cf6939ebd387e637f9d75644d7bb8e9a2",
+      "sha256": "e5ae77ed81cb2d37ecf9453097b2191a3d9b107c4f2f2b731967c4727dd5350d",
+      "bytes": 177896
+    },
+    {
+      "path": "bin/mat2npz",
+      "git_mode": "100755",
+      "git_blob_sha1": "c1bbd3e4dc96547e57ebe1bb186203cddbd5ba0a",
+      "sha256": "d8778b6898e5f0a317644168c385ee406f341c3a8baa48503b50f35fb7d3b6db",
+      "bytes": 333
+    },
+    {
+      "path": "bin/model_interface_tester",
+      "git_mode": "100755",
+      "git_blob_sha1": "996510c3dc1fd16498de23a138bda5910a632547",
+      "sha256": "c108fa79d941db1516a15a91614b82adba0a77533e3096e5aeb0236c0e031ef7",
+      "bytes": 83784
+    },
+    {
+      "path": "bin/model_runner",
+      "git_mode": "100755",
+      "git_blob_sha1": "5bbd07be53dcd23aadcf683cbcae55bda02c96fd",
+      "sha256": "7e4f67be4ab1a996d792afdd2672e2937e092e757faf940ca8dec350f6d3c84b",
+      "bytes": 99600
+    },
+    {
+      "path": "bin/multi_model_tester",
+      "git_mode": "100755",
+      "git_blob_sha1": "70cf2de216a05c9d8a0d503ce2aefcf3b103efe2",
+      "sha256": "3ee91e06be4d823beeda29143b3b41df0796004d54b3d825c3a44606f2e59cf3",
+      "bytes": 74336
+    },
+    {
+      "path": "bin/multi_thread_tester",
+      "git_mode": "100755",
+      "git_blob_sha1": "e38c2195d01ed4d8548692d9060e80cfdeb02195",
+      "sha256": "41af730e100e491b138932ac97c68742c08ae952c1a897e9163a0f8d65de1462",
+      "bytes": 70184
+    },
+    {
+      "path": "bin/npy2mat",
+      "git_mode": "100755",
+      "git_blob_sha1": "fdd5da758464e4a1cdaa49d8d8aee5abf8eae5bc",
+      "sha256": "b83ea184901a6f450e562aa708f60a1192ed78a27c9461518c93db9079c2c263",
+      "bytes": 253
+    },
+    {
+      "path": "bin/npz2mat",
+      "git_mode": "100755",
+      "git_blob_sha1": "2e317d6ee278aeaf95fb0a465990b0856dc1bcfb",
+      "sha256": "aca7a3c29cf88ff9b59c0794b8f66e956f894f08b43b5bf1ea0e2a65758f97e9",
+      "bytes": 271
+    },
+    {
+      "path": "bin/sample_bf16_fp32",
+      "git_mode": "100755",
+      "git_blob_sha1": "402e73c43ebe9703d66cac2fb8fbc0327f187c47",
+      "sha256": "4da097622f797264be835590e2ac052411c666408158442c46f59558ef53c5ad",
+      "bytes": 15528
+    },
+    {
+      "path": "bin/sample_fp32_bf16",
+      "git_mode": "100755",
+      "git_blob_sha1": "d64546eb297877e811dd7928a712b7405ae6b601",
+      "sha256": "c251a9f01604ead1b9375a4aa3f9c5dddf00ac10e33d027691163a9dad6f6d22",
+      "bytes": 15440
+    },
+    {
+      "path": "bin/sample_gemm",
+      "git_mode": "100755",
+      "git_blob_sha1": "35b98415db5316e1d991689bde4a835768ef0a8a",
+      "sha256": "0ee8b6bdda31e2d896e85599f0a1fd8cf2b608402c60654385813c51b4e0c827",
+      "bytes": 15680
+    },
+    {
+      "path": "bin/sample_mask",
+      "git_mode": "100755",
+      "git_blob_sha1": "8a0180a0d76593dfb833d64937cf1776338abdf4",
+      "sha256": "11cc017cd455baf616361d554cf9ba8284cf32260aa30cb350b67693465779de",
+      "bytes": 16304
+    },
+    {
+      "path": "bin/sample_reduce_mul",
+      "git_mode": "100755",
+      "git_blob_sha1": "3ab39e9ff6bfd64f2e865c6beeda778a61eaf08f",
+      "sha256": "de8b2de33e44e67a0351af5bec20690b98bcd70f8e57bed90d2fd9561adf6985",
+      "bytes": 15664
+    },
+    {
+      "path": "bin/sample_set_val_by_mask",
+      "git_mode": "100755",
+      "git_blob_sha1": "2cadc60967d7688ecc35a93e1013a806bf7d74f4",
+      "sha256": "91ce16f8246cc5ef167d973e5792f64a01f5f86c0868b0cce7f6e4899edf2237",
+      "bytes": 21776
+    },
+    {
+      "path": "bin/sample_sigmoid_linear_interp",
+      "git_mode": "100755",
+      "git_blob_sha1": "51d330c2ad6aea802f1cfd53e20a81975d4dd0b9",
+      "sha256": "af2cb02054fde0387aec271c545a6c9eb9c8212ac1ace70b58590e03cac7c615",
+      "bytes": 15456
+    },
+    {
+      "path": "bin/sample_upsample",
+      "git_mode": "100755",
+      "git_blob_sha1": "568dc80b2390bdf0df0ec3d3683eff503bcc786e",
+      "sha256": "ef1a5ec44885af702a670acd2a7e1fb6b64dfbfc5b1515f7d7847eb5c89e09ef",
+      "bytes": 15224
+    },
+    {
+      "path": "bin/stress_tester",
+      "git_mode": "100755",
+      "git_blob_sha1": "1b52795077749a07460d114e373e550d5a5cede7",
+      "sha256": "51293902079f016f63ea81cb2570c1126f42b9679f70ffdbd192be979d8cf83e",
+      "bytes": 70352
+    },
+    {
+      "path": "cmake/toolchain-aarch64-linux.cmake",
+      "git_mode": "100644",
+      "git_blob_sha1": "a7ed617fcd13386db489494d64cded050544a08b",
+      "sha256": "f3cc66108576be56d58d73f611ed95079dd3377a8283ea2148daabb04f346499",
+      "bytes": 1911
+    },
+    {
+      "path": "cmake/toolchain-linux-gnueabihf.cmake",
+      "git_mode": "100644",
+      "git_blob_sha1": "fd52eea92457175ed8f61b04903857c714380fa1",
+      "sha256": "0d40e0bd75c748ee51e46f220414bd3289cc44f6e1614bdb93e3d95831a2abd4",
+      "bytes": 1654
+    },
+    {
+      "path": "cmake/toolchain-linux-uclibc.cmake",
+      "git_mode": "100644",
+      "git_blob_sha1": "7bb6e3670b6db970ad862205a4ba591ad139b1bf",
+      "sha256": "413e0e249c80868ee25124131df49a7aca2bb9bb104e41bfa0e37e358f708f3d",
+      "bytes": 1645
+    },
+    {
+      "path": "cmake/toolchain-riscv64-linux-musl-x86_64.cmake",
+      "git_mode": "100644",
+      "git_blob_sha1": "9277904ea8a386262f1e842be7f9eda36c6e77d8",
+      "sha256": "0503ae18201e291d70320acc5726fb64976f2a74cc11e9a1123b231ffb36dd4e",
+      "bytes": 1690
+    },
+    {
+      "path": "cmake/toolchain-riscv64-linux-x86_64.cmake",
+      "git_mode": "100644",
+      "git_blob_sha1": "7174614552bc114ed37bff52d4addfe7462ebe5c",
+      "sha256": "f23fb5d3d7bdfa9d07853ef6e72130195f81e22585149d85088018d4614ed2e8",
+      "bytes": 1689
+    },
+    {
+      "path": "cmake/toolchain.cmake",
+      "git_mode": "100644",
+      "git_blob_sha1": "6148ce08a906d451e527364971e9f57f89292620",
+      "sha256": "44a8579f367a1dee5ead0df6030cd33fdec6de19df05162f81fe6290ee1f9812",
+      "bytes": 4499
+    },
+    {
+      "path": "envs_tpu_sdk.sh",
+      "git_mode": "100755",
+      "git_blob_sha1": "c0ce8f6dabd8ad96484378127db628c6367c67aa",
+      "sha256": "9c57eefe02eb935579cdc0290b49b457c88bc38674506782af610c6599a2e91a",
+      "bytes": 145
+    },
+    {
+      "path": "flatbuffers/bin/flatc",
+      "git_mode": "100755",
+      "git_blob_sha1": "fc2ddcbaae6b0c5f06b1e95f3872365321ab881e",
+      "sha256": "2ae7ff9e2fe8afa1920306616d36ea6c0aaf67dbece8c82bc4837cd780f8df23",
+      "bytes": 2156824
+    },
+    {
+      "path": "flatbuffers/include/flatbuffers/base.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "562e5e03fc6bef87e3cc2eff4e5c3c334a1134da",
+      "sha256": "d994c11879a0920d06d35af5dbab38583480b7081fb029b9b2300517ed500679",
+      "bytes": 13489
+    },
+    {
+      "path": "flatbuffers/include/flatbuffers/code_generators.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "618e4978a1d083bec6f3fae286797d70ada59cfd",
+      "sha256": "e5a7d20de24945112f66bd41fd64c8d841a6634a33e155a7df7b1d442e526dc8",
+      "bytes": 7545
+    },
+    {
+      "path": "flatbuffers/include/flatbuffers/flatbuffers.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "36210531981f3bfb104bc3ec82749b24453f5ec8",
+      "sha256": "971fa0c34b3bc69119fa89305296ac95c13e0a6810cd2f2c167eecf0d91a36c7",
+      "bytes": 101729
+    },
+    {
+      "path": "flatbuffers/include/flatbuffers/flatc.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "5e2709e73ed9ebbbc3543441a24cc87c83a7f797",
+      "sha256": "4cbfaaed73be1dc46b153daf9140ba950882405196350c3ae456a2915e716ed8",
+      "bytes": 3136
+    },
+    {
+      "path": "flatbuffers/include/flatbuffers/flexbuffers.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "fee0e99315d2d40785cf98b9787cfbb1e9f87e00",
+      "sha256": "a2eab0af6e872fe3f87b25573dbcd26fd41f5ec929faab46ad386327e65b6242",
+      "bytes": 55327
+    },
+    {
+      "path": "flatbuffers/include/flatbuffers/grpc.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "bd24c501b0ad6f1abce7307de5b3e5622048262a",
+      "sha256": "572e576a6ce5ea74ab5b866d79f2cd83858ae847c46014531f806ed4dd346da6",
+      "bytes": 11834
+    },
+    {
+      "path": "flatbuffers/include/flatbuffers/hash.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "aebf0713fd91c5a1a85e3bbe173778c494d60a71",
+      "sha256": "c8ef6b8b751f7f180fe773644f3075d43a4e2d8e57d2d2ee4c283cae387e0169",
+      "bytes": 3627
+    },
+    {
+      "path": "flatbuffers/include/flatbuffers/idl.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "eac70d9edf0e33e638643b36c3fbe0232b42c0e9",
+      "sha256": "6d3abd8091e28b5dec4814e51e450e05c7d0b71ed31f8e2e854441cc9db1e1dc",
+      "bytes": 41366
+    },
+    {
+      "path": "flatbuffers/include/flatbuffers/minireflect.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "67a79a93efbc550485978ff6500f77a76ebc80b2",
+      "sha256": "940c727c5d883e22eb45ea4eae71a1dcd875aca772c46fe5e5a8fd262fe87f78",
+      "bytes": 13187
+    },
+    {
+      "path": "flatbuffers/include/flatbuffers/reflection.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "052e6d92752374d34f41be8dd687363a568f0236",
+      "sha256": "8318966f37d1d4962801c80e313c45aec4f6433e5d0a4c32f2bec72262caf916",
+      "bytes": 20578
+    },
+    {
+      "path": "flatbuffers/include/flatbuffers/reflection_generated.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "e7237ff244dca74d00cb817a26591aa46afa58e3",
+      "sha256": "996f4ca1ca4ca0e9408bd4bf41b77f2fcca82112a679b3e172ff065d06780f0e",
+      "bytes": 45036
+    },
+    {
+      "path": "flatbuffers/include/flatbuffers/registry.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "9ea425b397816f664e6d0a6fef90676fc97afe01",
+      "sha256": "262c011612181bb3febf55c51b54842c3ff7f849f955f8b17a70175daeae99fa",
+      "bytes": 4489
+    },
+    {
+      "path": "flatbuffers/include/flatbuffers/stl_emulation.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "8bae61bfd6a31adc22b99a956d84333e3ea5687b",
+      "sha256": "249bb69a3292c2e6a62ad5f10210c64c0906f2b282eb9899e14dd518f726cc58",
+      "bytes": 10491
+    },
+    {
+      "path": "flatbuffers/include/flatbuffers/util.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "d10d2f17f37ce345e9a99235b9973ca14d98958b",
+      "sha256": "c5919696173b6a25d5cf0ba0587454bfc0bdd2d00bcf7feae408aedd050cabc5",
+      "bytes": 23868
+    },
+    {
+      "path": "flatbuffers/lib/cmake/flatbuffers/FlatbuffersConfig.cmake",
+      "git_mode": "100644",
+      "git_blob_sha1": "107d78e98f673e9ec371fd7fe96623ecf54c36b0",
+      "sha256": "b8db75c467e51a0ec405052c602e6c215a19aece12b345686871a826b2bbceb2",
+      "bytes": 214
+    },
+    {
+      "path": "flatbuffers/lib/cmake/flatbuffers/FlatbuffersConfigVersion.cmake",
+      "git_mode": "100644",
+      "git_blob_sha1": "20f1536b9459e31f170b91670cc2ed84948df58d",
+      "sha256": "8037eca4b9a7cdec4530bbcba61ecbc03998747c50388e78111bbf3519af8cf8",
+      "bytes": 394
+    },
+    {
+      "path": "flatbuffers/lib/cmake/flatbuffers/FlatbuffersTargets-release.cmake",
+      "git_mode": "100644",
+      "git_blob_sha1": "636b222732a59d3dafb15479a2a914b6caa2d06e",
+      "sha256": "7e1f2dffcd371449a063fff16a35818e1c91b5806f1d1b29a70749181c6cfe0d",
+      "bytes": 891
+    },
+    {
+      "path": "flatbuffers/lib/cmake/flatbuffers/FlatbuffersTargets.cmake",
+      "git_mode": "100644",
+      "git_blob_sha1": "30af226d121487a2566ae128c36885506829092c",
+      "sha256": "ef1cc8cb8dd1e07c28ec26c8888f8bcf15daab508b0711dc16abc57a82a57d70",
+      "bytes": 3303
+    },
+    {
+      "path": "flatbuffers/lib/cmake/flatbuffers/FlatcTargets-release.cmake",
+      "git_mode": "100644",
+      "git_blob_sha1": "42722c289e45906dd9d538a61db08706a0d3fc30",
+      "sha256": "3d4b2afdc52a1d9370790d2de68135336bbd53f5e2e006a78f5bdfe975696bad",
+      "bytes": 789
+    },
+    {
+      "path": "flatbuffers/lib/cmake/flatbuffers/FlatcTargets.cmake",
+      "git_mode": "100644",
+      "git_blob_sha1": "56e1f72a271d00435510623907f0ec6c747d095c",
+      "sha256": "f637bb890f39bab347609952eb25ca7af33f4de8131e973ac6bc64bc283322ff",
+      "bytes": 3154
+    },
+    {
+      "path": "flatbuffers/lib/libflatbuffers.a",
+      "git_mode": "100644",
+      "git_blob_sha1": "495efdfbfe358fc6d19096c46f452c0886f14514",
+      "sha256": "acd251ca633734b26c03640801cd73c2381f4e341f4d05fcb2b4eb3af90a47a1",
+      "bytes": 2259274
+    },
+    {
+      "path": "include/bmkernel/bm1822/1822_fp_convert.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "5e5b40adea7e5ffa4663fb9c91d86aa6b7c138a9",
+      "sha256": "27fadc6dd1d88c6197907ac3381dfbe6aae4cbe330345aa64168dd51c1628af4",
+      "bytes": 8503
+    },
+    {
+      "path": "include/bmkernel/bm1822/bm1822_tdma_reg.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "fc4b43b9012de9ea98e380dfa6a749f80a36585d",
+      "sha256": "884e8f84b4ee2151d7069b9f7b67a7e735cecf1b6758140bf6dd2c78b40eec51",
+      "bytes": 9717
+    },
+    {
+      "path": "include/bmkernel/bm1822/bm1822_tiu_reg.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "2d88165946cfe1eb15c6c063fe3455f63dec6055",
+      "sha256": "d424063f41f7ef36faa2a283248bfb65acfe5d70421d7ec868c2678a29756406",
+      "bytes": 20010
+    },
+    {
+      "path": "include/bmkernel/bm1822/bm1822_tpu_cfg.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "4e37cdeac0d083f9065b818afbcda9fdcfd8fd37",
+      "sha256": "7b9c8761888801684ac9f26ef7abf6bebadd3eb2df764362e9d1fc1fc0fbc768",
+      "bytes": 2020
+    },
+    {
+      "path": "include/bmkernel/bm1822/bm_vlc_compress.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "247c47a6054f49b4024cf57048bc53dc0c853b4e",
+      "sha256": "da3954115f6766ddacf5decc4c0f302761519eb018e1e8fce84cd6d8d4d219a5",
+      "bytes": 22832
+    },
+    {
+      "path": "include/bmkernel/bm1822/bmkernel_1822.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "8dc79b478728dd2230dd5c7eb38db9db84804458",
+      "sha256": "1158124f55766bd0bdcb09ab2d1f7b225c62e78bb07ab0d272fcbdeee4eee43f",
+      "bytes": 34038
+    },
+    {
+      "path": "include/bmkernel/bm1822/compression.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "905e62abe669e31d1fb16a6cfc20d15adade007b",
+      "sha256": "d32f00d4d176b67fd52c65367f81661a6eb78edb7f01a62724dcc53a1a4f638f",
+      "bytes": 9127
+    },
+    {
+      "path": "include/bmkernel/bm1880v2/1880v2_fp_convert.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "b8c59acc2d78334e4bd3f18b1cb6dd06436d79da",
+      "sha256": "efd71f532f48cb1d8b257a9c5763a878c89e38cb0f558881c013d6a1c208b22b",
+      "bytes": 8637
+    },
+    {
+      "path": "include/bmkernel/bm1880v2/bm1880v2_tdma_reg.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "b3834cb3bf890ccac7f03c749f504d8bb429fa9c",
+      "sha256": "bad65d2f48c41a0bc23505cd2dbb91575fc75a94e448f7bba24dd44cfad034f8",
+      "bytes": 9594
+    },
+    {
+      "path": "include/bmkernel/bm1880v2/bm1880v2_tiu_reg.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "39ea07af9328babe7ddd2cf5d0c55743e115c00e",
+      "sha256": "3cc17b108e4a18355154843411e24d452c5ccab12e9f84f8b06917da89c6884e",
+      "bytes": 19189
+    },
+    {
+      "path": "include/bmkernel/bm1880v2/bm1880v2_tpu_cfg.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "7a06f9ff2ea5f8e62363ef99af8a76b2f754d4c8",
+      "sha256": "b3b47831aa19885cf2f8ac803d1de4065a00013a6587034ddcc9768d6959c3b4",
+      "bytes": 1898
+    },
+    {
+      "path": "include/bmkernel/bm1880v2/bm_vlc_compress.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "30bab084a72800e9c5749eb7ed1d33d03abf3351",
+      "sha256": "920e0844c17bd28d5ece1fc84006830f9f95eed5a75b4ca73937527bbf5d92ed",
+      "bytes": 23344
+    },
+    {
+      "path": "include/bmkernel/bm1880v2/bmkernel_1880v2.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "494e817f395687e8f8bc5b63810004a9a9ac8a28",
+      "sha256": "abec82e4ce8118fe6e04a0fe8e2fe6bf2581750289486f6f1f4b1179a292ce97",
+      "bytes": 30062
+    },
+    {
+      "path": "include/bmkernel/bm1880v2/compression.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "905e62abe669e31d1fb16a6cfc20d15adade007b",
+      "sha256": "d32f00d4d176b67fd52c65367f81661a6eb78edb7f01a62724dcc53a1a4f638f",
+      "bytes": 9127
+    },
+    {
+      "path": "include/bmkernel/bm1880v2/non_atomic.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "77f4738f7d143a4efea852de9c26802fcf4e0a99",
+      "sha256": "ebfa170301d7f6dd8572eef2bb3a9ee7806a1716c29ad689dcd677827099f455",
+      "bytes": 16778
+    },
+    {
+      "path": "include/bmkernel/bm_kernel.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "93ffe4de6dfd0820726d32edd07e2077308c9fde",
+      "sha256": "6647d4c8d5c678a32532e14496e0ca43e111397f1f1537c5cc0220400d3ad314",
+      "bytes": 3044
+    },
+    {
+      "path": "include/bmkernel/bm_kernel_legacy.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "9c2cb339e5e9630fe3c5beada177a6bf9b4445a9",
+      "sha256": "02e94f50f71f47a01d53ce9f7aa6f814db7f2fad572f4b03af5df25b592f4eb6",
+      "bytes": 4838
+    },
+    {
+      "path": "include/bmkernel/bm_regcpu.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "f6293139b8cee4f4d89e552383a4cd6a9f9922d8",
+      "sha256": "141f2af5132d889e20b9bc78548d353a5192f7e424fb800a51b8ca565851b353",
+      "bytes": 2168
+    },
+    {
+      "path": "include/bmkernel/reg_bdcast.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "0b9ed8c598286daa0078639ad3dd2065dbda05c9",
+      "sha256": "eff36e069d9f21b7f0c3627baafc295f578831858542b7340820c245c1f2ff91",
+      "bytes": 1216
+    },
+    {
+      "path": "include/bmkernel/reg_tdma.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "7a4020546e0808e55bedc39f67332f3f31c96c6c",
+      "sha256": "ef4543c0fd3c2cd386f09d920c2e2832e51905feab3e753db37c743cab5da0ce",
+      "bytes": 3046
+    },
+    {
+      "path": "include/bmkernel/reg_tiu.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "edef598bc79c6172dc3c37718f49db8f1304f65d",
+      "sha256": "30056785d11fced278639f9c31e7d776d08d533ea75c5ac0b4793bd547baa9d2",
+      "bytes": 708
+    },
+    {
+      "path": "include/bmruntime.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "60843db78c9d2593deceaafbf836a23a45ca2460",
+      "sha256": "cf502f26f114f878c614aa337a3888021d551c47691cee32ef6a52587b24a491",
+      "bytes": 3602
+    },
+    {
+      "path": "include/bmruntime_bmkernel.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "7ce70d7fdbac78ae22a36593e04d0b4b0d44ea26",
+      "sha256": "0fa37015d6982de358ab276a6af2fd3df624de413a25721f33d4508d187d3183",
+      "bytes": 521
+    },
+    {
+      "path": "include/cnpy.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "3024cc80bae8dff3da1c5bedfc5c47a5d0788b67",
+      "sha256": "38afe20d914bc35300cf8f58e99b3916bdae33aa7f8d2b2b8ec1bf8e75a6245c",
+      "bytes": 3515
+    },
+    {
+      "path": "include/cvikernel/cv180x/cv180x_tdma_reg.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "4c3f31653f5c83dc887880f47694efa773fca5c8",
+      "sha256": "18c9bbd9888148cfabe4c2c429b1f99579865fcae44cdd1c91f9f9245a1f83df",
+      "bytes": 9853
+    },
+    {
+      "path": "include/cvikernel/cv180x/cv180x_tiu_reg.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "7b615f23bff82eda5e92b8487609b30436a97a66",
+      "sha256": "0511e1c143d24713e522b5ec6ad3a2f7e3ecc353879add17f9d9c54efda237ea",
+      "bytes": 20822
+    },
+    {
+      "path": "include/cvikernel/cv180x/cv180x_tpu_cfg.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "323d2761d6274e3bb4378d7192e7c25c625f2d58",
+      "sha256": "e294cdaa14f393de4fe2e9e1369e89829d849d11bb6d76144711de543d01d9cc",
+      "bytes": 2040
+    },
+    {
+      "path": "include/cvikernel/cv181x/cv181x_tdma_reg.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "6c8f06ef6355067d20fa846d2e94065aad2c0470",
+      "sha256": "65b81f3ef0d07a9a9e6d9e5527bdec48b1ba8a98a07dd61314fc9253fea19697",
+      "bytes": 9853
+    },
+    {
+      "path": "include/cvikernel/cv181x/cv181x_tiu_reg.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "70d8a2b038e7bc9c32fabc8357d3c65c79503f09",
+      "sha256": "87ece8eeb65bbec9b1e467a3108fcbfb6f8537f8bf2c31eb241c2c5b580bae51",
+      "bytes": 20822
+    },
+    {
+      "path": "include/cvikernel/cv181x/cv181x_tpu_cfg.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "df348335b9a09b7ea4bdec16c2eea7881cab0096",
+      "sha256": "2b8df000946b14620a492f9ebcea21519e82ec67150f1f1352a88a111f1ab826",
+      "bytes": 2040
+    },
+    {
+      "path": "include/cvikernel/cvikernel.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "7bdb950cb58c6c46fc541c93e12d20163e103692",
+      "sha256": "71ffc6d2a064e7c918c1eab0957f27b92dd9a24aebe6e1bb7646278bb644e8c1",
+      "bytes": 31844
+    },
+    {
+      "path": "include/cvikernel/cvk_fp_convert.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "cb4524a40c7ea7afe8c0e5e3e218a901018a0a87",
+      "sha256": "422bb74fbd874c48b70196395a448198da93840db96f8b423705cae2dbe0ba1f",
+      "bytes": 8701
+    },
+    {
+      "path": "include/cvikernel/cvk_vlc_compress.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "8e29145b2917419acb95253823a2ef34001a9a4c",
+      "sha256": "34bbb04a6ea65451e50cf3a771205710619745934fe4d1f60578c88737063951",
+      "bytes": 23327
+    },
+    {
+      "path": "include/cvimath/cvimath.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "1d2d1bf8e37a75aa80e9bb74062d2f21d4a2eb90",
+      "sha256": "529c7523aed74620ee90dae75800c5b4625d493f1cd9522782cdc1694df89c73",
+      "bytes": 3639
+    },
+    {
+      "path": "include/cvimath/cvimath_internal.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "555b6067bb147799552415593ca083a3da12f701",
+      "sha256": "fae5f04061d1bc0a8aa3da3883fe677a78737e6cb105b6eecccbff97a65ced4c",
+      "bytes": 39794
+    },
+    {
+      "path": "include/cvimath/test_cvikernel_util.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "75fc164f57ee3b5a641488ba5b0efc7c397f38c1",
+      "sha256": "0a037980f277b9189d92a8f9699d7c180f97ef25fb34a0e32dd8958c33cc9fd9",
+      "bytes": 10550
+    },
+    {
+      "path": "include/cviruntime.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "a41027a3a028242ced151346f3e2c8a6fc150c23",
+      "sha256": "2de3d90c64b0e450ddbd7a9b78f0c322dee53d55734e9881c2ffe78eabe9aef1",
+      "bytes": 8880
+    },
+    {
+      "path": "include/cviruntime_context.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "330e66fd67d98e5602f92e4e2ff01a231c7c0173",
+      "sha256": "c9ba466a54e99bf4898b9ab2e64dbb070b22fd77ef1edcab6281955c37db7279",
+      "bytes": 3919
+    },
+    {
+      "path": "include/cviruntime_extra.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "1ea26f0332b69889e03dd83ae744c4fe48042a5c",
+      "sha256": "3250ee739e2b2ca907410d23c5f8979313d94cfa5575595e959ba4304026adab",
+      "bytes": 1010
+    },
+    {
+      "path": "include/cvitpu_debug.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "010ab0e62dd2e01964b897396da215e37ed7935b",
+      "sha256": "2de87a7f6a9abb5d3f566246ca5f8c4158f08989f7fd0baf6f0441cb2ffb9ebe",
+      "bytes": 7580
+    },
+    {
+      "path": "include/runtime/cpu_function.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "4822f0eecb9718886a5798ea5e4baebf1bcf8315",
+      "sha256": "a6e284e50b440a2410dbd3755a81ebe7a71322061c2f5531c0e2c4b5e2b6fdbc",
+      "bytes": 1915
+    },
+    {
+      "path": "include/runtime/neuron.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "c9fc5cc179923c70d78385ef8905fdb6f9b0645f",
+      "sha256": "5ea0ddba0cf8cfb42d4ab201502ea2021ae93c29cbed085a9350a3149a2dfa5f",
+      "bytes": 3342
+    },
+    {
+      "path": "include/runtime/op_param.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "0288cfedc5d65065a818854f40b9e7465c77792b",
+      "sha256": "200792a6594e50486efa84ef4a2d57af8fbf0f3dcc49a4c88a34048a3ff4ce91",
+      "bytes": 943
+    },
+    {
+      "path": "include/zconf.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "995ad4f29ea18bd6ef0d5e33957c98b0e82beba6",
+      "sha256": "289c8044a0e13ce2ea2183fe899f65c7ed8d091030b9c056ae6acdc39a8e1405",
+      "bytes": 16344
+    },
+    {
+      "path": "include/zlib.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "f09cdaf1e0543de911d8220befdb51fa8632a9e6",
+      "sha256": "4ddc82b4af931ab55f44d977bde81bfbc4151b5dcdccc03142831a301b5ec3c8",
+      "bytes": 96239
+    },
+    {
+      "path": "lib/libcnpy.a",
+      "git_mode": "100644",
+      "git_blob_sha1": "66fdb0d9305ede5de91fd4bd65cd3dec3adc270a",
+      "sha256": "21930822afe3cd79783bf58ada4c95e00f5459da8623ee6c61af94424b9e7058",
+      "bytes": 1133212
+    },
+    {
+      "path": "lib/libcnpy.so",
+      "git_mode": "100755",
+      "git_blob_sha1": "3b949cc8d4ad37fc1ad0277295d338c31998f397",
+      "sha256": "3a4b3e801300dfff001ca7909a1f592c721a92294de20620cd1f2c4ece100f5e",
+      "bytes": 261096
+    },
+    {
+      "path": "lib/libcvikernel-static.a",
+      "git_mode": "100644",
+      "git_blob_sha1": "9e478cdefda65309b6675c9f1f16c6f73134acea",
+      "sha256": "bae47d8a2eb4df6ed5ea350628266fa3f0d677d0540a840f44cb405b2d4e5038",
+      "bytes": 1607712
+    },
+    {
+      "path": "lib/libcvikernel.so",
+      "git_mode": "100644",
+      "git_blob_sha1": "8c40cce8bcc126c028139457b0001e7ec2a912f2",
+      "sha256": "20875a75140a0198d69c305bf03b48e3c1b7ac0ec6b8156f5a400df2e16eed04",
+      "bytes": 308336
+    },
+    {
+      "path": "lib/libcvimath-static.a",
+      "git_mode": "100644",
+      "git_blob_sha1": "2af35dc9f0d1f6d7ef642d543d143844728a0a93",
+      "sha256": "4db7482808e73f5139b076d834b68b1ef6f4309751b1077219776dad06faa641",
+      "bytes": 175724
+    },
+    {
+      "path": "lib/libcvimath.so",
+      "git_mode": "100644",
+      "git_blob_sha1": "02e969e09020ec3406fe9022d74b9ed10496546e",
+      "sha256": "242d12a28c6c7a5b94a00d1f2edc863d9c203b35c9eb42a76700fa1a5775c2dd",
+      "bytes": 65984
+    },
+    {
+      "path": "lib/libcviruntime-static.a",
+      "git_mode": "100644",
+      "git_blob_sha1": "22c638aa8279bb5812023a743f7ced77599129c8",
+      "sha256": "3fb6de47c460498c59d97458a51589a2a0bdb4c8f6b21cb8fd838b01d764d9f7",
+      "bytes": 3079588
+    },
+    {
+      "path": "lib/libcviruntime.so",
+      "git_mode": "100644",
+      "git_blob_sha1": "9c5a9dfda64241d20d70f900b7911a133b0bee92",
+      "sha256": "1f4751d347594dee59977c77c590f394be0bde185b86c9dbe3c254090c436348",
+      "bytes": 587504
+    },
+    {
+      "path": "lib/libz.a",
+      "git_mode": "100644",
+      "git_blob_sha1": "664e6d18194bcbd3d95568df4d65dabb20251d87",
+      "sha256": "85c07e03b0f77e97f66942adef03ceeccf262c888bc8514fe3a4b8f5f5661895",
+      "bytes": 437458
+    },
+    {
+      "path": "lib/libz.so",
+      "git_mode": "120000",
+      "git_blob_sha1": "35fdc8b928583afd6b6ef058a869a0778886407a",
+      "sha256": "16263672d431f2cc1a9d17267517b2e5d57d12bf01d4cd93d7f019acb8a5cef4",
+      "bytes": 9
+    },
+    {
+      "path": "lib/libz.so.1",
+      "git_mode": "120000",
+      "git_blob_sha1": "95e0ebd56310395770281d0e75313714e01d6459",
+      "sha256": "a6ce02804568a86ee8a6042c126ac0672a79811f207e2dded7497a0b9496ae79",
+      "bytes": 14
+    },
+    {
+      "path": "lib/libz.so.1.2.11",
+      "git_mode": "100644",
+      "git_blob_sha1": "986e2009d58685d7a88e1d6b573ec9598810f4f5",
+      "sha256": "6606625c32b99ec85273622aec45b19a216da1a74dc84d67a683637d6db50907",
+      "bytes": 112464
+    },
+    {
+      "path": "opencv/include/opencv/cv.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "19a74e297cfb58d8bfd0d2d5bbec9de46e55f975",
+      "sha256": "0b48125a2b0c5fc08e54780a347b58826044ff7723bdf27f27b08d6c3522fdd5",
+      "bytes": 3153
+    },
+    {
+      "path": "opencv/include/opencv/cv.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "867395644b4f44d0c1290de73c5285e71d3a1e70",
+      "sha256": "5c3541670030063a5056063c1342fcbcfb55de594fd6a383af6216cd55cce581",
+      "bytes": 2649
+    },
+    {
+      "path": "opencv/include/opencv/cvaux.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "c0367cc25b765d545ab12e463295d34793c2f7e9",
+      "sha256": "3ec0738fd710e42a22e342883feb9728c24fad7b03a32399c3a43193ac634b60",
+      "bytes": 2523
+    },
+    {
+      "path": "opencv/include/opencv/cvaux.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "4888eef282ecb2ef5e0e5ebf88b745aec3eb70c7",
+      "sha256": "c486fe9eae56f2f7ff880379b87e9490d14cb6fe8bc797423e974c526843d693",
+      "bytes": 2374
+    },
+    {
+      "path": "opencv/include/opencv/cvwimage.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "ec0ab141d9974866f29ff1a84961a50b67176b1c",
+      "sha256": "810d1e150962dfe3d6c06adb0a7c662cb63088393d2ce11115ea3c39fcf344a7",
+      "bytes": 2176
+    },
+    {
+      "path": "opencv/include/opencv/cxcore.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "dc070c77d2890a4443ebcb776ac978712c92e0ec",
+      "sha256": "953c1941a4cb950da98469889df995c394d2b3c8a10d68d1dd79097e2c1538da",
+      "bytes": 2424
+    },
+    {
+      "path": "opencv/include/opencv/cxcore.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "c371677c933fdd520af741bc95825c71d14a5508",
+      "sha256": "b752e6678620be98f5ccd9d00591f7697c9232c99ba5c0d603add88b667d54c6",
+      "bytes": 2443
+    },
+    {
+      "path": "opencv/include/opencv/cxeigen.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "1d3df914ac95f387775587a692b1fc06e01da953",
+      "sha256": "d1ee7cde469518cadf326af26b67946feedaad5ccdc1441076b9c33ddf8d39ce",
+      "bytes": 2257
+    },
+    {
+      "path": "opencv/include/opencv/cxmisc.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "9b9bc8204bd810f5c57bc6c93552c4684af63b93",
+      "sha256": "65db02018b59c01f36a4074f414cf545e8c4a93b584214fa49a1cab52ab524b4",
+      "bytes": 129
+    },
+    {
+      "path": "opencv/include/opencv/highgui.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "69b394e08ace38c92a2ea35a5e9f7c5eca22ae80",
+      "sha256": "e152e39e17490fff9186e114a71f80e0cffbd26486b1e049d1f6bd20480bad41",
+      "bytes": 2226
+    },
+    {
+      "path": "opencv/include/opencv/ml.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "0c376bacb9ab5ef9167f54b688ce474f2a92ac2e",
+      "sha256": "145a8952d750e8529f9991af8c65a72a2f5adca25e69e9c8c3574c7fa33ac92b",
+      "bytes": 2145
+    },
+    {
+      "path": "opencv/include/opencv2/core.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "6b89c42efa847c74e10279d39e973098d4901355",
+      "sha256": "4c99bfbe8aec2072740090d32f7ff1cb16510b05a09a318dfd211a3132142609",
+      "bytes": 147762
+    },
+    {
+      "path": "opencv/include/opencv2/core/affine.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "311ff62637b90b3c466b631f50bc62dce2f7b53d",
+      "sha256": "67e8e5e1424c5fefbe51f26e1f8abcb6f3e420a72a9dd2d9cf914d815f80bbf7",
+      "bytes": 15392
+    },
+    {
+      "path": "opencv/include/opencv2/core/base.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "017b484525f3bbf6855db92e4d8b3a93a2cf8959",
+      "sha256": "907d8ee85e6dba951c31e0492e94f0dd1a9b921d4b0590703c5a2a3e3c5c597d",
+      "bytes": 26644
+    },
+    {
+      "path": "opencv/include/opencv2/core/bufferpool.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "9e7b7c2b2792027aa253f3f2b6d19fbe9b0d21e2",
+      "sha256": "1da397839eab9a4b02dcf349e7cc2fd0c1ed1c306b54bdc866c875c4989e58b1",
+      "bytes": 723
+    },
+    {
+      "path": "opencv/include/opencv2/core/core.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "438918359be44fcf2489dc4f10617385fe3770e9",
+      "sha256": "21a4ea4d80847984ef8eafe4746ecc18d5bcafd10564ce4c24e2416043d85798",
+      "bytes": 2366
+    },
+    {
+      "path": "opencv/include/opencv2/core/core_c.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "e12f79de8007b7aa92ce5a7bfd848e820d91bf48",
+      "sha256": "a202af5a337f0c931bde7a37eb36d7b190e871df346d216bf83ae22040fd5acb",
+      "bytes": 131224
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "c538392cbde1a98e670a5e860430fe1610190101",
+      "sha256": "ab66e31fc8ec959995d8410b2cfc3ea0d51dd239eebcf7ebb055f4a33ddceac5",
+      "bytes": 29273
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda.inl.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "35ae2e49d77f331cca5d6cb13a48f3a6885c2ab7",
+      "sha256": "fe56e38f53ddfa4314de57404c9ab1959b7ba3ce5caac758e54252c08861db29",
+      "bytes": 13916
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/block.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "330cf1d7bbc2e812efd06d5c31155ab6014f77d4",
+      "sha256": "55e58eeef0061807fcdf73fc9aa3c773a6dbbfaf90c6d586b971db4b06af1c9a",
+      "bytes": 8327
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/border_interpolate.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "874f705baf0249644f0b92ea31cfa2cb31b4ae19",
+      "sha256": "ec035bb5aba46f139fe841ce5b09f0f098d330378a29b39db9f2d38f19be19c2",
+      "bytes": 24756
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/color.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "dcce280214826d3495bb89699be3197822085090",
+      "sha256": "0092ae7b45369b4eb86bc3b9c2cd64331c93d3ad9c338285e7f842adc3dd3331",
+      "bytes": 15518
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/common.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "14b1f3f5aecd40562c3b8b9ad06d05098fa3da30",
+      "sha256": "6dc2d0db524ad95384379f2d09d46e3dea1c2e036431c004107e53a4a9770f8f",
+      "bytes": 3814
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/datamov_utils.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "6820d0fd64de9090dd9f02a296ea3de0a3884ef1",
+      "sha256": "7f9cc05e1ba9db626bb6cdf2833b3f56c0423efa9ae8bbfac7a31ae7d4550bc4",
+      "bytes": 4720
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/detail/color_detail.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "bfb40550dcda7b48b2ebdf7342447468dfa350ce",
+      "sha256": "8325f6c4d2c52450039dc7939ae514e4fbab68100ca4cd4e942279588a57fffd",
+      "bytes": 222523
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/detail/reduce.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "ff82c3cc92976b6063ab8f351051e46b22e1fb2c",
+      "sha256": "5a3c8760900d8366516c70a70ad55e38f6613be47865b1540be5984f6d02b2b9",
+      "bytes": 15400
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/detail/reduce_key_val.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "6a537c917b2fd533fbe4f0b8b56a28d9e53f37b4",
+      "sha256": "f951dea3751987186c4f4b6563b7594ea11f1e573ac59bfbc4a258dada1ae962",
+      "bytes": 23329
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/detail/transform_detail.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "3b72b03dd6eede2fc71ddeacab87b6b58031bffd",
+      "sha256": "cd6dcafb9bdc028417139593a2eb69318847e871a7296a739e5b027b4b82a59d",
+      "bytes": 17825
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/detail/type_traits_detail.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "a78bd2c0d858f10d785cabef7258ac4ed656586f",
+      "sha256": "cf9aa11a5c0e8a599e93ffd40d3ae45d62d1da19a4b38a00d64c14d8caae8f2a",
+      "bytes": 8599
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/detail/vec_distance_detail.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "8283a99560d995f34a768fb40b0c4a33d5bcfee2",
+      "sha256": "c6db61c660a173e05a32ba205a113b562316fdeefaf70dcf9c12bc1a22d31a9b",
+      "bytes": 5219
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/dynamic_smem.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "42570c6830c41bb53e7f9802f2a430f5181218c0",
+      "sha256": "6c98892ee9425c177d54d8b1f434396b87124250a575cd2bbcd410b53888c9aa",
+      "bytes": 3247
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/emulation.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "d3468651f69f578c26b952abf9c2c5f29bc6e360",
+      "sha256": "84c8069d26e88c3cec709227f1c8effc929643d5651bceaf58276fdb03b67d1c",
+      "bytes": 10021
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/filters.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "c2e24dd6c37648068df8b972550b2c2c96ff5c4a",
+      "sha256": "6118fdf0692713f7395fd458b9d3d281b68ae133683f368eeaa82cb6acc05892",
+      "bytes": 9786
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/funcattrib.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "f58208048882076cb4748706491c46462833ad44",
+      "sha256": "05038a7802c6f01d755f8bbfd78efe5d09790c3fb1722a8f24a68d4048ff38a3",
+      "bytes": 3238
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/functional.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "5b8a7eb0abb5d3b0c274076ac04fccad900ec5f1",
+      "sha256": "3b1577ef899b2a12a345560dfef708ebc430622a1ab5b0c9a09a1b1e4dfe015e",
+      "bytes": 32153
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/limits.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "7e15ed629a395ae7a79e46883bd8f0d67eebb8ee",
+      "sha256": "ccd8bb12cc19901476bb61f5b25d62974661481f9e1126ed3af3439a85c100fa",
+      "bytes": 4830
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/reduce.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "5de365081789d6be1b6e5b35f3648fa07e091650",
+      "sha256": "d4b7b899797d2d47bde358a8baa0237041edbacce6027f2c513d21e0a5bb328f",
+      "bytes": 11842
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/saturate_cast.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "c3a3d1cb8338375118930fc7abf918e57a041ceb",
+      "sha256": "63d7ce621e96bad38aa846b9bb001da72048f1dbcd49311606c35a238ae5b926",
+      "bytes": 10174
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/scan.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "e07ee6537365dbb1fd84aa07e1d3c6cfa51ffbee",
+      "sha256": "c35242279aaafac786b5764dee12d3886fd74b366bba76a1afc0fe7cc6bf7127",
+      "bytes": 8981
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/simd_functions.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "3d8c2e0d8e56ae109e1f7ab839aec46b492c556c",
+      "sha256": "5501456d3853386bfe71e11a2ab86b3e1c3122ea644d64bd1a3355bbfef48bba",
+      "bytes": 31088
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/transform.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "42aa6ea170f21f95fc1e3702c2c410dbd3cc45e7",
+      "sha256": "4ba3c9a282bb1e0d4fd0f00aacca8b4e00261e4c63f2c3e7f9ed472ef320b288",
+      "bytes": 3362
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/type_traits.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "8b7a3fd16832df41f6bdb47a06569f6265ccad9d",
+      "sha256": "4d88a91029fa59f1c37a0efb021efe332450c71e9c0194840fb01157fd193f77",
+      "bytes": 4526
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/utility.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "7f5db48a500f6e8b0399c04ad05d79a0a0137741",
+      "sha256": "8c6ab8996d00802d47194035304744ea6e81c7eddb4c7a20fa4143cb647051da",
+      "bytes": 7989
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/vec_distance.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "ef6e51087d33e8fd859c63be04515a7e99fd6afb",
+      "sha256": "f48fdf00b959c67edc38cdd107464c2901adc03dbb6c5e964267813332238195",
+      "bytes": 7863
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/vec_math.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "9085b92397d8db583a3890d688a1fe8b7bf72152",
+      "sha256": "9f363fa5b024ea760a4ad432effc575097ffd847d945e49db646fcc1b3a6af94",
+      "bytes": 50585
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/vec_traits.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "b5ff281a0b8a3b7c5a6a481fa7880b7f24e4786f",
+      "sha256": "8d2df7d1b4b560809d409e5d9ba2e3c12a5d85098a8987c897e239ac9a8a3109",
+      "bytes": 13320
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/warp.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "ae1f8ea5d202058262046d36bc66e2b5bc62332e",
+      "sha256": "474ffe3a80498e93d8b6d8a2e0b93e4ad25b7bdc10d62664befa9472ca294788",
+      "bytes": 5164
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/warp_reduce.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "530303d2495fe878340b80bf1a4b330ed7aadc5f",
+      "sha256": "9ba443e97474d2a97cb8b99eb6c22f76659ba2cb8d352dffbb1c9deb9b944373",
+      "bytes": 3086
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda/warp_shuffle.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "14a9a4d90621fd2b4880224ae17d9d12a975a680",
+      "sha256": "72048ce7dd49e57f51e0b71c846c4504dc30cc67adfcf3bfc3c6cc4b6b6e63be",
+      "bytes": 5279
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda_stream_accessor.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "deaf356fff4311ffddcc388ee28106d0b5459f3f",
+      "sha256": "e23118e9761e8eda3b9223aaf5ef040f58751a67d641953f48f29be9e354b31e",
+      "bytes": 3249
+    },
+    {
+      "path": "opencv/include/opencv2/core/cuda_types.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "f13a847466319dee694a79508de8d9893f352bd4",
+      "sha256": "f86321f8b4359bd24bb67000e346c799d6f0c037b27684b21b1a4a1091760ecb",
+      "bytes": 5209
+    },
+    {
+      "path": "opencv/include/opencv2/core/cvdef.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "699b1667b49fd138721c8fca68d84d7c02fa86b5",
+      "sha256": "4a01b594d197eba593bfc60963fe50de9a8e4439e668223c05fa3e1206bd0628",
+      "bytes": 14239
+    },
+    {
+      "path": "opencv/include/opencv2/core/cvstd.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "2d40bd069f426e7dbfa11e1d4b263dcc4df1fdd6",
+      "sha256": "ce0c3c5c752eeb882d1ed6649973e0dac65498f1577ae3a700ef210eb5725d42",
+      "bytes": 32328
+    },
+    {
+      "path": "opencv/include/opencv2/core/cvstd.inl.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "876def82547915c121b5c6ec2112fcb2952062ad",
+      "sha256": "f7ced83a2db50a0741a471fef5ae77a481e96238458b8ab3bbc7117d2eb437d5",
+      "bytes": 7130
+    },
+    {
+      "path": "opencv/include/opencv2/core/directx.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "056a85a1bc996f1483b681273887fc25840f7251",
+      "sha256": "ef2b12df417633e49c8a7341e9f82d70eff7ff84fd944fa098947254ee491ea8",
+      "bytes": 7248
+    },
+    {
+      "path": "opencv/include/opencv2/core/eigen.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "c2f1ee6a83e9aaec6fdae42b84c95c871a6ddd38",
+      "sha256": "0575f5a6d1425bc4fe3d863d871756a481f2d67271f38cb569ebdfe6ee950192",
+      "bytes": 9333
+    },
+    {
+      "path": "opencv/include/opencv2/core/fast_math.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "c76936afe422d0610324e71d6eeac1913cbcd3a6",
+      "sha256": "703cc34932078426d967349ef4d57243afc7ac34455ab5c83226fc49031e20d7",
+      "bytes": 9571
+    },
+    {
+      "path": "opencv/include/opencv2/core/hal/hal.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "68900ec4281028f445b44b603790181d9731f7b3",
+      "sha256": "aa8bafc04ef5979e151e819d652770619d94f9d0075212ff194c9cac4011f015",
+      "bytes": 19592
+    },
+    {
+      "path": "opencv/include/opencv2/core/hal/interface.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "4a97e659e50de57e6a6a960fcb88c70ef2e1fddd",
+      "sha256": "6673ae64d2846f47be2d4043c53a98e1f3e42890df892da0c48c78a410eb5dd6",
+      "bytes": 4430
+    },
+    {
+      "path": "opencv/include/opencv2/core/hal/intrin.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "34075e3830bacf098d9cda24c44bc4c6caa944c8",
+      "sha256": "bde17635cd272c871870858ff5617455125447235a3928cef8e53b568a27b8e2",
+      "bytes": 11747
+    },
+    {
+      "path": "opencv/include/opencv2/core/hal/intrin_cpp.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "93ca3978170448f06c5699b7746407da9c95e0ba",
+      "sha256": "13565ff540592400ee2f22a275ada2460dbc988b6c751a793099a5811790160e",
+      "bytes": 53482
+    },
+    {
+      "path": "opencv/include/opencv2/core/hal/intrin_neon.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "b000733a5f1a542bb057624a912a2224867a52d6",
+      "sha256": "2060bf112f6d7cc737b88673b76021b2fd9e7e9d0d7d476901ebab7907895f6f",
+      "bytes": 45047
+    },
+    {
+      "path": "opencv/include/opencv2/core/hal/intrin_sse.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "fc81dac35d22ed412af19e4b3ed12dda0ffaeccb",
+      "sha256": "a0f9151222fbac673416238058fc3e9aca546b4d19a43d69a9c565ab46a71c03",
+      "bytes": 68092
+    },
+    {
+      "path": "opencv/include/opencv2/core/ippasync.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "0ed8264e1483c46d141a1dce4de807b5821c913e",
+      "sha256": "5aa6644fdd54aa618b5d605b9905da6d402e1ed8974a03320513f73cdd67ecd7",
+      "bytes": 7471
+    },
+    {
+      "path": "opencv/include/opencv2/core/mat.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "39c197ea3adb0f870f0d274ba99bd69ba8deb81f",
+      "sha256": "7a08330e7080806e7c2b31476ce8ddba40b127c404b35850f8e106a06c2a4295",
+      "bytes": 149713
+    },
+    {
+      "path": "opencv/include/opencv2/core/mat.inl.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "4a32de165a03d9bf33eccfc708cddf2f33b1a8ca",
+      "sha256": "c8fc4ac9506f78ac3d22e16edd774e63dbbd24f74402dd0881dd308a2596a431",
+      "bytes": 92824
+    },
+    {
+      "path": "opencv/include/opencv2/core/matx.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "0d07c3f98b6acd37ee0fce28e56f9db818a597b4",
+      "sha256": "6986dfdf40498bc089fb1272fa75daf816ed0f8b94a004db2400d746305916c0",
+      "bytes": 44458
+    },
+    {
+      "path": "opencv/include/opencv2/core/neon_utils.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "573ba99ec3569e5dc13b637daf1493b7c1ad6afb",
+      "sha256": "ac4f537960e50684671ca6a4b95c1eb6db5ba05e8d9f42f66b930ac8702ae7f9",
+      "bytes": 4397
+    },
+    {
+      "path": "opencv/include/opencv2/core/ocl.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "1a9549df4cf6a3e21d6727b5fb151fed6783065a",
+      "sha256": "b55a6e4712cc8caad565e382f60f6f06599916adbb77d925eb90a300f4e1502a",
+      "bytes": 27505
+    },
+    {
+      "path": "opencv/include/opencv2/core/ocl_genbase.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "5408958bc97718bf2069e7183dea45a8aa4a15ef",
+      "sha256": "6ccc598684fa1064f97c586571357742d07319df2036c535088830b675f6ee6e",
+      "bytes": 2339
+    },
+    {
+      "path": "opencv/include/opencv2/core/opengl.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "8b63d6c91fefa58402e8799f1ebbbb4c9970cc7f",
+      "sha256": "f1efe1e9e06b728e55d2154e9b1337aeb97a550f779612856cb475ae2858e6a6",
+      "bytes": 23960
+    },
+    {
+      "path": "opencv/include/opencv2/core/operations.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "4a4ad9e182f963bab08d97a0812e9ac2e98f7e6a",
+      "sha256": "a93c09622d1d8ba11605f4aac525ae300494e2d8375909f5ac4b78e833c13112",
+      "bytes": 18553
+    },
+    {
+      "path": "opencv/include/opencv2/core/optim.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "7249e0fe75866c22daf603800916308cc5a3b16e",
+      "sha256": "06e7b2cf4773e40a4d53d5128f23c5d75cb53bc28a10b92edcb6e46881ceae65",
+      "bytes": 15848
+    },
+    {
+      "path": "opencv/include/opencv2/core/ovx.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "8bb7d54911722ba38212bc1e082aa9281d879af4",
+      "sha256": "e4b13bc11c14d59f640ac59963bd02670ca352d533160d539b6e790052051530",
+      "bytes": 731
+    },
+    {
+      "path": "opencv/include/opencv2/core/persistence.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "3f18d54a399abc06d003e31559c69ba544668d3d",
+      "sha256": "1316101bc8e87ce246d7d286a3a4f17f2fb6fb9eb11c6b78a6fab319a2f04869",
+      "bytes": 46962
+    },
+    {
+      "path": "opencv/include/opencv2/core/private.cuda.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "01a4ab3bf9d5d0dcfe07f588fef298032d19b3e3",
+      "sha256": "f735399cc79d96d0c975bea07ed05d88780817a06df17dc354a6ac396f507eac",
+      "bytes": 6329
+    },
+    {
+      "path": "opencv/include/opencv2/core/private.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "e428ecf8adc8c08267a76cd9952509b86d02025a",
+      "sha256": "063bc1ad6f8b205fcaf73a043a11ebb9d8a0741508fbd0e4b6eb3a738a474ce6",
+      "bytes": 21498
+    },
+    {
+      "path": "opencv/include/opencv2/core/ptr.inl.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "3c095a1f58b944e2b9fc77de4375772d6b2b16e9",
+      "sha256": "ef670da721feaa1457975648c8d460b465f5520c5c9c99ea271bcd38f689826e",
+      "bytes": 9608
+    },
+    {
+      "path": "opencv/include/opencv2/core/saturate.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "79a9a66a21fb65d1a4f18e57cb8c524d45b65ec6",
+      "sha256": "d716d859f12fa1314bc78de8b9c0b9fab6f0a58732117eb16c633de5964af5a2",
+      "bytes": 9335
+    },
+    {
+      "path": "opencv/include/opencv2/core/sse_utils.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "69efffe41d349720749cf4b776d9f5603d8b10b6",
+      "sha256": "27512cabb55314c765b156d15c2063f64025d48634d46ff1bdc7f1d10676fdae",
+      "bytes": 42188
+    },
+    {
+      "path": "opencv/include/opencv2/core/traits.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "f83b05f06d25b038835da990f7daf806bff994b5",
+      "sha256": "dec47724fcd41f95885de987e31d7e513680c5a1e18c1b44ff943e5fdf334b1a",
+      "bytes": 9976
+    },
+    {
+      "path": "opencv/include/opencv2/core/types.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "d5c64ca78762d0ca9c87fbdb9ec0a6af8ccf6dfd",
+      "sha256": "6a83114524221157ec125044583ec45bd63b45ee3c5032353e3f64effc64ee73",
+      "bytes": 64728
+    },
+    {
+      "path": "opencv/include/opencv2/core/types_c.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "f82a59e812a135a2dc9e20b1ed1c736d5a603b82",
+      "sha256": "b5921b3f98272e7dc924089c8e872327774b844396dd7a36b35c02c8606c0e39",
+      "bytes": 60465
+    },
+    {
+      "path": "opencv/include/opencv2/core/utility.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "e7a7c2d7891d14a27472c538769f429aff1f2fdb",
+      "sha256": "e206af58881addf982167880b85fe963d7959ced1e6ace9d2a911949449d5c9f",
+      "bytes": 36818
+    },
+    {
+      "path": "opencv/include/opencv2/core/va_intel.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "33258484de0da9730de877cb20fe0ea74202cdcb",
+      "sha256": "2d4567124e268f6cd1bafa91d7e920032d894701d4151f8b41d1bfe2252e396d",
+      "bytes": 2805
+    },
+    {
+      "path": "opencv/include/opencv2/core/version.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "b4c8f25e294697efceab91010c493a4ea88e0301",
+      "sha256": "64e3af95e74936300403f559531b36f17d792876b3595d3620e9a6185dc919c0",
+      "bytes": 3036
+    },
+    {
+      "path": "opencv/include/opencv2/core/wimage.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "b246c89d34d26f5efe03a69cfce245ce1b8f77a9",
+      "sha256": "6523e643718423232006f1858586052e1df4ad302cf16fc1763447059aa9f12c",
+      "bytes": 20188
+    },
+    {
+      "path": "opencv/include/opencv2/cvconfig.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "337ab2cffd823a724a67c594105a3b1b6e531b12",
+      "sha256": "6427cf18483f13b9eed3c30868f2edd52e3eadb3194e459e46e04001a76983c5",
+      "bytes": 4168
+    },
+    {
+      "path": "opencv/include/opencv2/imgcodecs.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "6359de6e517db8d9ecf546c772338d5d2e570812",
+      "sha256": "0df56df9f22964767201611311639bf26abbfb21d882f7aaeb98735e0e78be60",
+      "bytes": 15404
+    },
+    {
+      "path": "opencv/include/opencv2/imgcodecs/imgcodecs.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "a3cd232645465f4c8148d1fcd3d9fde6eddddffb",
+      "sha256": "2d8c47550206d0b6e0c9eeb8a367cb79adcb2176a8f408b6612d90252a40c708",
+      "bytes": 2371
+    },
+    {
+      "path": "opencv/include/opencv2/imgcodecs/imgcodecs_c.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "3130710e7b5305d3fe7ea1f92ee04f74f057c580",
+      "sha256": "361c1edb9da9ba96b9391bcb5efdb3da10b868fc0a527b961082e456de34e403",
+      "bytes": 5368
+    },
+    {
+      "path": "opencv/include/opencv2/imgcodecs/ios.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "fbd6371e58333c93836cddb78a0fcfe8d6293ef5",
+      "sha256": "08151c158219ab743c3143bad007c0ce90e8c932531a8c3c6533e9831c9b4cab",
+      "bytes": 2509
+    },
+    {
+      "path": "opencv/include/opencv2/imgproc.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "007a238d673e595ba8b1b6528fa02e7fdcb24bf3",
+      "sha256": "e170952bae5295b5ea4be554e032cf7b87b186b7e3d389b00aadb6d037da0f0f",
+      "bytes": 222658
+    },
+    {
+      "path": "opencv/include/opencv2/imgproc/detail/distortion_model.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "a9c3ddec8a7febbff1adbf78a9e2d4d403819bfb",
+      "sha256": "bfc82fe932d08193da998a1e5e33f2f856015141e68bcf263f47ea160888de7e",
+      "bytes": 5407
+    },
+    {
+      "path": "opencv/include/opencv2/imgproc/hal/hal.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "fc6b9d8d0a586b47ad1e33884482f4eccfe9aaf2",
+      "sha256": "b6f72981c7f2fd989a139c6dabee3d41c6921b82541f55f974e2f980c4fe0c17",
+      "bytes": 9486
+    },
+    {
+      "path": "opencv/include/opencv2/imgproc/hal/interface.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "9d2a3e5d5a6ae7cb6e022b03de6f7f51a21a25b5",
+      "sha256": "1ff093b7e7d4d2e4b6c65f26d97ac8e7673709a5f9bb937aac85d67aca6ea3c5",
+      "bytes": 481
+    },
+    {
+      "path": "opencv/include/opencv2/imgproc/imgproc.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "4175bd0bc01e0189abc4c698053c00e28277ef33",
+      "sha256": "f519aaf5d2676014d46f0f29719baaa98c14c84bcf2311c10325e210a4103e70",
+      "bytes": 2370
+    },
+    {
+      "path": "opencv/include/opencv2/imgproc/imgproc_c.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "d11db4b258f9735a7e99b319b30a1cfb6f050283",
+      "sha256": "fbfc6ff58f1807c8f0a147aa3b0d4d7cfebd9157601f552f45acdb7e86003fd8",
+      "bytes": 52547
+    },
+    {
+      "path": "opencv/include/opencv2/imgproc/types_c.h",
+      "git_mode": "100644",
+      "git_blob_sha1": "eacba02f96f89ea13d77472fee06b45d15426d34",
+      "sha256": "16d306951f261b31384ebd43db0497d394b4076ca7ca6274e3368f81d898619b",
+      "bytes": 17521
+    },
+    {
+      "path": "opencv/include/opencv2/opencv.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "532d7a32d69ca1e335c9eea8920dde413a785fb3",
+      "sha256": "1fe95ec3fe65d5da4328f6256bad5bce11969f631e8809df923f87b84117ff38",
+      "bytes": 4446
+    },
+    {
+      "path": "opencv/include/opencv2/opencv_modules.hpp",
+      "git_mode": "100644",
+      "git_blob_sha1": "4113bfd8669052d5e065637f96b01ae069afc382",
+      "sha256": "20ccbecec7bf05445ff110fc7ea0db6fc70b5b39d28a004ae9616e2ba69b0233",
+      "bytes": 427
+    },
+    {
+      "path": "opencv/lib/libopencv_core.so",
+      "git_mode": "120000",
+      "git_blob_sha1": "86fcf8b7a313b099440ee509d30553a983be4ad6",
+      "sha256": "8ca23aaa7e6e22d1713888a765a03c0090d96d7e6f83e413e3959f982c283eb8",
+      "bytes": 21
+    },
+    {
+      "path": "opencv/lib/libopencv_core.so.3.2",
+      "git_mode": "120000",
+      "git_blob_sha1": "945b2f11bf164ac719daa3b9ed2d75af66851f06",
+      "sha256": "75b2698d5ace14754d3d625beec5760f16eba8daa93a28267fe6dbc0776ccb10",
+      "bytes": 23
+    },
+    {
+      "path": "opencv/lib/libopencv_core.so.3.2.0",
+      "git_mode": "100644",
+      "git_blob_sha1": "10906a2265658dec5274de5752f164e316c27813",
+      "sha256": "28617e26ecfea27b6197a3d4b9b0865f99853f0d7680221be8d548237f674988",
+      "bytes": 2173272
+    },
+    {
+      "path": "opencv/lib/libopencv_imgcodecs.so",
+      "git_mode": "120000",
+      "git_blob_sha1": "ab8cdf658133c4ee7292a9ea96253b1826dcfa83",
+      "sha256": "9ccbe33b8d479c1a4d4077528732babf3c9aba095fc1ff8f55725b0d98286919",
+      "bytes": 26
+    },
+    {
+      "path": "opencv/lib/libopencv_imgcodecs.so.3.2",
+      "git_mode": "120000",
+      "git_blob_sha1": "88eeedd4845d780199d09b7d2240d7e281d4ffb9",
+      "sha256": "16e98f60309be79ea96d360b37358d59c6d78a093bcc727250f94243ca57b3a4",
+      "bytes": 28
+    },
+    {
+      "path": "opencv/lib/libopencv_imgcodecs.so.3.2.0",
+      "git_mode": "100644",
+      "git_blob_sha1": "34ce1158cbfa77a198d9f8aa3b4cceb43cb9f204",
+      "sha256": "ce3c92af549451e4e69ad49ba317ddf4d4ad11b39bf10677e578c1cd8cf2f2c6",
+      "bytes": 2772792
+    },
+    {
+      "path": "opencv/lib/libopencv_imgproc.so",
+      "git_mode": "120000",
+      "git_blob_sha1": "895d1ea36fd87b6d8123056116c6fb6092598573",
+      "sha256": "ccca793023ee59a050109fda1b166906a202816e23baff75effce86c7eff0424",
+      "bytes": 24
+    },
+    {
+      "path": "opencv/lib/libopencv_imgproc.so.3.2",
+      "git_mode": "120000",
+      "git_blob_sha1": "6637b726b23af15daf04c186968b00015df1da79",
+      "sha256": "9f598754b4b2780e10c75aa3b3143b06126c8282fa4e9ed639bf449c079dccf6",
+      "bytes": 26
+    },
+    {
+      "path": "opencv/lib/libopencv_imgproc.so.3.2.0",
+      "git_mode": "100644",
+      "git_blob_sha1": "ccd6ccc84760cdff9c778640d49e48f5e8e3479e",
+      "sha256": "01aec05f762cd36943b1c24a3228b3ba06a28c3f87439f3537d43209bbd8db1a",
+      "bytes": 2230456
+    },
+    {
+      "path": "opencv/lib/pkgconfig/opencv.pc",
+      "git_mode": "100644",
+      "git_blob_sha1": "84ba041bf54d98fc300483cca2197f564cb9b7ea",
+      "sha256": "48aeed4c566b2d1dc6a1160bd1db7b0a033afdb7efe5e4c99f27dc89da94eea9",
+      "bytes": 463
+    },
+    {
+      "path": "opencv/share/OpenCV/OpenCVConfig-version.cmake",
+      "git_mode": "100644",
+      "git_blob_sha1": "a4edbe93614db8933e9033ce1e9d3daf16ff2e57",
+      "sha256": "449bd10c658fd84f6c375ae40e0349420fe2c1b55983cb16841ff4005d680c13",
+      "bytes": 418
+    },
+    {
+      "path": "opencv/share/OpenCV/OpenCVConfig.cmake",
+      "git_mode": "100644",
+      "git_blob_sha1": "f86e3b544a5cb12293f0757f0012ad78702fd0fd",
+      "sha256": "d8dbcc55297ea1c292cfd83da2d07e0017dc5b22a250d98645633df82dd516cb",
+      "bytes": 10274
+    },
+    {
+      "path": "opencv/share/OpenCV/OpenCVModules-release.cmake",
+      "git_mode": "100644",
+      "git_blob_sha1": "17b98daf1e1f94f38dbb69a7ba37c68be9403cf5",
+      "sha256": "93a517004d102769c1decedde8415f1e88d335489d17ddb20da007e01927e094",
+      "bytes": 2053
+    },
+    {
+      "path": "opencv/share/OpenCV/OpenCVModules.cmake",
+      "git_mode": "100644",
+      "git_blob_sha1": "c8afd70c765bb683865e7a70a1309c1f545b3be5",
+      "sha256": "52fbea4320d94f9d7d5f752739faf649f7dc53c1b3a862aa4a5d2f4ae4f6f89a",
+      "bytes": 3280
+    },
+    {
+      "path": "opencv/share/OpenCV/haarcascades/haarcascade_eye.xml",
+      "git_mode": "100644",
+      "git_blob_sha1": "b21e3b93d74b5130b5a1323be9fc46017ab0e8c7",
+      "sha256": "71cc64fc305a355dc60067880f6fbbd43dd155bd63ee3844661a1bda34b2fd8c",
+      "bytes": 341406
+    },
+    {
+      "path": "opencv/share/OpenCV/haarcascades/haarcascade_eye_tree_eyeglasses.xml",
+      "git_mode": "100644",
+      "git_blob_sha1": "6813d243c77e5c1819a680a60595ae4b4b635272",
+      "sha256": "e32f9c67935c33e9d1331eb14fa58554ff17835c03742663bcb97a892e936a57",
+      "bytes": 601661
+    },
+    {
+      "path": "opencv/share/OpenCV/haarcascades/haarcascade_frontalcatface.xml",
+      "git_mode": "100644",
+      "git_blob_sha1": "67893dcc0781687630966fca0aff149ec47d87c9",
+      "sha256": "0cfef06018b6c38231084cf589def1ef1d5f64b457f87aadf7414de84f0a6f3b",
+      "bytes": 411536
+    },
+    {
+      "path": "opencv/share/OpenCV/haarcascades/haarcascade_frontalcatface_extended.xml",
+      "git_mode": "100644",
+      "git_blob_sha1": "ccee995f736c9a183b02f691d7c96ea18a94a78a",
+      "sha256": "f88028769f22a60db58b4197bbf62e513871ea552fcc13467c5627c78d6f8583",
+      "bytes": 383066
+    },
+    {
+      "path": "opencv/share/OpenCV/haarcascades/haarcascade_frontalface_alt.xml",
+      "git_mode": "100644",
+      "git_blob_sha1": "ade4b2121a68e6967cc558f4393dc8d828cee60e",
+      "sha256": "6281df13459cc218ff047d02b2ae3859b12ff14a93ffe8952f7b33fad7b9697b",
+      "bytes": 676709
+    },
+    {
+      "path": "opencv/share/OpenCV/haarcascades/haarcascade_frontalface_alt2.xml",
+      "git_mode": "100644",
+      "git_blob_sha1": "b49cf5df3b0c561c9b3887d5e63a93b813847e18",
+      "sha256": "7b0c967d9abbdfbde025eb9c786947d151b6426040d07a8f9562ed8fd90724b4",
+      "bytes": 540616
+    },
+    {
+      "path": "opencv/share/OpenCV/haarcascades/haarcascade_frontalface_alt_tree.xml",
+      "git_mode": "100644",
+      "git_blob_sha1": "e0420a274333613f57ef8c2661b26780afdde6de",
+      "sha256": "0e5ee47ecc13269d54dd7a55f8b53752167c52587720877732388fb078a0480a",
+      "bytes": 2689040
+    },
+    {
+      "path": "opencv/share/OpenCV/haarcascades/haarcascade_frontalface_default.xml",
+      "git_mode": "100644",
+      "git_blob_sha1": "cbd1aa89e927d8d54b49fe666bf17244c3c46a7b",
+      "sha256": "0f7d4527844eb514d4a4948e822da90fbb16a34a0bbbbc6adc6498747a5aafb0",
+      "bytes": 930127
+    },
+    {
+      "path": "opencv/share/OpenCV/haarcascades/haarcascade_fullbody.xml",
+      "git_mode": "100644",
+      "git_blob_sha1": "831f4708e1be1256d374fb1483918b4ac3544496",
+      "sha256": "bc32cb3410c813c2add79df0bd9b1aa9be818f1ee667dcba747ed34770542fd8",
+      "bytes": 476825
+    },
+    {
+      "path": "opencv/share/OpenCV/haarcascades/haarcascade_lefteye_2splits.xml",
+      "git_mode": "100644",
+      "git_blob_sha1": "9a9ef58fb7438c324c373442189a9bc1cadb947b",
+      "sha256": "74c323c78c81475fc9158facbfb866bb0cca06be41f571df47d4ac8d01f9ce4c",
+      "bytes": 195369
+    },
+    {
+      "path": "opencv/share/OpenCV/haarcascades/haarcascade_licence_plate_rus_16stages.xml",
+      "git_mode": "100644",
+      "git_blob_sha1": "576c9e8202ab8bcef89a406921b96226a522e888",
+      "sha256": "4d1c44bf7a1bc4e204fa25b046ed0acffd7f713cc13fe2958b6977125c60ddea",
+      "bytes": 47775
+    },
+    {
+      "path": "opencv/share/OpenCV/haarcascades/haarcascade_lowerbody.xml",
+      "git_mode": "100644",
+      "git_blob_sha1": "db6d8d89ff45c4e36c40887dacb3e57e2082cc33",
+      "sha256": "86cad7d70d72a79723adddc4221149979102d366ce9d948b23618afc79f18145",
+      "bytes": 395320
+    },
+    {
+      "path": "opencv/share/OpenCV/haarcascades/haarcascade_profileface.xml",
+      "git_mode": "100644",
+      "git_blob_sha1": "486d8e3d83075578c446be96b75a2414efe75ecb",
+      "sha256": "b39a4a3be45539db146a7fc1d3e761a292c196eb88421185e6a615b3055e612d",
+      "bytes": 828514
+    },
+    {
+      "path": "opencv/share/OpenCV/haarcascades/haarcascade_righteye_2splits.xml",
+      "git_mode": "100644",
+      "git_blob_sha1": "db4571cde604f8089dc563a5d5652b79e246483d",
+      "sha256": "4cf0d72bea7307e9af7eb99d4acbe15d7101a67c22fcdcfbeefd692ad37cf776",
+      "bytes": 196170
+    },
+    {
+      "path": "opencv/share/OpenCV/haarcascades/haarcascade_russian_plate_number.xml",
+      "git_mode": "100644",
+      "git_blob_sha1": "39f5fcdd8b0de656af7d21ca20dc9cefa3906af1",
+      "sha256": "814cb5954682af570e58361f9e5f8b5b513a4112776bb9ecacef9f0e4ca6c2d7",
+      "bytes": 75482
+    },
+    {
+      "path": "opencv/share/OpenCV/haarcascades/haarcascade_smile.xml",
+      "git_mode": "100644",
+      "git_blob_sha1": "569db9910e98fa9f281cb36bf4b0b9de288e905a",
+      "sha256": "3a86fa8d6a71a3217be19c9a27bd48e9b2c17b17d9964ec8a80107eddceb332d",
+      "bytes": 188650
+    },
+    {
+      "path": "opencv/share/OpenCV/haarcascades/haarcascade_upperbody.xml",
+      "git_mode": "100644",
+      "git_blob_sha1": "6070a7471e6f8deb3445c30420bac17aaf219dfa",
+      "sha256": "4cfe4e707e3640766e090e733c34bc6e093979861f60b1bc7895d5ca7f4af462",
+      "bytes": 785817
+    },
+    {
+      "path": "opencv/share/OpenCV/lbpcascades/lbpcascade_frontalcatface.xml",
+      "git_mode": "100644",
+      "git_blob_sha1": "3b4b1bf426e9b757b2f28ff8d53cf06987827f2e",
+      "sha256": "c81e9eee12aac992c979bd7f6e0ef389f091f1477343e053628341c29ddd901a",
+      "bytes": 138854
+    },
+    {
+      "path": "opencv/share/OpenCV/lbpcascades/lbpcascade_frontalface.xml",
+      "git_mode": "100644",
+      "git_blob_sha1": "59850cb9c06de9941f4c1ecbf2c054e476c9b5c7",
+      "sha256": "6f5f20091b0d20311c929bcd8c927074e50bd0ac6424321016c679f43cf5ebcf",
+      "bytes": 51856
+    },
+    {
+      "path": "opencv/share/OpenCV/lbpcascades/lbpcascade_profileface.xml",
+      "git_mode": "100644",
+      "git_blob_sha1": "e7e97d7bd9599295fc6e910bdf36b01f150e49e5",
+      "sha256": "076359afc4ede57e4507f6a6bb5e5c0cbaabaaa41ef514b5f98d01c1bd1d2fff",
+      "bytes": 47015
+    },
+    {
+      "path": "opencv/share/OpenCV/lbpcascades/lbpcascade_silverware.xml",
+      "git_mode": "100644",
+      "git_blob_sha1": "20ce15622cec41420eb54356689cacab69d69c52",
+      "sha256": "ed9b294b8d7cce1c7114e99c15e1496908ab7e8f5f1f4141f393a70e31998fd9",
+      "bytes": 47027
+    },
+    {
+      "path": "regression_models.sh",
+      "git_mode": "100755",
+      "git_blob_sha1": "6cb0380251ca18b4990d7b77419141977cfab2d1",
+      "sha256": "832b68b9ff092d64ab475568ac0ad4f128fb15af5e2d1f4f823ab1eec6dd388b",
+      "bytes": 1797
+    },
+    {
+      "path": "regression_models_e2e.sh",
+      "git_mode": "100755",
+      "git_blob_sha1": "919081c8769d8a4072582b714e07103da61b6c7c",
+      "sha256": "7c2a6105c08ac17c6132f4f47f9a91c128ae8ff0c4881db2b84b5970df09cb14",
+      "bytes": 1832
+    },
+    {
+      "path": "regression_samples.sh",
+      "git_mode": "100755",
+      "git_blob_sha1": "e8eaa37e23c7577ece398822164f0b68b286753f",
+      "sha256": "83b51700bb701bea969ad37f36fc63be36b70e646b560fe70c00a4bb593a8f97",
+      "bytes": 1326
+    },
+    {
+      "path": "samples/bin/cvi_sample_classifier",
+      "git_mode": "100755",
+      "git_blob_sha1": "50cf273806ea6d67b5b65ea0d0b31e1994e3c9ca",
+      "sha256": "1db29ede9bcd79d9c4d6e6cbfb9d0ea2a722eda72944fca7842943925600e042",
+      "bytes": 25992
+    },
+    {
+      "path": "samples/bin/cvi_sample_classifier_bf16",
+      "git_mode": "100755",
+      "git_blob_sha1": "7c901ce47b93fbe73da28f1c7f27cad5e245007c",
+      "sha256": "2370bc302e75dfdc21f6f0158ab180ed4f18cb8b2f9111f3bd39fdfb4c791bb3",
+      "bytes": 21408
+    },
+    {
+      "path": "samples/bin/cvi_sample_classifier_fused_preprocess",
+      "git_mode": "100755",
+      "git_blob_sha1": "8e7717161c032f173337d922d374a03c13c1edff",
+      "sha256": "f1ec84c0b28f3dc7dc31229c43f0573ffc9f05145641ab9cc711b662d7478891",
+      "bytes": 25760
+    },
+    {
+      "path": "samples/bin/cvi_sample_classifier_multi_batch",
+      "git_mode": "100755",
+      "git_blob_sha1": "42bd6ebe7fa071a33e1bd1c667fc173ddc63348d",
+      "sha256": "0ae5c7b9c7e7da0177217a55e2853df9cb1044e7d12ef4d2b472900f67c15501",
+      "bytes": 26288
+    },
+    {
+      "path": "samples/bin/cvi_sample_model_info",
+      "git_mode": "100755",
+      "git_blob_sha1": "111ec557783c5c51a7f68741b23811fb9bec101d",
+      "sha256": "984656244dc6bdcce06095cfb1b94960cfc174b4f925d2f2137e55d18c45e67a",
+      "bytes": 10216
+    },
+    {
+      "path": "samples/bin/cvi_sample_model_runner",
+      "git_mode": "100755",
+      "git_blob_sha1": "835adba4730d9fe3ec553611c7bb165642f772f8",
+      "sha256": "6e118df7e3e66ee1767996d6e7110f87e9257f53705c4bc5f93bc927afe172db",
+      "bytes": 94536
+    },
+    {
+      "path": "samples/cvimath/toolchain-aarch64-linux.cmake",
+      "git_mode": "100644",
+      "git_blob_sha1": "f02735d44f2442410718c7879d7f5deedde2edec",
+      "sha256": "d9eff1ada0ecf92aa675db6a79b95472bd7d865840c699c6f26f99e7c5222f67",
+      "bytes": 2281
+    },
+    {
+      "path": "samples/data/cat.jpg",
+      "git_mode": "100644",
+      "git_blob_sha1": "b4efc6c98b7e7bed698b10f4b7f06031267d52dd",
+      "sha256": "59b67bce343d435cb8f79b6abefc6eecc79924abcda6e7c7e39f8173bb932bc1",
+      "bytes": 140391
+    },
+    {
+      "path": "samples/data/synset_words.txt",
+      "git_mode": "100644",
+      "git_blob_sha1": "a9e8c7f50d144ef6034d5231709dd3545b10b69c",
+      "sha256": "acf75ef0abe89694b19056e0796401068b459c457baa30335f240c7692857355",
+      "bytes": 31675
+    },
+    {
+      "path": "samples/run_classifier.sh",
+      "git_mode": "100755",
+      "git_blob_sha1": "f3db74c724e957421df5d04ba6b541bf47f8ad40",
+      "sha256": "d1616cef1a6e4993552ada37fce45d951224bb5ac81315f1be90ba244360ba86",
+      "bytes": 503
+    },
+    {
+      "path": "samples/run_classifier_bf16.sh",
+      "git_mode": "100755",
+      "git_blob_sha1": "b3f86a72aec69fca8b849f2e2ef31d4e52b8f9f7",
+      "sha256": "3f4fa4f17944c20f7d36867f1bb12455eed93583e6d82abf13040815a019e4cc",
+      "bytes": 533
+    },
+    {
+      "path": "samples/run_classifier_fused_preprocess.sh",
+      "git_mode": "100755",
+      "git_blob_sha1": "8ec3f895b3f07cdc2304efcd065c38cbc287c344",
+      "sha256": "27670ffbe595ab254c09cf526c901d505502f141bb767a683a6d534766d7c641",
+      "bytes": 604
+    },
+    {
+      "path": "samples/run_classifier_multi_batch.sh",
+      "git_mode": "100755",
+      "git_blob_sha1": "3f363cff08b9792f006017746dacfab7a513f32c",
+      "sha256": "d8246dac25e36fdb8cdda8f0ec3fe0a6612c18eddf34c5f4ca8f8cb9affa0b3c",
+      "bytes": 563
+    },
+    {
+      "path": "samples/samples_extra/bin/cvi_sample_alphapose_fused_preprocess",
+      "git_mode": "100755",
+      "git_blob_sha1": "14be5af7753b929ae11783b341ef06f653a02208",
+      "sha256": "35ecb5c67f6af34cf7999b4bce10bbba8fede06768a265c1171bb731fb8ed852",
+      "bytes": 44968
+    },
+    {
+      "path": "samples/samples_extra/bin/cvi_sample_detector_ppyoloem_fused_preprocess",
+      "git_mode": "100755",
+      "git_blob_sha1": "66220fb5e8abddf15b21c24a6130346c3216ca5f",
+      "sha256": "66f50140f4323fd17a1fb6e9c8191e6c0c4b659473d79e927f76d3af5a9dc466",
+      "bytes": 29816
+    },
+    {
+      "path": "samples/samples_extra/bin/cvi_sample_detector_yolo_v3_fused_preprocess",
+      "git_mode": "100755",
+      "git_blob_sha1": "7bb732667532d69ec8b47484341ce9e1073afca5",
+      "sha256": "d03887b6b13e9330580f66a52bbe64284f009d4dab43f5b0433c95155104ca03",
+      "bytes": 24808
+    },
+    {
+      "path": "samples/samples_extra/bin/cvi_sample_detector_yolo_v5_fused_preprocess",
+      "git_mode": "100755",
+      "git_blob_sha1": "4c00019085326f8d3fdfd06a73870c320ef84580",
+      "sha256": "a76452764624769afdfca2933e83f0d87a1126484d576c5805f29a7953614d0b",
+      "bytes": 29632
+    },
+    {
+      "path": "samples/samples_extra/bin/cvi_sample_detector_yolov5-face_fused_preprocess",
+      "git_mode": "100755",
+      "git_blob_sha1": "acf69ddf6f723d9b083a22bba76b4fe3a892d6ac",
+      "sha256": "e081cd3e3a7ff53586114544849bf98e5c2b61c18cce282ca99898fb479db127",
+      "bytes": 29600
+    },
+    {
+      "path": "samples/samples_extra/bin/cvi_sample_detector_yolov8n_fused_preprocess",
+      "git_mode": "100755",
+      "git_blob_sha1": "487ebe1698c9ecc3d9715a255334772696348333",
+      "sha256": "e823762ba4a2e4e1d1a7a11eac5f40c420564e75217d8d02bc985c102179fcfa",
+      "bytes": 29816
+    },
+    {
+      "path": "samples/samples_extra/bin/cvi_sample_detector_yolox_s",
+      "git_mode": "100755",
+      "git_blob_sha1": "e4b0562b65f79fb47d82084cdbabd1d4be8528c3",
+      "sha256": "7fa2b4b9a0d67c1a177a55803433f9d5099f15ef8a93053cf91500dc46d3f1a5",
+      "bytes": 29896
+    },
+    {
+      "path": "samples/samples_extra/bin/cvi_sample_fd_fr_fused_preprocess",
+      "git_mode": "100755",
+      "git_blob_sha1": "a9b2ea364f2fb78440a89891389ed4b7fe2ffbbe",
+      "sha256": "1b92210bb7da91b7c50763e8a631bdfa6edd2c96c652f65de3cb91931c8639d7",
+      "bytes": 48832
+    },
+    {
+      "path": "samples/samples_extra/data/cat.jpg",
+      "git_mode": "100644",
+      "git_blob_sha1": "b4efc6c98b7e7bed698b10f4b7f06031267d52dd",
+      "sha256": "59b67bce343d435cb8f79b6abefc6eecc79924abcda6e7c7e39f8173bb932bc1",
+      "bytes": 140391
+    },
+    {
+      "path": "samples/samples_extra/data/dog.jpg",
+      "git_mode": "100644",
+      "git_blob_sha1": "77b0381222eaed50867643f4166092c781e56d5b",
+      "sha256": "5a9522051c3cec2bbd2f6323fccba32e8fbf3ddcc2b3e2fd46b04c720bc6f866",
+      "bytes": 163759
+    },
+    {
+      "path": "samples/samples_extra/data/obama1.jpg",
+      "git_mode": "100644",
+      "git_blob_sha1": "bd419927c169937798cbd55ca735f01c7d7d1bcc",
+      "sha256": "3d9750e1b302404208d16cc52797c0ff7d3eab56f419ad220891bd00de01a7a3",
+      "bytes": 34628
+    },
+    {
+      "path": "samples/samples_extra/data/obama2.jpg",
+      "git_mode": "100644",
+      "git_blob_sha1": "c2342eb61daa7ca69ef0595107374ec65cddee52",
+      "sha256": "a4a0d085006be481cfa698b03e1fc8ca40d0c08d034d8e311c6221f3ab9eeb88",
+      "bytes": 21276
+    },
+    {
+      "path": "samples/samples_extra/data/obama3.jpg",
+      "git_mode": "100644",
+      "git_blob_sha1": "fbf0f1082a6adc3e35d87c2a78124cb5c9d0bba2",
+      "sha256": "bbda43748e4f5d5dde467d61644112d114bdb0b11c050f5ba046c92db038f60a",
+      "bytes": 33288
+    },
+    {
+      "path": "samples/samples_extra/data/pose_demo_2.jpg",
+      "git_mode": "100644",
+      "git_blob_sha1": "69cad75ba2fb38a8d5b17f5ab5855abbb72f86ca",
+      "sha256": "91df35e816a5eae42e4dfe2f1f812c298e0200d734208494dabebf3d8e03f2b4",
+      "bytes": 152021
+    },
+    {
+      "path": "samples/samples_extra/data/synset_words.txt",
+      "git_mode": "100644",
+      "git_blob_sha1": "a9e8c7f50d144ef6034d5231709dd3545b10b69c",
+      "sha256": "acf75ef0abe89694b19056e0796401068b459c457baa30335f240c7692857355",
+      "bytes": 31675
+    },
+    {
+      "path": "samples/samples_extra/data/trump1.jpg",
+      "git_mode": "100644",
+      "git_blob_sha1": "592ff2de6283610f4b61dfe0cba5501ac1b56c70",
+      "sha256": "2faade2777073d93f2ce29778418c2bad517b11f7383d8f581bb7c038d7e80b4",
+      "bytes": 19613
+    },
+    {
+      "path": "samples/samples_extra/data/trump2.jpg",
+      "git_mode": "100644",
+      "git_blob_sha1": "20e517a76b4584546ec42aec8291bc10beec0c2d",
+      "sha256": "8efedbe3105748e6cecb73193acdbc4819257308b5508f748592a6c33be0f123",
+      "bytes": 22035
+    },
+    {
+      "path": "samples/samples_extra/data/trump3.jpg",
+      "git_mode": "100644",
+      "git_blob_sha1": "49642c5846ade5ddbe9a841ca0cc12699694c2c0",
+      "sha256": "c0dc781854f15b3935e77fa99d0d576356538386fb4824ab4469289a1679c305",
+      "bytes": 19869
+    },
+    {
+      "path": "samples/samples_extra/run_alphapose_fused_preprocess.sh",
+      "git_mode": "100755",
+      "git_blob_sha1": "be1e5dee1c2e140b21b060c22f7e0df3d7c56c3b",
+      "sha256": "c11ec51841faa7587d1420827128ab2f6c44eba982431e6ce074ccec02ada770",
+      "bytes": 833
+    },
+    {
+      "path": "samples/samples_extra/run_detector_ppyoloem_fused_preprocess.sh",
+      "git_mode": "100755",
+      "git_blob_sha1": "d4e03a490410b466528515fb7db12586d7fec3d5",
+      "sha256": "5de8af5ae94512774bd169647175b7133168b1923957d88de01b74fbd5b833bb",
+      "bytes": 573
+    },
+    {
+      "path": "samples/samples_extra/run_detector_yolov3_fused_preprocess.sh",
+      "git_mode": "100755",
+      "git_blob_sha1": "0fbb5889a50370d7773353444c5809d77752e353",
+      "sha256": "19049a6e92c634980cd0de5b9b886b01cbba0072bbbbc9f7e471b241a6f31c2c",
+      "bytes": 657
+    },
+    {
+      "path": "samples/samples_extra/run_detector_yolov5_fused_preprocess.sh",
+      "git_mode": "100755",
+      "git_blob_sha1": "703f91809fea7ca93517c85b3b51f5baad88c164",
+      "sha256": "f02bab42580eda30de413a7df244060f6fa4da5ba51b13752d99a142ebcf831c",
+      "bytes": 600
+    },
+    {
+      "path": "samples/samples_extra/run_detector_yolox_s.sh",
+      "git_mode": "100755",
+      "git_blob_sha1": "94257a68d0c66a03e8a752309be10bb53bc0a513",
+      "sha256": "8b0b9d4214a71f83cb07109e3c5cb00e2dda5ccdb4f28f8c24e29c39fc3cfe67",
+      "bytes": 496
+    },
+    {
+      "path": "samples/samples_extra/run_insightface_fused_preprocess.sh",
+      "git_mode": "100755",
+      "git_blob_sha1": "a1a038588f7bc954e26e3b93f66c2dcd08698b54",
+      "sha256": "9ba18c555763d89327f90b7e44e3395fc41f982f4dc9427ef7e9a4a0f1704a80",
+      "bytes": 2407
+    },
+    {
+      "path": "share/man/man3/zlib.3",
+      "git_mode": "100644",
+      "git_blob_sha1": "bda4eb0737090cdd305057540892cb6a212d9dc9",
+      "sha256": "5abef003e545566e5599e5ab2e7528e978be59d54546b19d763d062f7a69bac7",
+      "bytes": 4477
+    },
+    {
+      "path": "share/pkgconfig/zlib.pc",
+      "git_mode": "100644",
+      "git_blob_sha1": "929fdef4356d25561e2343cc01407da55c9c9a26",
+      "sha256": "96edb1103328e10ba921b89371f7f8d86c68aca6754541146a5a21854a22d10d",
+      "bytes": 477
+    }
+  ]
+}

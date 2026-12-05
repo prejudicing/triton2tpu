@@ -1,7 +1,9 @@
 #include "triton2tpu/Compiler/ModelCompiler.h"
 #include "triton2tpu/Conversion/Passes.h"
+#include "triton2tpu/Conversion/TensorToTop.h"
 #include "triton2tpu/IR/Dialects.h"
 #include "mlir/Dialect/Arith/IR/Arith.h"
+#include "mlir/Dialect/Math/IR/Math.h"
 #include "mlir/Dialect/Func/IR/FuncOps.h"
 #include "mlir/Dialect/SCF/IR/SCF.h"
 #include "mlir/Dialect/Tensor/IR/Tensor.h"
@@ -18,9 +20,9 @@ int main(int argc,char **argv) {
   llvm::cl::list<std::string> outputs("outputs",llvm::cl::CommaSeparated);
   llvm::cl::ParseCommandLineOptions(argc,argv,"Triton2TPU native model compiler\n");
   mlir::DialectRegistry registry;registry.insert<triton2tpu::ttir::TTIRDialect,triton2tpu::top::TopDialect,
-      mlir::arith::ArithDialect,mlir::func::FuncDialect,mlir::scf::SCFDialect,mlir::tensor::TensorDialect>();
+      mlir::arith::ArithDialect,mlir::math::MathDialect,mlir::func::FuncDialect,mlir::scf::SCFDialect,mlir::tensor::TensorDialect>();
   mlir::MLIRContext context(registry);context.disableMultithreading();context.loadAllAvailableDialects();
-  triton2tpu::registerConversionPasses();triton2tpu::registerConvConversionPass();triton2tpu::registerHeadConversionPasses();
+  triton2tpu::registerConversionPasses();triton2tpu::registerTensorConversionPass();triton2tpu::registerStructuredConversionPasses();triton2tpu::registerMatMulConversionPass();triton2tpu::registerConvConversionPass();triton2tpu::registerHeadConversionPasses();
   triton2tpu::ModelCompileOptions options;options.source=source;options.graph=graph;options.dumpDirectory=dump;options.finite=finite;
   options.outputs.assign(outputs.begin(),outputs.end());llvm::json::Object report;
   auto result=triton2tpu::compileModel(context,options,report);if(mlir::failed(result))return 1;

@@ -16,14 +16,14 @@ def run(text, n=1025, grid=5, block=256, disjoint=True, finite=True,logical_shap
     return subprocess.run([tool, flag, '--mlir-print-debuginfo'], input=text, text=True, capture_output=True)
 
 
-def accept(name, text, expected=('Add',), **kwargs):
+def accept(name, text, expected=('Add',), uses_y=True, **kwargs):
     global count
     p = run(text, **kwargs)
     assert p.returncode == 0, (name, p.stderr)
     assert re.findall(r'"top\.(Add|Sub|Mul|Relu)"', p.stdout) == list(expected), (name, p.stdout)
     assert 'tt.' not in p.stdout
     assert 'loc("X")' in p.stdout
-    if expected != ('Relu',):
+    if uses_y and expected != ('Relu',):
         assert 'loc("Y")' in p.stdout
     # Output is registered Top IR, and must round-trip through the tool.
     again = subprocess.run([tool], input=p.stdout, text=True, capture_output=True)
@@ -52,7 +52,8 @@ reject('wrong output address', tail.replace('tt.addptr %0, %idx_4', 'tt.addptr %
 reject('wrong bound', tail.replace('dense<1025>', 'dense<1024>'), 'requires exact mask')
 reject('wrong predicate', tail.replace('arith.cmpi slt', 'arith.cmpi sle'), 'requires exact mask')
 reject('output alias', tail.replace('tt.splat %Z', 'tt.splat %X'), 'store must write')
-reject('duplicate input', tail.replace('arith.addf %x_7, %y_9', 'arith.addf %x_7, %x_7'), 'two distinct input loads')
+repeated = accept('same input used twice', tail.replace('arith.addf %x_7, %y_9', 'arith.addf %x_7, %x_7'), uses_y=False)
+assert '"top.Add"(%0, %0)' in repeated, repeated
 reject('unsupported division', tail.replace('arith.addf', 'arith.divf'), 'unsupported operation')
 reject('wrong axis', tail.replace('tt.get_program_id x', 'tt.get_program_id y'), 'program_id(0)')
 reject('launch misses tail', tail, 'grid=ceil', grid=4)
@@ -66,7 +67,9 @@ accept('custom assembly roundtrip', roundtrip.stdout)
 logical=accept('NCHW logical shape',tail,logical_shape=[1,5,5,41])
 assert 'tensor<1x5x5x41xf32>' in logical
 reject('logical shape count',tail,'logical-shape element count',logical_shape=[1,1,1,1024])
-reject('logical shape rank',tail,'logical-shape must be rank4',logical_shape=[1,1025])
+accept('rank1 logical shape',tail,logical_shape=[1025])
+accept('rank2 logical shape',tail,logical_shape=[1,1025])
+accept('rank3 logical shape',tail,logical_shape=[1,5,205])
 
 for operation, expected in [('sub',('Sub',)), ('mul',('Mul',)), ('relu',('Relu',)), ('add_relu',('Add','Relu'))]:
     for n, grid in [(256,1), (1025,5)]:
@@ -82,9 +85,9 @@ reject('nonzero threshold', relu.replace('dense<0.000000e+00>', 'dense<1.000000e
 reject('missing finite contract', relu, 'finite-values contract', finite=False)
 reject('fast-math Sub', sub.replace('arith.subf %x_7, %y_9', 'arith.subf %x_7, %y_9 fastmath<nnan>'), 'no fast-math')
 chain = (fixtures/'add_relu-1025.ttir').read_text()
-reject('unsupported Sub-ReLU', chain.replace('arith.addf','arith.subf'), 'Add followed by ReLU')
+accept('Sub-ReLU composition', chain.replace('arith.addf','arith.subf'), expected=('Sub','Relu'))
 reject('bypass final ReLU', chain.replace('tt.store %1, %value_10','tt.store %1, %value'), 'requires one pointwise result')
-reject('disconnected ReLU', chain.replace('arith.maxnumf %value,','arith.maxnumf %x_7,'), 'connected Add followed by ReLU')
+reject('disconnected ReLU', chain.replace('arith.maxnumf %value,','arith.maxnumf %x_7,'), 'disconnected computation')
 for name, diagnostic in [('strided_load','load must read'), ('incomplete_store','requires exact mask'),
                           ('incomplete_grid','grid=ceil'), ('unsupported_sine','math.sin'),
                           ('unsupported_reduction','tt.reduce')]:

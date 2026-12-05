@@ -1,0 +1,76 @@
+{
+  "arguments": [
+    {
+      "name": "left",
+      "role": "input",
+      "shape": [
+        16,
+        16
+      ],
+      "logical_shape": [
+        16,
+        16
+      ],
+      "strides": [
+        16,
+        1
+      ],
+      "offset": 0,
+      "dtype": "float32"
+    },
+    {
+      "name": "right",
+      "role": "input",
+      "shape": [
+        16,
+        16
+      ],
+      "logical_shape": [
+        16,
+        16
+      ],
+      "strides": [
+        16,
+        1
+      ],
+      "offset": 0,
+      "dtype": "float32"
+    },
+    {
+      "name": "destination",
+      "role": "output",
+      "shape": [
+        16,
+        16
+      ],
+      "logical_shape": [
+        16,
+        16
+      ],
+      "strides": [
+        16,
+        1
+      ],
+      "offset": 0,
+      "dtype": "float32"
+    }
+  ],
+  "specialization": {
+    "rows": 16,
+    "cols": 16,
+    "depth": 16,
+    "tile_rows": 16,
+    "tile_cols": 16,
+    "tile_depth": 16,
+    "form": 2
+  },
+  "grid": [
+    1,
+    1
+  ],
+  "block": 16,
+  "aliasing": "disjoint",
+  "layout": "contiguous",
+  "finite_values": true,
+  "precision_policy": "strict"
+}

@@ -1,0 +1,17 @@
+{
+  "bindings": {
+    "inputs": [
+      "x",
+      "w",
+      "b"
+    ],
+    "output": "conv_0"
+  },
+  "arguments": {
+    "X": "x",
+    "W": "w",
+    "B": "b",
+    "Z": "conv_0"
+  },
+  "ttir_sha256": "b3f9e38300928e6e842dbdf9942ed68a97280749a46bdeb20002940ba762a279"
+}

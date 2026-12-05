@@ -1,0 +1,15 @@
+{
+  "bindings": {
+    "inputs": [
+      "q",
+      "k"
+    ],
+    "output": "batch_dot_0"
+  },
+  "arguments": {
+    "A": "q",
+    "B": "k",
+    "Z": "batch_dot_0"
+  },
+  "ttir_sha256": "5b6d9c427c050545e80f5ea158ef8063d74859d2efef7399a3402dbf2c9481d7"
+}

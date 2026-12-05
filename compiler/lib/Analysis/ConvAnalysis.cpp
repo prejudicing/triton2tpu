@@ -60,8 +60,8 @@ private:
 };
 
 LogicalResult Analyzer::contract(ConvProof &proof) {
-  if (c.layout!="NCHW" || c.weightLayout!="OIHW" || c.group!=1 || c.dilations!=SmallVector<int64_t,2>({1,1}))
-    return error(fn,"only NCHW/OIHW, group1 and dilation1 are supported");
+  if (c.layout!="NCHW" || c.weightLayout!="OIHW" || c.group<=0 || c.dilations.size()!=2 || c.dilations[0]<=0 || c.dilations[1]<=0 || c.dilations[0]>INT32_MAX || c.dilations[1]>INT32_MAX)
+    return error(fn,"requires NCHW/OIHW, positive group and positive i32 dilations");
   if (!c.disjoint || c.input.size()!=4 || c.weight.size()!=4 || c.strides.size()!=2 || c.pads.size()!=4)
     return error(fn,"requires static NCHW/OIHW shapes, strides/pads and disjoint-io contract");
   for (auto shape : {ArrayRef<int64_t>(c.input),ArrayRef<int64_t>(c.weight)}) {
@@ -72,21 +72,22 @@ LogicalResult Analyzer::contract(ConvProof &proof) {
     }
     if (size>std::numeric_limits<int32_t>::max()) return error(fn,"tensor exceeds supported i32 address range");
   }
-  ci=c.input[1]; hi=c.input[2]; wi=c.input[3]; co=c.weight[0]; kh=c.weight[2]; kw=c.weight[3];
-  if (c.input[0]!=1 || c.weight[1]!=ci || (kh!=1 && kh!=3 && kh!=7) || (kw!=1 && kw!=3 && kw!=7))
-    return error(fn,"requires batch1, matching Cin, and k1/3/7");
-  for (int64_t s:c.strides) if (s!=1 && s!=2) return error(fn,"only stride1/2 is supported");
+  ci=c.weight[1]; hi=c.input[2]; wi=c.input[3]; co=c.weight[0]; kh=c.weight[2]; kw=c.weight[3];
+  if (__int128(c.input[1])!=__int128(ci)*c.group || co%c.group || kh<=0 || kw<=0)
+    return error(fn,"group channels and output channels must agree with OIHW weights");
+  for (int64_t s:c.strides) if (s<=0 || s>INT32_MAX) return error(fn,"requires positive i32 strides");
   for (int64_t p:c.pads) if (p<0 || p>std::numeric_limits<int32_t>::max()) return error(fn,"invalid padding");
-  if (hi+c.pads[0]+c.pads[2]<kh || wi+c.pads[1]+c.pads[3]<kw) return error(fn,"empty output window");
-  ho=(hi+c.pads[0]+c.pads[2]-kh)/c.strides[0]+1;
-  wo=(wi+c.pads[1]+c.pads[3]-kw)/c.strides[1]+1;
-  if (static_cast<__int128>(co)*ho*wo>std::numeric_limits<int32_t>::max()) return error(fn,"output exceeds i32 range");
-  n=co*ho*wo;
+  int64_t ekh=(kh-1)*c.dilations[0]+1,ekw=(kw-1)*c.dilations[1]+1;
+  if (hi+c.pads[0]+c.pads[2]<ekh || wi+c.pads[1]+c.pads[3]<ekw) return error(fn,"empty output window");
+  ho=(hi+c.pads[0]+c.pads[2]-ekh)/c.strides[0]+1;
+  wo=(wi+c.pads[1]+c.pads[3]-ekw)/c.strides[1]+1;
+  if (static_cast<__int128>(c.input[0])*co*ho*wo>std::numeric_limits<int32_t>::max()) return error(fn,"output exceeds i32 range");
+  n=c.input[0]*co*ho*wo;
   if (c.block<=0 || c.grid!=(n-1)/c.block+1 || c.grid>std::numeric_limits<int32_t>::max()/c.block)
     return error(fn,"requires complete output coverage: grid=ceil(output_elements/block), with non-overflowing i32 launch");
   if (!llvm::hasSingleElement(fn.getBody()) || fn.getBody().front().getNumArguments()!=(c.bias?4u:3u))
     return error(fn,"requires one block with X/W/[B]/Z arguments");
-  proof.output={1,co,ho,wo};
+  proof.output={c.input[0],co,ho,wo};
   proof.checkedLanes=c.grid*c.block;
   return success();
 }
@@ -112,8 +113,8 @@ LogicalResult Analyzer::visit(Block &block, bool inLoop) {
           return error(&op,"requires one unencoded BLOCK lane axis");
         t=tensor.getElementType();
       }
-      if (!t.isInteger(32) && !t.isInteger(1) && !t.isF32() && !isa<ttir::PointerType>(t))
-        return error(&op,"only i32 indices, i1 masks and f32 data are supported");
+      if (!t.isInteger(32) && !t.isInteger(1) && !t.isF32() && !(c.lowPrecision && (t.isF16() || t.isBF16())) && !isa<ttir::PointerType>(t))
+        return error(&op,"requires i32 indices, i1 masks and supported floating source types");
     }
     if (auto constant=dyn_cast<arith::ConstantOp>(op)) {
       Attribute attr=constant.getValue();
@@ -123,7 +124,7 @@ LogicalResult Analyzer::visit(Block &block, bool inLoop) {
           auto value=ints.getSplatValue<APInt>();
           integer[constant.getResult()]=node(Code::Constant,-1,-1,value.getBitWidth()==1?static_cast<int64_t>(value.getZExtValue()):value.getSExtValue());
         }
-        else if (dense.getElementType().isF32() && dense.getSplatValue<APFloat>().isZero())
+        else if (isa<FloatType>(dense.getElementType()) && dense.getSplatValue<APFloat>().isZero())
           real[constant.getResult()]=zero;
         else return error(&op,"floating constants must be zero");
       } else if (auto value=dyn_cast<IntegerAttr>(attr))
@@ -142,20 +143,20 @@ LogicalResult Analyzer::visit(Block &block, bool inLoop) {
       else if (auto it=pointers.find(splat.getSrc()); it!=pointers.end()) {auto value=it->second;pointers[splat.getResult()]=value;}
       else if (auto it=real.find(splat.getSrc()); it!=real.end()) {auto value=it->second;real[splat.getResult()]=value;}
       else return error(&op,"unsupported splat operand");
-    } else if (isa<arith::AddIOp,arith::SubIOp,arith::MulIOp,arith::DivSIOp,arith::RemSIOp,arith::AndIOp,arith::CmpIOp>(op)) {
+    } else if (isa<arith::AddIOp,arith::SubIOp,arith::MulIOp,arith::DivSIOp,arith::RemSIOp,arith::AndIOp,arith::OrIOp,arith::XOrIOp,arith::ShLIOp,arith::ShRSIOp,arith::ShRUIOp,arith::CmpIOp>(op)) {
       Type operandType=op.getOperand(0).getType();
       if (auto tensor=dyn_cast<RankedTensorType>(operandType)) operandType=tensor.getElementType();
-      if (!operandType.isInteger(32) && !(isa<arith::AndIOp>(op) && operandType.isInteger(1)))
+      if (!operandType.isInteger(32) && !(isa<arith::AndIOp,arith::OrIOp,arith::XOrIOp>(op) && operandType.isInteger(1)))
         return error(&op,"integer address arithmetic/comparisons require i32; only mask AND accepts i1");
       int a,b;
       if (failed(integerOperand(&op,op.getOperand(0),a)) || failed(integerOperand(&op,op.getOperand(1),b))) return failure();
       Code code=isa<arith::AddIOp>(op)?Code::Add:isa<arith::SubIOp>(op)?Code::Sub:
                 isa<arith::MulIOp>(op)?Code::Mul:isa<arith::DivSIOp>(op)?Code::Div:
-                isa<arith::RemSIOp>(op)?Code::Rem:isa<arith::AndIOp>(op)?Code::And:Code::Compare;
+                isa<arith::RemSIOp>(op)?Code::Rem:isa<arith::AndIOp>(op)?Code::And:isa<arith::OrIOp>(op)?Code::Or:isa<arith::XOrIOp>(op)?Code::Xor:isa<arith::ShLIOp>(op)?Code::Shl:isa<arith::ShRSIOp>(op)?Code::ShrS:isa<arith::ShRUIOp>(op)?Code::ShrU:Code::Compare;
       int64_t predicate=0;
       if (auto cmp=dyn_cast<arith::CmpIOp>(op)) {
         predicate=static_cast<int64_t>(cmp.getPredicate());
-        if (predicate>5) return error(&op,"only signed integer comparisons are supported");
+        if (predicate>9) return error(&op,"only signed integer comparisons are supported");
       }
       integer[op.getResult(0)]=node(code,a,b,predicate);
     } else if (auto ptr=dyn_cast<ttir::AddPtrOp>(op)) {
@@ -173,6 +174,9 @@ LogicalResult Analyzer::visit(Block &block, bool inLoop) {
         return error(&op,"load must read X/W/[B] with zero padding and no modifiers");
       reads.push_back({it->second,mask,inLoop});
       real[load.getResult()]=floating(FloatKind::Read,reads.size()-1);
+    } else if (isa<arith::ExtFOp,arith::TruncFOp>(op)) {
+      int value;if(!c.lowPrecision || failed(floatOperand(&op,op.getOperand(0),value)))return error(&op,"source casts require bf16 deployment policy");
+      real[op.getResult(0)]=value;
     } else if (isa<arith::MulFOp,arith::AddFOp>(op)) {
       int a,b;
       if (failed(floatOperand(&op,op.getOperand(0),a)) || failed(floatOperand(&op,op.getOperand(1),b))) return failure();
@@ -184,24 +188,19 @@ LogicalResult Analyzer::visit(Block &block, bool inLoop) {
     } else if (auto forOp=dyn_cast<scf::ForOp>(op)) {
       if (inLoop || loop || forOp.getNumRegionIterArgs()!=1 || forOp.getInductionVar().getType()!=IntegerType::get(fn.getContext(),32))
         return error(&op,"requires one CI loop with one i32 induction variable and one carried accumulator");
-      auto constantInt=[](Value v,int64_t expected) {
-        auto op=v.getDefiningOp<arith::ConstantOp>();
-        auto attr=op?dyn_cast<IntegerAttr>(op.getValue()):IntegerAttr();
-        return attr && attr.getInt()==expected;
-      };
-      int init;
-      if (!constantInt(forOp.getLowerBound(),0) || !constantInt(forOp.getUpperBound(),ci) ||
-          !constantInt(forOp.getStep(),1) || failed(floatOperand(&op,forOp.getInitArgs()[0],init)) || init!=zero)
-        return error(&op,"CI loop requires [0,Cin), step1 and zero initial accumulator");
+      auto constantInt=[](Value v)->std::optional<int64_t> {auto op=v.getDefiningOp<arith::ConstantOp>();auto attr=op?dyn_cast<IntegerAttr>(op.getValue()):IntegerAttr();return attr?std::optional<int64_t>(attr.getInt()):std::nullopt;};
+      auto low=constantInt(forOp.getLowerBound()),high=constantInt(forOp.getUpperBound()),step=constantInt(forOp.getStep());int init;
+      if(!low || !high || !step || *step<=0 || *high<=*low || (*high-*low-1)/ *step+1!=ci || *low+ci* *step>INT32_MAX || failed(floatOperand(&op,forOp.getInitArgs()[0],init)) || init!=zero)return error(&op,"CI loop must visit each channel once with a static positive step and zero accumulator");
       loop=forOp;
-      integer[forOp.getInductionVar()]=node(Code::Channel);
+      integer[forOp.getInductionVar()]=node(Code::Add,node(Code::Constant,-1,-1,*low),node(Code::Mul,node(Code::Channel),node(Code::Constant,-1,-1,*step)));
       carry=floating(FloatKind::Carry);
       real[forOp.getRegionIterArgs()[0]]=carry;
       if (failed(visit(*forOp.getBody(),true))) return failure();
       SmallVector<int> terms;
-      if (yielded<0 || failed(flatten(yielded,terms)) || terms.size()!=static_cast<size_t>(1+kh*kw) || terms[0]!=carry)
+      if (yielded<0 || failed(flatten(yielded,terms)) || terms.size()!=static_cast<size_t>(1+kh*kw) || llvm::count(terms,carry)!=1)
         return error(&op,"CI yield must retain the carried accumulator followed by KH*KW products");
-      for (int term:ArrayRef<int>(terms).drop_front()) {
+      for (int term:terms) {
+        if(term==carry)continue;
         if (floats[term].kind!=FloatKind::Product) return error(&op,"CI yield contains a non-product term");
         loopProducts.push_back(term);
       }
@@ -235,12 +234,12 @@ LogicalResult Analyzer::validate(int64_t linear, ArrayRef<Affine> values) {
     if (values[read.mask].coefficient) return error(fn,"read mask depends on CI");
     if (!values[read.mask].base) continue;
     auto offset=values[read.pointer.index];
-    int64_t size=read.pointer.argument==0?ci*hi*wi:read.pointer.argument==1?co*ci*kh*kw:co;
+    int64_t size=read.pointer.argument==0?c.input[0]*c.input[1]*hi*wi:read.pointer.argument==1?co*ci*kh*kw:co;
     auto end=offset.base+offset.coefficient*(ci-1);
     if (offset.base<0 || offset.base>=size || end<0 || end>=size) return error(fn,"active read exceeds input/weight/bias tensor");
     if (!read.inLoop && offset.coefficient) return error(fn,"CI-dependent read escapes the loop");
   }
-  auto oc=linear/(ho*wo), oh=(linear/wo)%ho, ow=linear%wo;
+  auto oc=(linear/(ho*wo))%co, batch=linear/(co*ho*wo), oh=(linear/wo)%ho, ow=linear%wo;
   if (c.bias) {
     auto read=reads[biasRead];
     if (read.pointer.argument!=2 || read.inLoop || !equal(read.mask,valid,0) || (valid && !equal(read.pointer.index,oc,0)))
@@ -251,11 +250,11 @@ LogicalResult Analyzer::validate(int64_t linear, ArrayRef<Affine> values) {
     auto x=reads[floats[product.a].a], w=reads[floats[product.b].a];
     if (x.pointer.argument!=0) std::swap(x,w);
     int64_t ic=loop?0:i/(kh*kw), row=(i/kw)%kh, col=i%kw;
-    int64_t ih=oh*c.strides[0]+row-c.pads[0], iw=ow*c.strides[1]+col-c.pads[1];
+    int64_t ih=oh*c.strides[0]+row*c.dilations[0]-c.pads[0], iw=ow*c.strides[1]+col*c.dilations[1]-c.pads[1];
     bool active=valid && ih>=0 && ih<hi && iw>=0 && iw<wi;
     if (x.pointer.argument!=0 || w.pointer.argument!=1 || x.inLoop!=static_cast<bool>(loop) || w.inLoop!=static_cast<bool>(loop) ||
         !equal(x.mask,active,0) || !equal(w.mask,valid,0) ||
-        (active && !equal(x.pointer.index,ic*hi*wi+ih*wi+iw,loop?hi*wi:0)) ||
+        (active && !equal(x.pointer.index,(batch*c.input[1]+(oc/(co/c.group))*ci+ic)*hi*wi+ih*wi+iw,loop?hi*wi:0)) ||
         (valid && !equal(w.pointer.index,((oc*ci+ic)*kh+row)*kw+col,loop?kh*kw:0)))
       return error(fn,Twine("NCHW/OIHW window, mask or CI coefficient mismatch at product ")+Twine(i)+", lane "+Twine(linear));
   }
@@ -268,15 +267,15 @@ LogicalResult Analyzer::run(ConvProof &proof) {
   zero=floating(FloatKind::Zero);
   for (auto [i,arg]:llvm::enumerate(fn.getBody().front().getArguments())) {
     auto pointer=dyn_cast<ttir::PointerType>(arg.getType());
-    if (!pointer || !pointer.getPointee().isF32()) return error(fn,"requires FP32 pointer arguments");
+    if (!pointer || (!pointer.getPointee().isF32() && !(c.lowPrecision && (pointer.getPointee().isF16() || pointer.getPointee().isBF16())))) return error(fn,"requires supported floating pointer arguments");
     pointers[arg]={static_cast<int>(i),origin};
   }
   if (failed(visit(fn.getBody().front(),false))) return failure();
   SmallVector<int> terms;
   if (stored<0 || failed(flatten(stored,terms))) return error(fn,"missing convolution output");
   if (c.bias) {
-    if (terms.empty() || floats[terms.back()].kind!=FloatKind::Read) return error(fn,"bias must be the final post-reduction read");
-    biasRead=floats[terms.pop_back_val()].a;
+    int found=-1;for(auto [i,id]:llvm::enumerate(terms))if(floats[id].kind==FloatKind::Read && reads[floats[id].a].pointer.argument==2 && !reads[floats[id].a].inLoop){if(found>=0)return error(fn,"bias must occur once after reduction");found=i;}
+    if(found<0)return error(fn,"bias must be a post-reduction read");biasRead=floats[terms[found]].a;terms.erase(terms.begin()+found);
   }
   if (loop) {
     if (terms.size()!=1 || floats[terms[0]].kind!=FloatKind::Reduction) return error(fn,"output must consume the CI loop result");
@@ -286,6 +285,10 @@ LogicalResult Analyzer::run(ConvProof &proof) {
   for (int id:products) if (floats[id].kind!=FloatKind::Product) return error(fn,"convolution sum contains a non-product term");
   SmallVector<Affine> values;
   values.reserve(indices.size());
+  if(failed(evaluate(0,values)))return failure();
+  auto weightIndex=[&](int id){auto p=floats[id];auto x=reads[floats[p.a].a],w=reads[floats[p.b].a];if(x.pointer.argument==1)std::swap(x,w);return values[w.pointer.index].base;};
+  llvm::stable_sort(products,[&](int x,int y){return weightIndex(x)<weightIndex(y);});
+  for(auto [i,id]:llvm::enumerate(products))if(weightIndex(id)!=int64_t(i))return error(fn,"weight product coverage is not a complete convolution window");
   for (int64_t linear=0;linear<c.grid*c.block;++linear)
     if (failed(evaluate(linear,values)) || failed(validate(linear,values))) return failure();
   proof.loop=static_cast<bool>(loop); proof.productsPerIteration=products.size(); proof.channelIterations=loop?ci:1;

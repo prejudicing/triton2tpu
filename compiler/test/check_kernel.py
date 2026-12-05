@@ -55,9 +55,12 @@ with tempfile.TemporaryDirectory() as temp:
                         ('layout',lambda c:c.update(layout='strided')),
                         ('dtype',lambda c:c['arguments'][0].update(dtype='float16')),
                         ('role',lambda c:c['arguments'][0].update(role='bias')),
-                        ('shape',lambda c:c['arguments'][0].update(shape=[1,1,5,205])),
                         ('grid',lambda c:c.update(grid=[4]))]:
         bad=copy.deepcopy(m);mutate(bad);check(name,text,bad,False)
+    compatible=copy.deepcopy(m);compatible['arguments'][0]['shape']=[1,1,5,205]
+    check('proved flat reshape',text,compatible,True,'Add')
+    short=copy.deepcopy(m);short['arguments'][0]['shape']=[1,1,1,1024]
+    check('insufficient storage',text,short,False)
     relu=(root/'Inputs/relu-1025.ttir').read_text();bad=copy.deepcopy(m);bad['finite_values']=False
     check('finite relu',relu,bad,False)
 print(f'{count} automatic kernel compiler checks passed')

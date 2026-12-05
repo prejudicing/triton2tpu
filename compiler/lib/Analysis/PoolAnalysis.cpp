@@ -25,12 +25,12 @@ LogicalResult analyzePool(ttir::FuncOp fn,const PoolContract &c,PoolProof &proof
   for (int64_t k:c.kernel) if(k<=0 || k>INT32_MAX) return error(fn,"invalid kernel");
   for (int64_t s:c.strides) if(s<=0 || s>INT32_MAX) return error(fn,"invalid stride");
   for (int64_t p:c.pads) if(p<0 || p>INT32_MAX) return error(fn,"invalid pad");
-  if (size>INT32_MAX || c.input[0]!=1 || c.input[2]+c.pads[0]+c.pads[2]<c.kernel[0] ||
-      c.input[3]+c.pads[1]+c.pads[3]<c.kernel[1]) return error(fn,"requires batch1 and nonempty i32-addressable input");
+  if (size>INT32_MAX || c.input[2]+c.pads[0]+c.pads[2]<c.kernel[0] ||
+      c.input[3]+c.pads[1]+c.pads[3]<c.kernel[1]) return error(fn,"requires nonempty i32-addressable NCHW input");
   int64_t channels=c.input[1],hi=c.input[2],wi=c.input[3],kh=c.kernel[0],kw=c.kernel[1];
   int64_t ho=(hi+c.pads[0]+c.pads[2]-kh)/c.strides[0]+1,wo=(wi+c.pads[1]+c.pads[3]-kw)/c.strides[1]+1;
-  if (static_cast<__int128>(channels)*ho*wo>INT32_MAX || c.block<=0) return error(fn,"output exceeds i32 range");
-  int64_t n=channels*ho*wo;
+  if (static_cast<__int128>(c.input[0])*channels*ho*wo>INT32_MAX || c.block<=0) return error(fn,"output exceeds i32 range");
+  int64_t n=c.input[0]*channels*ho*wo;
   if(c.grid!=(n-1)/c.block+1 || c.grid>INT32_MAX/c.block) return error(fn,"incomplete output coverage");
   if(!llvm::hasSingleElement(fn.getBody()) || fn.getBody().front().getNumArguments()!=2)
     return error(fn,"requires one block with X/Z pointers");
@@ -43,7 +43,7 @@ LogicalResult analyzePool(ttir::FuncOp fn,const PoolContract &c,PoolProof &proof
   Pointer destination{-1,-1};Aggregate result;bool stored=false;
   for(auto [i,arg]:llvm::enumerate(fn.getBody().front().getArguments())) {
     auto pointer=dyn_cast<ttir::PointerType>(arg.getType());
-    if(!pointer || !pointer.getPointee().isF32()) return error(fn,"requires f32 pointers");
+    if(!pointer || (!pointer.getPointee().isF32() && !(c.lowPrecision && (pointer.getPointee().isF16() || pointer.getPointee().isBF16())))) return error(fn,"requires f32 pointers");
     pointers[arg]={static_cast<int>(i),origin};
   }
   for(Operation &op:fn.getBody().front()) {
@@ -54,7 +54,7 @@ LogicalResult analyzePool(ttir::FuncOp fn,const PoolContract &c,PoolProof &proof
         if(tensor.getRank()!=1 || tensor.getDimSize(0)!=c.block || tensor.getEncoding()) return error(&op,"requires BLOCK lanes");
         type=tensor.getElementType();
       }
-      if(!type.isF32() && !type.isInteger(32) && !type.isInteger(1) && !isa<ttir::PointerType>(type)) return error(&op,"unsupported type");
+      if(!type.isF32() && !(c.lowPrecision && (type.isF16() || type.isBF16())) && !type.isInteger(32) && !type.isInteger(1) && !isa<ttir::PointerType>(type)) return error(&op,"unsupported type");
     }
     if(auto constant=dyn_cast<arith::ConstantOp>(op)) {
       Attribute attr=constant.getValue();
@@ -79,14 +79,14 @@ LogicalResult analyzePool(ttir::FuncOp fn,const PoolContract &c,PoolProof &proof
       else if(pointers.count(v)) pointers[r]=pointers.lookup(v);
       else if(floats.count(v)) floats[r]=floats.lookup(v);
       else return error(&op,"unsupported splat");
-    } else if(isa<arith::AddIOp,arith::SubIOp,arith::MulIOp,arith::DivSIOp,arith::RemSIOp,arith::AndIOp,arith::CmpIOp>(op)) {
+    } else if(isa<arith::AddIOp,arith::SubIOp,arith::MulIOp,arith::DivSIOp,arith::RemSIOp,arith::AndIOp,arith::OrIOp,arith::XOrIOp,arith::ShLIOp,arith::ShRSIOp,arith::ShRUIOp,arith::CmpIOp>(op)) {
       auto t=op.getOperand(0).getType();if(auto v=dyn_cast<RankedTensorType>(t))t=v.getElementType();
-      if(!t.isInteger(32) && !(isa<arith::AndIOp>(op)&&t.isInteger(1))) return error(&op,"requires i32 address arithmetic or i1 mask AND");
+      if(!t.isInteger(32) && !(isa<arith::AndIOp,arith::OrIOp,arith::XOrIOp>(op)&&t.isInteger(1))) return error(&op,"requires i32 address arithmetic or i1 mask AND");
       if(!integers.count(op.getOperand(0)) || !integers.count(op.getOperand(1))) return error(&op,"unknown integer SSA");
       auto code=isa<arith::AddIOp>(op)?IndexCode::Add:isa<arith::SubIOp>(op)?IndexCode::Sub:isa<arith::MulIOp>(op)?IndexCode::Mul:
-                isa<arith::DivSIOp>(op)?IndexCode::Div:isa<arith::RemSIOp>(op)?IndexCode::Rem:isa<arith::AndIOp>(op)?IndexCode::And:IndexCode::Compare;
+                isa<arith::DivSIOp>(op)?IndexCode::Div:isa<arith::RemSIOp>(op)?IndexCode::Rem:isa<arith::AndIOp>(op)?IndexCode::And:isa<arith::OrIOp>(op)?IndexCode::Or:isa<arith::XOrIOp>(op)?IndexCode::Xor:isa<arith::ShLIOp>(op)?IndexCode::Shl:isa<arith::ShRSIOp>(op)?IndexCode::ShrS:isa<arith::ShRUIOp>(op)?IndexCode::ShrU:IndexCode::Compare;
       int64_t predicate=0;
-      if(auto cmp=dyn_cast<arith::CmpIOp>(op)) { predicate=static_cast<int64_t>(cmp.getPredicate());if(predicate>5)return error(&op,"requires signed comparisons"); }
+      if(auto cmp=dyn_cast<arith::CmpIOp>(op)) { predicate=static_cast<int64_t>(cmp.getPredicate());if(predicate>9)return error(&op,"requires signed comparisons"); }
       integers[op.getResult(0)]=program.add(code,integers.lookup(op.getOperand(0)),integers.lookup(op.getOperand(1)),predicate);
     } else if(auto ptr=dyn_cast<ttir::AddPtrOp>(op)) {
       if(!pointers.count(ptr.getPtr()) || !integers.count(ptr.getOffset())) return error(&op,"unknown pointer SSA");
@@ -97,6 +97,9 @@ LogicalResult analyzePool(ttir::FuncOp fn,const PoolContract &c,PoolProof &proof
         return error(&op,"requires X load with constant padding and no modifiers");
       reads.push_back({pointers.lookup(load.getPtr()).index,integers.lookup(load.getMask()),floats.lookup(load.getOther()).constant});
       floats[load.getResult()]={Aggregate::Load,0,{static_cast<int>(reads.size()-1)}};
+    } else if(isa<arith::ExtFOp,arith::TruncFOp>(op)) {
+      if(!c.lowPrecision || !floats.count(op.getOperand(0)))return error(&op,"pool casts require bf16 precision policy");
+      floats[op.getResult(0)]=floats.lookup(op.getOperand(0));
     } else if(isa<arith::AddFOp,arith::MaximumFOp,arith::MaxNumFOp>(op)) {
       if(!floats.count(op.getOperand(0)) || !floats.count(op.getOperand(1))) return error(&op,"unknown floating SSA");
       if(cast<arith::ArithFastMathInterface>(op).getFastMathFlagsAttr().getValue()!=arith::FastMathFlags::none) return error(&op,"fast-math unsupported");
@@ -127,14 +130,16 @@ LogicalResult analyzePool(ttir::FuncOp fn,const PoolContract &c,PoolProof &proof
   bool average=result.kind==Aggregate::Scale;
   if(!stored || (!average && result.kind!=Aggregate::Maximum) || result.reads.size()!=static_cast<size_t>(kh*kw) || reads.size()!=result.reads.size())
     return error(fn,"requires a complete pool reduction and one output store");
-  if(average && (kh!=hi || kw!=wi || c.pads!=SmallVector<int64_t,4>({0,0,0,0}) || ho!=1 || wo!=1 || result.constant!=1.0f/static_cast<float>(kh*kw)))
-    return error(fn,"global average window or divisor is incorrect");
+  if(average && (result.constant!=1.0f/static_cast<float>(kh*kw)))
+    return error(fn,"fixed-window average divisor is incorrect");
   SmallVector<AffineIndex> values;values.reserve(program.size());
+  if(failed(program.evaluate(fn,0,c.block,1,values)))return failure();
+  llvm::stable_sort(result.reads,[&](int a,int b){return values[reads[a].index].base<values[reads[b].index].base;});
   for(int64_t i=0;i<c.grid*c.block;++i) {
     if(failed(program.evaluate(fn,i,c.block,1,values))) return failure();
     bool valid=i<n;
     if(destination.argument!=1 || values[storeMask].base!=valid || (valid && values[destination.index].base!=i)) return error(fn,"output coverage/mask mismatch");
-    for(auto read:reads) if(values[read.mask].base && (values[read.index].base<0 || values[read.index].base>=channels*hi*wi)) return error(fn,"active pool read exceeds X");
+    for(auto read:reads) if(values[read.mask].base && (values[read.index].base<0 || values[read.index].base>=c.input[0]*channels*hi*wi)) return error(fn,"active pool read exceeds X");
     int64_t channel=i/(ho*wo),oh=(i/wo)%ho,ow=i%wo;
     for(auto [j,id]:llvm::enumerate(result.reads)) {
       auto read=reads[id];int64_t ih=oh*c.strides[0]+j/kw-c.pads[0],iw=ow*c.strides[1]+j%kw-c.pads[1];
@@ -144,6 +149,6 @@ LogicalResult analyzePool(ttir::FuncOp fn,const PoolContract &c,PoolProof &proof
           (active && values[read.index].base!=channel*hi*wi+ih*wi+iw)) return error(fn,"pool window address/mask/padding mismatch");
     }
   }
-  proof.output={1,channels,ho,wo};proof.average=average;return success();
+  proof.output={c.input[0],channels,ho,wo};proof.average=average;return success();
 }
 }

@@ -1,0 +1,1832 @@
+{
+  "versions": {
+    "torch": "2.15.0",
+    "triton": "3.9.0"
+  },
+  "kernels": [
+    {
+      "name": "rank2-sum0",
+      "entry": "sum0",
+      "axis": 0,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "aa410335a3076cbb840d02c224c5fa65e41e836811c7b30c47f62dc812b10751",
+        "invocation.json": "4262ec3bf5741d0617e084703b169d4d3067d8881d26fac6018cd1c96abef754"
+      }
+    },
+    {
+      "name": "rank2-max0",
+      "entry": "max0",
+      "axis": 0,
+      "mode": "max",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "58d27835bc57b6b11dc9a6f1a2bcaf8dd859447bb8b2fcc7828b22823481c713",
+        "invocation.json": "c71f51046c594c03923c8b9b8d1ebb6f09411b7728692b67acbbb7737f5d84d3"
+      }
+    },
+    {
+      "name": "rank2-mean0",
+      "entry": "mean0",
+      "axis": 0,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "9c11bd974467b0e037f0c307f2d05d9871b12f21e08b0ef6c6f98ff052b59d1e",
+        "invocation.json": "4e6840d4beda33bf2a4286f4c1dc5ce515e7e28fd4312cfdd0da277d3af1a93b"
+      }
+    },
+    {
+      "name": "rank2-where_sum0",
+      "entry": "where_sum0",
+      "axis": 0,
+      "mode": "where_sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "540bc8a915085f84bf400dd35583c6f3a1d4541b0e72a72c07ea079ff3db116a",
+        "invocation.json": "de00f0ad6b642cd78c3b6d8fd2cbe41280996d34d30599c4c226e176bfe8ffc7"
+      }
+    },
+    {
+      "name": "rank2-norm0",
+      "entry": "norm0",
+      "axis": 0,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "5376892baa36ca9b97bc5f55cd17963cc3679b733556968f6c0211d6a67ff129",
+        "invocation.json": "fd178e6724efd6812b9f4ba1d335cab01438e04ced82736245b968b03f6c6f1c"
+      }
+    },
+    {
+      "name": "rank2-rms0",
+      "entry": "rms0",
+      "axis": 0,
+      "mode": "rms",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "6cf87c6d760881759616cb73b7d5101d1ce6401d5fef4fb49663b39b525e1130",
+        "invocation.json": "0701982eb146a415bca200ccc4c11d73ae4cfeac52c66631107b9fd4d31a2a7f"
+      }
+    },
+    {
+      "name": "rank2-softmax0",
+      "entry": "softmax0",
+      "axis": 0,
+      "mode": "softmax",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "e9052f3b95c6eb1d112225aa3010cebe21086b2b0d72954600d9d9b0e537bfae",
+        "invocation.json": "37e23e47aae3324bf304ccabc01b850fab46d3626ea006cc0f625baf06da9261"
+      }
+    },
+    {
+      "name": "rank2-sum1",
+      "entry": "sum1",
+      "axis": 1,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "7bb99fb208d26c3e36d71d8b7e2e7ad9d933ca3738368e95296479cec5b0d32e",
+        "invocation.json": "caa78a103ddab7b713efb932a09472c5dbb04e5172f35a62ea6ed280c6a3143d"
+      }
+    },
+    {
+      "name": "rank2-max1",
+      "entry": "max1",
+      "axis": 1,
+      "mode": "max",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "5d44d04ed0b2bd89cbd2fae7f1f48c101f2c81fb64c837afc96002e6ea92482b",
+        "invocation.json": "f0557d74ecf586c8c9056c85350b655511a877dcb9648b721b19fb0f402d76c1"
+      }
+    },
+    {
+      "name": "rank2-mean1",
+      "entry": "mean1",
+      "axis": 1,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "003b1cd2f7ae1ffca19adf1639f02eb93c1c83f8f06a1b79ce1b5b6da034ebb6",
+        "invocation.json": "5540505936d6a149af48bbda627e1e1107b9d084a999962312d5a9e15754946e"
+      }
+    },
+    {
+      "name": "rank2-where_sum1",
+      "entry": "where_sum1",
+      "axis": 1,
+      "mode": "where_sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "a4730f1bcb0c78589369ec391f98534d4544a317ff3affa0a9a65affa33f1139",
+        "invocation.json": "a6cdb90f35841122f2cc4e10a2d6363d715caa92feb3781d22be47748a362685"
+      }
+    },
+    {
+      "name": "rank2-norm1",
+      "entry": "norm1",
+      "axis": 1,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "716adb6061783a3053b1d0acfc21c7dbe65946e1c21ca759be6a9ed8462cd0e1",
+        "invocation.json": "017d38dae73027c67adcc8f8120fa301c82dcf1c4382e73aea21cf901d3fe0d0"
+      }
+    },
+    {
+      "name": "rank2-rms1",
+      "entry": "rms1",
+      "axis": 1,
+      "mode": "rms",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "a0874777f291ee4e76268991a71c20b02998929ea5cfcfa9f953ce0813e8bc62",
+        "invocation.json": "a3ebb50e6c46919fb435597706976daaa1e65feb414232cece634a189a0a43b8"
+      }
+    },
+    {
+      "name": "rank2-softmax1",
+      "entry": "softmax1",
+      "axis": 1,
+      "mode": "softmax",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "40b581fd6f03639d18413e39a2eca3bc5662e24e98b02449e8a3bb06f361829c",
+        "invocation.json": "b59ad3c1c7f27a6fd0800a3131d48e29e3587722682cb6cf360c6732ec536a35"
+      }
+    },
+    {
+      "name": "rank3-sum0",
+      "entry": "sum0",
+      "axis": 0,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "09447dfdb5c199ac2c42e409eff510c9f50c1b09a173c4839d9bab2f7762ef84",
+        "invocation.json": "711b321d5c5e73605143faefbc99f2887eb4734107f9961ee70d9c4943fe8567"
+      }
+    },
+    {
+      "name": "rank3-max0",
+      "entry": "max0",
+      "axis": 0,
+      "mode": "max",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "89b063ec9bf63feebf65a969d9311836a9b7ad3a0f8ffffa61b16d7dfb090013",
+        "invocation.json": "66e36439f7aa2e81bce3b67725f76e4dee9bd9d1ab2804ce44c2d84958c6d740"
+      }
+    },
+    {
+      "name": "rank3-mean0",
+      "entry": "mean0",
+      "axis": 0,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "13ef0cab4fa8ea483366fd9e5a6679d403fbb1cac7609a9c35b00357b3db56db",
+        "invocation.json": "0f07c2da849dc7d93f0d7fd4c7e6a5e9bbcf9216c319b4732f0eb01422d19d94"
+      }
+    },
+    {
+      "name": "rank3-where_sum0",
+      "entry": "where_sum0",
+      "axis": 0,
+      "mode": "where_sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "90fc112006302ac2f1f9ec0e8ccfca86290f24400395e32d76c7fdc862cfb77e",
+        "invocation.json": "e32deaa95d46e624ccc87064f2e9efa4635f02d50dbfa0faad2f360d4a02eb73"
+      }
+    },
+    {
+      "name": "rank3-norm0",
+      "entry": "norm0",
+      "axis": 0,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "da0d1f0373224ee0ddebf2c3cc2d52827a7c41de66277d2920b15ced8e6de9b8",
+        "invocation.json": "ac999dcf629c47568521ef923dd79d31f97c39d4662dc2ab6f5e0c8578713b4f"
+      }
+    },
+    {
+      "name": "rank3-rms0",
+      "entry": "rms0",
+      "axis": 0,
+      "mode": "rms",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "4ff101529ffff87c839c6c53d68fbe5d5c2e7298037e9731d6993f4ed8d54475",
+        "invocation.json": "49d2c435c11e1ad641ed92136ff271a9f3d83a8333f3b28debc93d55780f82ca"
+      }
+    },
+    {
+      "name": "rank3-softmax0",
+      "entry": "softmax0",
+      "axis": 0,
+      "mode": "softmax",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "7b0572fbf04c2ced39f9a35926031dcad8d121797a3941a460d50a9da3733ed6",
+        "invocation.json": "e14c9ea1772ab0de8ab51f2bf12764388f87e27ad74a192df9b2a5e79e8a36ca"
+      }
+    },
+    {
+      "name": "rank3-sum1",
+      "entry": "sum1",
+      "axis": 1,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "342b4a1b48ee8672e6b274a21484356efebe0f6c529347814d75fdf73061440d",
+        "invocation.json": "2f23173ca4ef12097c450426fc03f67152e3c979d8c50c17f39caa884cfbcfbc"
+      }
+    },
+    {
+      "name": "rank3-max1",
+      "entry": "max1",
+      "axis": 1,
+      "mode": "max",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "ba968236c247419ab7d82c254e4d66ae8133f142df84220ca9219c6f97bff0b9",
+        "invocation.json": "204d50a95e0b81d00890c4dc67aa5a391d8bece1d7ee3cee38b00f6ab8e0ef00"
+      }
+    },
+    {
+      "name": "rank3-mean1",
+      "entry": "mean1",
+      "axis": 1,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "c12679f894abb2a41a6d280c97696d3709f3e20c0ffc17e3f548260af3550bb2",
+        "invocation.json": "8d8e961b56c376ead5703c230e46b291d23b6544cde8424f95eb38ed1dc81431"
+      }
+    },
+    {
+      "name": "rank3-where_sum1",
+      "entry": "where_sum1",
+      "axis": 1,
+      "mode": "where_sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "5c5c6099e257f9f56abdeba18d61e241120bd29de015b15689f4a22b0073604e",
+        "invocation.json": "0d948907e67480498369163111644b521178bc4a5d8b7e3a054f77517b19ec6f"
+      }
+    },
+    {
+      "name": "rank3-norm1",
+      "entry": "norm1",
+      "axis": 1,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "78b8a101dbfb741f76828aa1be98835a44cbd984d84bf20a9ffe4bbe5d67b248",
+        "invocation.json": "5063832a2590c4a8fbfaebdc0ad4d1849254930230431d6d096bdd43aba97900"
+      }
+    },
+    {
+      "name": "rank3-rms1",
+      "entry": "rms1",
+      "axis": 1,
+      "mode": "rms",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "441ef1c0de5e9be6f58ff9a56537bdc388833d7884bfd39bc38d31ea2167bd67",
+        "invocation.json": "5aa2812be12d5502b819bfe3f5f791ac6ba91d6d450b19c4b8d7972ee733de7b"
+      }
+    },
+    {
+      "name": "rank3-softmax1",
+      "entry": "softmax1",
+      "axis": 1,
+      "mode": "softmax",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "d610b7038197e81c980c0c544e28b0dcc4a903dd769eac0778c36323b9bea821",
+        "invocation.json": "a735903d7d1408f14348dd3421b52a18cef54c1cb45bcefc286c1afbb3487fb8"
+      }
+    },
+    {
+      "name": "rank3-sum2",
+      "entry": "sum2",
+      "axis": 2,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "76217336e9d8b9248eab7ec361f25f4c4c02548f7a57e4dd1bb82caab2ccdc5c",
+        "invocation.json": "9f60f8258f0adc7c2da63a046c1049a3f8b36c7d26df378438dca148736da4c4"
+      }
+    },
+    {
+      "name": "rank3-max2",
+      "entry": "max2",
+      "axis": 2,
+      "mode": "max",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "92f1438f12cc6a4f81f8fe9032c1cb264bb11f3cd0484332d5c336136cbeeed9",
+        "invocation.json": "ebf854d5d19b725604376d6984ae58ae793b5b2642892d04ec152eb7b637af90"
+      }
+    },
+    {
+      "name": "rank3-mean2",
+      "entry": "mean2",
+      "axis": 2,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "9b830e1616e0a0656e2e27863240eaf7abee982822c0847f6786190c3f733947",
+        "invocation.json": "27cacb59499fe336ace87750fb582feac2937be256b1bc6580dc13b041719977"
+      }
+    },
+    {
+      "name": "rank3-where_sum2",
+      "entry": "where_sum2",
+      "axis": 2,
+      "mode": "where_sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "bc53910bb563f241c2b2377c3bff450d1355b26b50adbfb62b63d9a5b7988c2e",
+        "invocation.json": "8f19f2e57a40f4dcf7c28d5166f8b644dc545e1a7b91daa87ce68fc608ac7dad"
+      }
+    },
+    {
+      "name": "rank3-norm2",
+      "entry": "norm2",
+      "axis": 2,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "957cefa868f24e11711cf403dbec24b2df15b9a41dae7038af867c2550f771b8",
+        "invocation.json": "fccfb7af57fe77ee2eadf00733abe601dbb4e952a9efda116a220be1ce7557f4"
+      }
+    },
+    {
+      "name": "rank3-rms2",
+      "entry": "rms2",
+      "axis": 2,
+      "mode": "rms",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "77949b9fd49fb7f3ab63e9c4334a080547ea7b430d090096376dee9f07a113ae",
+        "invocation.json": "222200e270defc5a2fcf2881bed65abb721d160965d7d35215da4e9ec18c1237"
+      }
+    },
+    {
+      "name": "rank3-softmax2",
+      "entry": "softmax2",
+      "axis": 2,
+      "mode": "softmax",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "d60ba5bf10c6910936890fde5714d05eaa5423b65d35d3064b2c0984f430e681",
+        "invocation.json": "6770c7e4bfc9e3f8c4e33c1089e0f9eb2c28fb904e948ea84a06eef6eb6c8fcc"
+      }
+    },
+    {
+      "name": "view2-sum0",
+      "entry": "sum0",
+      "axis": 0,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "4b59abc26dd589adf4ac7504fdb2b45bf7a01fdc3222d36e5666ade98e6c914b",
+        "invocation.json": "7c88c55d4fc660427a23f3661d5adff794cfd0b7ab6accd4a3884300dc937d83"
+      }
+    },
+    {
+      "name": "view2-max0",
+      "entry": "max0",
+      "axis": 0,
+      "mode": "max",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "6987c1b436aabf86fe7149824fda609d1f8349a7609d8525826db94e7f344677",
+        "invocation.json": "1109258912358d7a2a263f5150cae4504dd7945ebcb7840e33c6e1fe0b4be135"
+      }
+    },
+    {
+      "name": "view2-mean0",
+      "entry": "mean0",
+      "axis": 0,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "dd2bab683ea2fb0e5f21ab2c4f58b4622691af75eb64e28e883b0caf49edcd80",
+        "invocation.json": "3883f99d9a4d2300d4ae6937f83d933a7de4134bf3f52467e100212597b1acad"
+      }
+    },
+    {
+      "name": "view2-norm0",
+      "entry": "norm0",
+      "axis": 0,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "4ac4c1cf36b4948a9838843784b07377386f26d752df538182e47d8159e18bc2",
+        "invocation.json": "2c52a1b951fedb59a8cc80865ba03821470312fc8c2282158fec978006b8c292"
+      }
+    },
+    {
+      "name": "view2-softmax0",
+      "entry": "softmax0",
+      "axis": 0,
+      "mode": "softmax",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "3b48f97da6b5ff332bf7bd37844b69f06f8117177acdd3da6c97a90e167170db",
+        "invocation.json": "c5aa2cc1845ca697bc320c9a6eda84cca729aac549b5b0258c737a7fa97ca099"
+      }
+    },
+    {
+      "name": "view2-sum1",
+      "entry": "sum1",
+      "axis": 1,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "481f48a9c0227fd36738b66590fd7789c701959cba75e2e1298d793fdc43b0d6",
+        "invocation.json": "99f9566506c15b3a98d9947bec1057cf2f6d9813eef873d632b4e2c164f89e86"
+      }
+    },
+    {
+      "name": "view2-max1",
+      "entry": "max1",
+      "axis": 1,
+      "mode": "max",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "069cee265b513de32865bd8e01fa5febd87a1933772f5f795c13b02cc5e8616c",
+        "invocation.json": "b3b1c0160c88c365cd2d7772b7b7a8d128c7ee130216bc0c60693bbe5a3282d9"
+      }
+    },
+    {
+      "name": "view2-mean1",
+      "entry": "mean1",
+      "axis": 1,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "608cfe8e5173b8ad38a24086116f77ab6ba03dc4d00538bc997edbd6e17c1498",
+        "invocation.json": "1504dd3314827383735ddeb4b997143a6807a1f5e231e7cf13f1e242b0b85993"
+      }
+    },
+    {
+      "name": "view2-norm1",
+      "entry": "norm1",
+      "axis": 1,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "b5c604dc16bac12a3823eea74b032e11c8de6a333d363f82c32479c67d2410fa",
+        "invocation.json": "dbcefa9433d5b6d94055098119457f5a9fa069607386d9e5607cfbcfb166c869"
+      }
+    },
+    {
+      "name": "view2-softmax1",
+      "entry": "softmax1",
+      "axis": 1,
+      "mode": "softmax",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "615a09f96770c4252cc2fca00ea1081aff9ce747ef9443de7d7e15c9560a5dc2",
+        "invocation.json": "c6a0d96c5574684e59871b3a1396aabbba5a11ce30c20d877ff49dd0ed6a8209"
+      }
+    },
+    {
+      "name": "view3-sum0",
+      "entry": "sum0",
+      "axis": 0,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "8ff1ae90af45dd8a5b354eff9d6b85b8776087d7d332c2696f24c20ef29a8570",
+        "invocation.json": "0adbf331a9ccccc4280ddd7ec602ce69eb4d2d964400e50771565f5fe5f87ed8"
+      }
+    },
+    {
+      "name": "view3-max0",
+      "entry": "max0",
+      "axis": 0,
+      "mode": "max",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "5f891f64d3ec58e8d4e3e49130306822785efd5ffe8099dd3ad1dce2888e8c58",
+        "invocation.json": "a5ef31902e0d0519837b9d1ce2afba5a13e2669f8cc6a5b160921bb05c58a92b"
+      }
+    },
+    {
+      "name": "view3-mean0",
+      "entry": "mean0",
+      "axis": 0,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "9001fd21f2c55fb2dd0aee1228c3cf435f412924af5fb1a1fdf4bbd8ab081f3e",
+        "invocation.json": "466a533bf1e4898198147e239244fad486eeffbbab1af4e7792b126516ad0b52"
+      }
+    },
+    {
+      "name": "view3-norm0",
+      "entry": "norm0",
+      "axis": 0,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "f807a0693ea7f16e7b05eb02acde4b9840412dc8ff792c33df71fa9329b40db0",
+        "invocation.json": "b6fa0fb2266b6cd2bb338d653d8f79ed761c9535419879e527a080a1e407cd75"
+      }
+    },
+    {
+      "name": "view3-softmax0",
+      "entry": "softmax0",
+      "axis": 0,
+      "mode": "softmax",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "d6ab9a649e28a8d845a4521619bf5c32bc887f9c52211eb24c4e994499f1bbc1",
+        "invocation.json": "5ab5e301012063b21f0829ac842c5cdf3e5a97dd9692e4a5f5b5c131c448f256"
+      }
+    },
+    {
+      "name": "view3-sum1",
+      "entry": "sum1",
+      "axis": 1,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "02728a0325a9dd2f90c410e49ab2d07b6b810996ad69e12905ca82571e9c9126",
+        "invocation.json": "c3baa506cd6bcd0d9869f02473ea7dfa31071894c0ace0427f2ecbd985eb4076"
+      }
+    },
+    {
+      "name": "view3-max1",
+      "entry": "max1",
+      "axis": 1,
+      "mode": "max",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "13b236d6b263178167382e83d5cb7d096184d499224716b938def3b3c615d834",
+        "invocation.json": "3c1cf995b3fceee24617270b505add93be7c6a093b9a6570eb0c06af84835eac"
+      }
+    },
+    {
+      "name": "view3-mean1",
+      "entry": "mean1",
+      "axis": 1,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "51ddbf43c1a733fd8d729bf9795e2e464fd62284dfeb8a5f6ec758136a8f3fe4",
+        "invocation.json": "2a221796fb7d4123191dfe7384189f01adbe009f30c0581385a7c6b08e9de62e"
+      }
+    },
+    {
+      "name": "view3-norm1",
+      "entry": "norm1",
+      "axis": 1,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "6ee403d8ab69033641820cb0ab16c48d7f1dedae02b53737ca83f1715f2b3b7d",
+        "invocation.json": "fa3be127a69abd6fee33b32c78cf80b5c0ae6eabc26284cd26ad53747e9a1909"
+      }
+    },
+    {
+      "name": "view3-softmax1",
+      "entry": "softmax1",
+      "axis": 1,
+      "mode": "softmax",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "01ec45b1126f668ae6cef7fa8c7f873fcb0c40f57cf620a219f0b21f536d901d",
+        "invocation.json": "5abfd984d9efb1a48f6758728843299fd487dc2d78161237584fc6151d0002c6"
+      }
+    },
+    {
+      "name": "view3-sum2",
+      "entry": "sum2",
+      "axis": 2,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "46277ddb87fa787543432a3c74d8e10f3837d6f6f825d82d55d2467a7ce05e76",
+        "invocation.json": "990aeab7905ad761fc0f7352cf72b88a2b18371e6089696c90c072c9e916b201"
+      }
+    },
+    {
+      "name": "view3-max2",
+      "entry": "max2",
+      "axis": 2,
+      "mode": "max",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "a37d90e24c54a82fd7b1d764dc5bc89d5f4fcd8ddd25e6f27712655bd281f06f",
+        "invocation.json": "21e7c88a97c2db57c50b7a8a2a603efd0af898f1b0b9843516081e285fd646f2"
+      }
+    },
+    {
+      "name": "view3-mean2",
+      "entry": "mean2",
+      "axis": 2,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "7bbd16b35ac230ac6d34db83136bbf9d730adc3db0ce13cba4c94433e3d92e98",
+        "invocation.json": "a10eb24a5cb1dd18710b82ba98f819bfbd1e4c497617037c5cba96c0b7eaa747"
+      }
+    },
+    {
+      "name": "view3-norm2",
+      "entry": "norm2",
+      "axis": 2,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "7e486af7c91f6324d926271d49f9c409c746b577989dfcfbb3a56981cb71c76a",
+        "invocation.json": "7f8314f8189bb4b63d796a6e0f09227a2fd9416b7138b7be3fcec8c3d66936c6"
+      }
+    },
+    {
+      "name": "view3-softmax2",
+      "entry": "softmax2",
+      "axis": 2,
+      "mode": "softmax",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "774566724565c889ee009183176462b75db7889c80dc299ece9bae47b307ac2e",
+        "invocation.json": "4f8813ae5d78b2ef1eb0e318025beec1d67f5280f041d1cf981197a3238ac346"
+      }
+    },
+    {
+      "name": "float16-rank2-mean0",
+      "entry": "mean0",
+      "axis": 0,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "a8c8cab486322d5b7475ead513c1979b820672faf6b1e1e530fc0f34b01f4674",
+        "invocation.json": "64e4fd673343354c4ffdbc1a4fc65c8843fb5d6f912029f3d8ab73c1f5d902cd"
+      }
+    },
+    {
+      "name": "float16-rank2-norm0",
+      "entry": "norm0",
+      "axis": 0,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "b517a4b586ab6f2345d684c08946f618821294850d5bae911e29083ea23d2eb7",
+        "invocation.json": "6ea38cf810b98ad3d9dcda3f415d76e94fad42ffd097a76883e8d20b2934cc05"
+      }
+    },
+    {
+      "name": "float16-rank2-mean1",
+      "entry": "mean1",
+      "axis": 1,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "39dfc58c9747e1f8b2fb0bdd270415ae77d97d6823736dcd5d78d2c32ed95628",
+        "invocation.json": "dc751f65cc7ef6e25d196848b8473d9f0b11d4cb0c5395ef5ff86f19a24657b8"
+      }
+    },
+    {
+      "name": "float16-rank2-norm1",
+      "entry": "norm1",
+      "axis": 1,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "7fb6c765bb89d9d98aacd312cafc468737f7971e874fa79a8086b23f9b59abd3",
+        "invocation.json": "65fd12d7c14a56ff47c3cf6ccb21b15d99cddeba07394462f23eb1b38d267c12"
+      }
+    },
+    {
+      "name": "float16-rank3-mean0",
+      "entry": "mean0",
+      "axis": 0,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "c101991ff89cc4d9273295bf895b051ce24ca16ca500fdd79c3fe711283e02ef",
+        "invocation.json": "67843f0e0ed0fe3a657e5e0dc0d3a9da122f35270f5cb5571f5b118299d47a6e"
+      }
+    },
+    {
+      "name": "float16-rank3-norm0",
+      "entry": "norm0",
+      "axis": 0,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "6acb6038761005493e6b22db57da8910160030ebc82156990d513afb1d3f61e7",
+        "invocation.json": "105fd5c0bc8f095ac95cf0fb9bf8a0e56505cd32b8663f99ae021642e9743e09"
+      }
+    },
+    {
+      "name": "float16-rank3-mean1",
+      "entry": "mean1",
+      "axis": 1,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "881e68a8fe4363c9766996b1dc1b3118864f55133b49a3cff83dcaba47bcbe25",
+        "invocation.json": "1cdd5a390ebe3458651ca5a326d146da68768e98316996d2133a5530cd4cb272"
+      }
+    },
+    {
+      "name": "float16-rank3-norm1",
+      "entry": "norm1",
+      "axis": 1,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "d9219400bca6ae662a5cc3d0ae264d2dd953bfedc5ab8e909c3337ea13781709",
+        "invocation.json": "29b3883b8cc93f84e4261b9d9014a0c4e7b92c43c33978f94926c94a727570da"
+      }
+    },
+    {
+      "name": "float16-rank3-mean2",
+      "entry": "mean2",
+      "axis": 2,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "0e56fc96945cf28ad672529a8e687c0932f7f7ab9e2277b89e14f356b04f1a34",
+        "invocation.json": "2f7ffc43a87892314d5000d489c2d1b529529b7c427b8c3aa95d6ae8431c725e"
+      }
+    },
+    {
+      "name": "float16-rank3-norm2",
+      "entry": "norm2",
+      "axis": 2,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "f04978983fd3bc26309a48413c1ad5611b41a978783152631d0d3ab475602a90",
+        "invocation.json": "ede1c4cf91746f7a718daba12019c372504c956c0fbf50bdad33c426b2fca9d3"
+      }
+    },
+    {
+      "name": "float16-view-where_sum1",
+      "entry": "where_sum1",
+      "axis": 1,
+      "mode": "where_sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "38e9c882de5baed0056ae8eee5707fd39eff20a0ad345b024da5ef74c4770d7f",
+        "invocation.json": "f3bd1523cfca773f995c81a4fe29e0d77009d5f8d38808bb59c761adef6e0cd3"
+      }
+    },
+    {
+      "name": "float16-view-rms1",
+      "entry": "rms1",
+      "axis": 1,
+      "mode": "rms",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "78a35cb07a898970fa6cb2aa7b119cfd20bef30fb0bccc787082d65b49b7737b",
+        "invocation.json": "b7c9343c134870d89a88f18e2cdb1a99fbd988449b5102213bb53602ef0e9065"
+      }
+    },
+    {
+      "name": "float16-view-softmax1",
+      "entry": "softmax1",
+      "axis": 1,
+      "mode": "softmax",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "f6664315380a31a3c2278bfb0615fdb03b70fb20f5bd127cdc6ac2cf02080f22",
+        "invocation.json": "6fe279fd3e799e4ad1d40e310495bb63b55656fa0dadef255f04bffc3a19cde2"
+      }
+    },
+    {
+      "name": "bfloat16-rank2-mean0",
+      "entry": "mean0",
+      "axis": 0,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "8c44d6efa15332d9f5bb01d60ef22e7894122765c0ca68fb05c202670420b6be",
+        "invocation.json": "596faae60b54c343df0f6fac036b098adf86f29fbc0ad9c3f431671b4602474a"
+      }
+    },
+    {
+      "name": "bfloat16-rank2-norm0",
+      "entry": "norm0",
+      "axis": 0,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "464524d8667e6e1216b49196a07a5ac165ecf2b457931ee358e1017478770178",
+        "invocation.json": "95cd36492ffd66c0f7f3b4a02911e6ff1e675bd0f8a977292aeb01796cf9819b"
+      }
+    },
+    {
+      "name": "bfloat16-rank2-mean1",
+      "entry": "mean1",
+      "axis": 1,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "7e3eadcec9b3d094737cf01a91317a1f02d876d076bf95a5ecbd713f3f390d4d",
+        "invocation.json": "4eb33612d4854decca5cfe9838c216cca2428893a2afc7f357fc8de439fca3d8"
+      }
+    },
+    {
+      "name": "bfloat16-rank2-norm1",
+      "entry": "norm1",
+      "axis": 1,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "6ac8f80ad0221771def3478e8442ec061bffb845f5458aa335f33dcfd127762a",
+        "invocation.json": "72587f9d037f8129c30481b4d5e06671f97fb4578ac89d73e100126fcaf97865"
+      }
+    },
+    {
+      "name": "bfloat16-rank3-mean0",
+      "entry": "mean0",
+      "axis": 0,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "979bed83d03fb3f7b598f8a4a622a0473675c46d92a42dbef2da272c7083f49d",
+        "invocation.json": "1cf36f10e7256c60446d8179e39c2fdfddef374f9ac2e0bd478c11f6146adfad"
+      }
+    },
+    {
+      "name": "bfloat16-rank3-norm0",
+      "entry": "norm0",
+      "axis": 0,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "a4924c97d9f76d3ac80c6b7d1cda42207a35894a702b6414935373ae14c52cdb",
+        "invocation.json": "d13609b554ba3e08ba29ffe6b34c4b23cc6b326e6dc22c0b39d9803c66b4ba46"
+      }
+    },
+    {
+      "name": "bfloat16-rank3-mean1",
+      "entry": "mean1",
+      "axis": 1,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "4971191c5569b2677c29cae4ec8541956a119e3d66934ad50978ad02869c3609",
+        "invocation.json": "53a9ee379d028ae15eb525818add56af221a3558e12e0127c0869c8affe0ee1b"
+      }
+    },
+    {
+      "name": "bfloat16-rank3-norm1",
+      "entry": "norm1",
+      "axis": 1,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "2e2b33f80ba1aa9d37a2460efbdcf29ee071dc84607436fbd0e1d8a83b7b7f80",
+        "invocation.json": "fcba4dda676a48765378b2d8ebc206d0ff4995f17ed804b1ee2fdbaf5dc3dd1b"
+      }
+    },
+    {
+      "name": "bfloat16-rank3-mean2",
+      "entry": "mean2",
+      "axis": 2,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "da505dcc0885306a54b1f8380a34d7ad1f1ba190fc46a838558bdf46e5eb6e2e",
+        "invocation.json": "a37ef05bfce9cee13806a8c5da9decd406c177c172fbd1e8ba71971198f56781"
+      }
+    },
+    {
+      "name": "bfloat16-rank3-norm2",
+      "entry": "norm2",
+      "axis": 2,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "3b9cb61b32fc2cbedcfa2d99d6d78f11efbd8c7ced94dde7abfb41cf736310e9",
+        "invocation.json": "b06f7ef12794274311dc60ea5ad1f61eebb4c94591805e636c33e0995ae1a333"
+      }
+    },
+    {
+      "name": "bfloat16-view-where_sum1",
+      "entry": "where_sum1",
+      "axis": 1,
+      "mode": "where_sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "7201fa764ef8f784301968d6d3e3e356563c31329c9e1763190960d8ef90e844",
+        "invocation.json": "f135e9af9a8dad7dd067333a4ba3b908a77f4c28cfa6e3f96afff75227ed1cf5"
+      }
+    },
+    {
+      "name": "bfloat16-view-rms1",
+      "entry": "rms1",
+      "axis": 1,
+      "mode": "rms",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "39e97b6b4f6985d3a0f93ba50bcc8c6a189f1de207c483ac499a8ef900655a35",
+        "invocation.json": "721a6c3b934bb98a22d3111f7c298485caa0b82595e09e5d3391017268788beb"
+      }
+    },
+    {
+      "name": "bfloat16-view-softmax1",
+      "entry": "softmax1",
+      "axis": 1,
+      "mode": "softmax",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "c9f91970264c932522430ad701947c27ad737bd20a652d6cbfe15e338de6037d",
+        "invocation.json": "12d8e3609d37afd75f90939b9fb5f29e687b5b6017d94f3d9ace8622b03000a9"
+      }
+    },
+    {
+      "name": "rank2-transpose_sum0",
+      "entry": "transpose_sum0",
+      "axis": 0,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "f03c0f411c9a02f45f2c9a3d04b5af1965edbafa063e3f2cb32a056f00dcf86c",
+        "invocation.json": "116479fcaedab8dfab5e03ea196609ce5407dd7d3f65f799fc81e21eb0f3c737"
+      }
+    },
+    {
+      "name": "rank2-transpose_max0",
+      "entry": "transpose_max0",
+      "axis": 0,
+      "mode": "max",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "dc9cae60270c1a900804fc7202d7cf1767d3b15d03d5ae05b6a111d2154b06d4",
+        "invocation.json": "06f8f924f6aced438ccdc3faa6ed8afa9f49925dcc6e16114234a66303745b9d"
+      }
+    },
+    {
+      "name": "rank2-transpose_mean0",
+      "entry": "transpose_mean0",
+      "axis": 0,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "c7285268f879ab2e0036a51b7e560a127692c8c54497ce8c2a988ebe5076c81a",
+        "invocation.json": "4f018073af4b91bff938726d7c03e18acfe6fe21b5be101ca8d9ec6df15436c4"
+      }
+    },
+    {
+      "name": "rank2-transpose_where_sum0",
+      "entry": "transpose_where_sum0",
+      "axis": 0,
+      "mode": "where_sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "b6675058d9ae8e0e01fefd2f719a007e5604a05b4158b1c5a2f208984f8e11c8",
+        "invocation.json": "b7af5a6f6da2bed0c1f4e8b71bcd061afa7025113f6a9daf24cecf64f099a59e"
+      }
+    },
+    {
+      "name": "rank2-transpose_norm0",
+      "entry": "transpose_norm0",
+      "axis": 0,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "fa01fc2dcf13e4b230de4278d31603dc27b3e1ea0a4cc50ba64ea30c0e52d9a5",
+        "invocation.json": "d1ee1607d63d5acdc2589ed708e2578edd8c79dd3cfb71d5ed4a9e45acd146ea"
+      }
+    },
+    {
+      "name": "rank2-transpose_rms0",
+      "entry": "transpose_rms0",
+      "axis": 0,
+      "mode": "rms",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "dc6ccc5167bd62100c59576db305f1d533eee37bfeac1981f4dc18aa3e476af9",
+        "invocation.json": "405e1686147432c38f5ab00382c73dcee9843be0d49473dfa3c72a6bd165eec6"
+      }
+    },
+    {
+      "name": "rank2-transpose_softmax0",
+      "entry": "transpose_softmax0",
+      "axis": 0,
+      "mode": "softmax",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "e9491a529c076d9c2a6c3c289bfce990d3a850ac4e789f64a87a0ef863c088cc",
+        "invocation.json": "8157d4d36e6725793eebdb461fbd1fdaddf8734090b3433c66ea94e9a183bab6"
+      }
+    },
+    {
+      "name": "rank2-transpose_sum1",
+      "entry": "transpose_sum1",
+      "axis": 1,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "421324abd4126b58c4cc58e7d4767c50a192cefd7ff014b0bc9a89c8d18f73ae",
+        "invocation.json": "185f6dba539a683b9ca52a761427c3cbf54fe7726acb4dfa09de213fdb7992c5"
+      }
+    },
+    {
+      "name": "rank2-transpose_max1",
+      "entry": "transpose_max1",
+      "axis": 1,
+      "mode": "max",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "9289f94143045f5a43181a28699d1ddcaab0481b9ec690be51073e0bfde68fa7",
+        "invocation.json": "de6ff676aa9157be4c9da4d63e7a15db439601e4b2cce727a21be938044bf1cf"
+      }
+    },
+    {
+      "name": "rank2-transpose_mean1",
+      "entry": "transpose_mean1",
+      "axis": 1,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "3696e2bb9a157ef0828b42c2aadf23d42e871b50578d73b2084b9df8e689356e",
+        "invocation.json": "f0b800e43647ee7e87b4359c20d38e6bd68b4ea24772d1e3b87dec7712fce343"
+      }
+    },
+    {
+      "name": "rank2-transpose_where_sum1",
+      "entry": "transpose_where_sum1",
+      "axis": 1,
+      "mode": "where_sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "34bd1def3edd9bbc45f8ea2032f3806d8190e73426492bde2d32d55c3adf557d",
+        "invocation.json": "dce58ecf7eab2c10c75a0f8fe1b28201b5e5b582090b45578b99072b31f9f4c4"
+      }
+    },
+    {
+      "name": "rank2-transpose_norm1",
+      "entry": "transpose_norm1",
+      "axis": 1,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "09719e17a5813b4756c2d45d36283b9268bbbae4460a92a79e8f042b70c76890",
+        "invocation.json": "dc7c1159e35ffd79685142a3eb785c21bd9e37d363ea6ff14abacd6b287bd635"
+      }
+    },
+    {
+      "name": "rank2-transpose_rms1",
+      "entry": "transpose_rms1",
+      "axis": 1,
+      "mode": "rms",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "4db9527a1f92d83ca430268c3ba9f5f94817500a6425a3158949f6ad5940e6d3",
+        "invocation.json": "208625cb1247ef672aaf380d422ba6a69cac3db8d57c4c628382b9d992efda7f"
+      }
+    },
+    {
+      "name": "rank2-transpose_softmax1",
+      "entry": "transpose_softmax1",
+      "axis": 1,
+      "mode": "softmax",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "73162419e03f7a0c13e647b1429fd73b989fc0c79ed13b92685fb48f04d6ee9b",
+        "invocation.json": "67d4e2f5f3dfdeabb901e216a34dd51bc7d2700003a41807689a994e8bd03540"
+      }
+    },
+    {
+      "name": "rank2-keep",
+      "entry": "keep_sum1",
+      "axis": 1,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "7bb99fb208d26c3e36d71d8b7e2e7ad9d933ca3738368e95296479cec5b0d32e",
+        "invocation.json": "412277ae22a7df8ca10568e310070ec1f2a730930f7ac4f96e8075e236bef969"
+      }
+    },
+    {
+      "name": "rank3-transpose_sum0",
+      "entry": "transpose_sum0",
+      "axis": 0,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "bf77e8914302fd66ca8e3e4d12870bded9292d2016c066b5376de4abc5fbc95c",
+        "invocation.json": "4e4ecb9025d2cb543e8531b8c12f8b8c4eefcef27fe6daf78892b6e74c8c9590"
+      }
+    },
+    {
+      "name": "rank3-transpose_max0",
+      "entry": "transpose_max0",
+      "axis": 0,
+      "mode": "max",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "eb571d17fe473c702a32065f3162dc27831b9e7f8df199ec29e70c2aa46d6db2",
+        "invocation.json": "59dd69c453986bbc8951a2b3f0dfa013446e80dacfcbb1509ccecd5aedc3df53"
+      }
+    },
+    {
+      "name": "rank3-transpose_mean0",
+      "entry": "transpose_mean0",
+      "axis": 0,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "5547098d8408529296e64001420fab266a875ea2d400b8ca997cab25bf7c3272",
+        "invocation.json": "f247c4fa84e34bfb82e732500e488fd463360e6a4662f484e63b5ac998a1f066"
+      }
+    },
+    {
+      "name": "rank3-transpose_where_sum0",
+      "entry": "transpose_where_sum0",
+      "axis": 0,
+      "mode": "where_sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "f618077d3b1cd90b942dc2b00b2bb87f9ed56888d24d4ca17fa55af67eb88240",
+        "invocation.json": "a0a348dc059f3c38e0933ffaac6b94958654dbe53fefbb7a6d1520ea5eca1014"
+      }
+    },
+    {
+      "name": "rank3-transpose_norm0",
+      "entry": "transpose_norm0",
+      "axis": 0,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "e65f7f4764acf828a9ce49ed30047458151247556991f6b02048413b89c73df5",
+        "invocation.json": "703e8d1d98ceb9f77c1353877e0d5ea981dc866eec7d8d5cb4fa1fb1200d6029"
+      }
+    },
+    {
+      "name": "rank3-transpose_rms0",
+      "entry": "transpose_rms0",
+      "axis": 0,
+      "mode": "rms",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "9594451434bf741c3798187d8a42d01890909599a6fd10003104de8be3e8976b",
+        "invocation.json": "51f2a20a78a7fb1d342e54a5aba62cdff1e1f0d968feb9363d35e6b5da73832a"
+      }
+    },
+    {
+      "name": "rank3-transpose_softmax0",
+      "entry": "transpose_softmax0",
+      "axis": 0,
+      "mode": "softmax",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "d683ac5db484597bd43e167b5ebaae49ad2fa819e48ed2d13deda5553b094356",
+        "invocation.json": "11b97b545f0e8b6f1d513fa8b84587651c1ecbe68d49d9f4d2d7793ed1a86de1"
+      }
+    },
+    {
+      "name": "rank3-transpose_sum1",
+      "entry": "transpose_sum1",
+      "axis": 1,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "80839fdfcf1d34d275916e2f399c820e9f1a78f04165833eb03f0034697e80bd",
+        "invocation.json": "5e9de27167fae25066edbd25528eab623310105ebd8ab59bf1a2b199cec9089e"
+      }
+    },
+    {
+      "name": "rank3-transpose_max1",
+      "entry": "transpose_max1",
+      "axis": 1,
+      "mode": "max",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "25356dd2840089200dfc77e4037e2145d3ac5db7a616cb87ee8d3dce8b3e4ccd",
+        "invocation.json": "5e91ee9e6f02a109e2967737bf7fe9102142854c53807cb05a799273007fcfec"
+      }
+    },
+    {
+      "name": "rank3-transpose_mean1",
+      "entry": "transpose_mean1",
+      "axis": 1,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "42faa7d570778b5b71e6d28722174fb9b80fe30146e252091c671eb4158aa137",
+        "invocation.json": "d3d89971c8c84cb30f857b282383b3ffa88ab5f7b09c87c0e491d97b3a19d29c"
+      }
+    },
+    {
+      "name": "rank3-transpose_where_sum1",
+      "entry": "transpose_where_sum1",
+      "axis": 1,
+      "mode": "where_sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "826f50a76f8680cb30f8c92d13f0ab0c0deeca78f53ffcd1f052414017c83248",
+        "invocation.json": "014631979faaa5bf6ffef6a96b216eef83bc5646602f47d8399422a06e078974"
+      }
+    },
+    {
+      "name": "rank3-transpose_norm1",
+      "entry": "transpose_norm1",
+      "axis": 1,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "289d14c75c4a8be343d30900ad01509669a230ced36b67e3811b4c017c437e51",
+        "invocation.json": "2d59ca520238913fe76227a070d7a1d41f00e64c3139440603335ee6511b1bd2"
+      }
+    },
+    {
+      "name": "rank3-transpose_rms1",
+      "entry": "transpose_rms1",
+      "axis": 1,
+      "mode": "rms",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "76507d1c16ddd7a8b1252e99d46a3c8368eeeea77ff6e811d40e8dc938fc7457",
+        "invocation.json": "62b6173741cab0d599243cd56dea684b886122f69d362da7852e1485449ff444"
+      }
+    },
+    {
+      "name": "rank3-transpose_softmax1",
+      "entry": "transpose_softmax1",
+      "axis": 1,
+      "mode": "softmax",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "654ac2e5f0a1b67c59d0c390951c106a37fb237f894e24b95c8b46fc03616a3a",
+        "invocation.json": "c3fcea25bb6368da95fa7e43441ef46c8bc2547bfba59c4d1cdd530edd0138bd"
+      }
+    },
+    {
+      "name": "rank3-transpose_sum2",
+      "entry": "transpose_sum2",
+      "axis": 2,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "c127c03d7c42879b401273f5e21287462e983ac1fa6df5802898843e05517d5f",
+        "invocation.json": "0047e2394b2df08c1c3aad9193f162390ad5bcc87a5199c7912cdf707f8ffe3d"
+      }
+    },
+    {
+      "name": "rank3-transpose_max2",
+      "entry": "transpose_max2",
+      "axis": 2,
+      "mode": "max",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "4f2a6142a347805fbb9b9adfda7344950f053538b001dc2cb1d2c7b78441a79c",
+        "invocation.json": "427a4b9474c6d1f8a0a89ec338b325f62a63193953b6c2cb2202a90262a1b26b"
+      }
+    },
+    {
+      "name": "rank3-transpose_mean2",
+      "entry": "transpose_mean2",
+      "axis": 2,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "190b942c02bff844b85a686d9c65f5714336b47a0a8e9fff9d03be5bf1bcd424",
+        "invocation.json": "278d4cd756fc5d229151d4d6f21702e9adac1e3b476867e6c2d2481cf0fd84e4"
+      }
+    },
+    {
+      "name": "rank3-transpose_where_sum2",
+      "entry": "transpose_where_sum2",
+      "axis": 2,
+      "mode": "where_sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "831d6c900a487904ad661fefbba5859b685053849d5bbfe0fd3a035f02734269",
+        "invocation.json": "478e9fef181d3792fefd624fa511dbcd568598fbbcc86ea8ad66054f7abaaccf"
+      }
+    },
+    {
+      "name": "rank3-transpose_norm2",
+      "entry": "transpose_norm2",
+      "axis": 2,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "1de81d6704d44f84c3c33261ef89fad7ce1b470d1a931a34dc16c16518ce33de",
+        "invocation.json": "283587bd59a47cf56abec5ae0189395839ce43dfd20599b291b700e644cc45ec"
+      }
+    },
+    {
+      "name": "rank3-transpose_rms2",
+      "entry": "transpose_rms2",
+      "axis": 2,
+      "mode": "rms",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "68dbb1fec68d4a5c9c3faae180d4bb4d948c2931b8985a2b81a204359a63c379",
+        "invocation.json": "301b7339bf6d904bd6ccffda72c4de0d1759292dec3c51d94e8735163cf931ca"
+      }
+    },
+    {
+      "name": "rank3-transpose_softmax2",
+      "entry": "transpose_softmax2",
+      "axis": 2,
+      "mode": "softmax",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "a88c457a4676afb3df3aee2568cef160c81b0b9678a372d8b9dcabdbeb449d3c",
+        "invocation.json": "a004d645361f9596a2321366494a7c9d4fed1ab419bf133e317f654305ecbe65"
+      }
+    },
+    {
+      "name": "rank3-keep",
+      "entry": "keep_sum1",
+      "axis": 1,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "342b4a1b48ee8672e6b274a21484356efebe0f6c529347814d75fdf73061440d",
+        "invocation.json": "d4d4de4be6d95ae605448247113ec2a9466f69c22279f727729fd835c45e8d97"
+      }
+    },
+    {
+      "name": "grouped-contiguous-sum",
+      "entry": "grouped_sum1",
+      "axis": 1,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "46d1c217f3a85dcf0ab75efbfdf1d597a504213e427022e770b9ee1be4a062f5",
+        "invocation.json": "91027e6ecdce68b1fd44ba63c9404c59b93cf6a4c37306a306ca3e3b4d023153"
+      }
+    },
+    {
+      "name": "grouped-contiguous-norm",
+      "entry": "grouped_norm1",
+      "axis": 1,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "c2eb2233335623d8c3c8b176c7e3495a5cdb52d7dda7b842244fa84d266cadd6",
+        "invocation.json": "8e626a9a5202f17b24b90a7e0507b81d6e2060ffb380199a822acb8bdf2bb569"
+      }
+    },
+    {
+      "name": "grouped-view-sum",
+      "entry": "grouped_sum1",
+      "axis": 1,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "0c4ea91a686dd69d2d6426bfe082340a0bdc48a680affc212997e7e04d66a1e9",
+        "invocation.json": "53346f8833998fb3e9342e6546c4417ae9decb3add514bcfe692a4cd58485e14"
+      }
+    },
+    {
+      "name": "grouped-view-norm",
+      "entry": "grouped_norm1",
+      "axis": 1,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "9b6f5a7c4df95f9d85b6d1b0e44eee34b4ff69fec028da87c02db03faeb834bf",
+        "invocation.json": "cc82be3b99d4e1179478b5bf12ed8d976c9d3928e94962e125873cdaa8f0cb4e"
+      }
+    },
+    {
+      "name": "readonly-overlap-sum",
+      "entry": "sum1",
+      "axis": 1,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "b1185098f8e66cdec4a189dc74a58f7bfcb859dd68afb53300117e89a2b8e24d",
+        "invocation.json": "03ef9cd1263205a0b9a18bef98bec408847ef299d7d55ea022c24376f8b97cf8"
+      }
+    },
+    {
+      "name": "zero-stride-sum",
+      "entry": "sum0",
+      "axis": 0,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "6559eb0fdcaf5f50996544c5261c7ab1c0415663bd100b5b8ed12b593613e642",
+        "invocation.json": "681d8c2a9bfde49fce4b16bff1da15c402b0446cda15afb6258b457640fe6b72"
+      }
+    },
+    {
+      "name": "readonly-overlap-norm",
+      "entry": "norm1",
+      "axis": 1,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "7635f03f94c1c496acafb69398813683cf761bd3f0284e1950f274e3a0d4c203",
+        "invocation.json": "a69d443f496a8a3d12bef631dd8aa099d79040024b60682b0834e3ae5f26fb2a"
+      }
+    },
+    {
+      "name": "zero-stride-norm",
+      "entry": "norm0",
+      "axis": 0,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "6fa708ef6ae32d2b0d273b3b54d75ba8f7ae7184c8ae383d5ba9571ccd7e5ba8",
+        "invocation.json": "ebb793c92c8b8aaf7776daa082dddc7798c761c2350984894e4af16b6c481c37"
+      }
+    },
+    {
+      "name": "norm-zero0",
+      "entry": "norm0",
+      "axis": 0,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "da0d1f0373224ee0ddebf2c3cc2d52827a7c41de66277d2920b15ced8e6de9b8",
+        "invocation.json": "ac999dcf629c47568521ef923dd79d31f97c39d4662dc2ab6f5e0c8578713b4f"
+      }
+    },
+    {
+      "name": "norm-zero1",
+      "entry": "norm1",
+      "axis": 1,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "78b8a101dbfb741f76828aa1be98835a44cbd984d84bf20a9ffe4bbe5d67b248",
+        "invocation.json": "5063832a2590c4a8fbfaebdc0ad4d1849254930230431d6d096bdd43aba97900"
+      }
+    },
+    {
+      "name": "norm-constant0",
+      "entry": "norm0",
+      "axis": 0,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "da0d1f0373224ee0ddebf2c3cc2d52827a7c41de66277d2920b15ced8e6de9b8",
+        "invocation.json": "ac999dcf629c47568521ef923dd79d31f97c39d4662dc2ab6f5e0c8578713b4f"
+      }
+    },
+    {
+      "name": "norm-constant1",
+      "entry": "norm1",
+      "axis": 1,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "78b8a101dbfb741f76828aa1be98835a44cbd984d84bf20a9ffe4bbe5d67b248",
+        "invocation.json": "5063832a2590c4a8fbfaebdc0ad4d1849254930230431d6d096bdd43aba97900"
+      }
+    },
+    {
+      "name": "norm-large0",
+      "entry": "norm0",
+      "axis": 0,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "da0d1f0373224ee0ddebf2c3cc2d52827a7c41de66277d2920b15ced8e6de9b8",
+        "invocation.json": "ac999dcf629c47568521ef923dd79d31f97c39d4662dc2ab6f5e0c8578713b4f"
+      }
+    },
+    {
+      "name": "norm-large1",
+      "entry": "norm1",
+      "axis": 1,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "78b8a101dbfb741f76828aa1be98835a44cbd984d84bf20a9ffe4bbe5d67b248",
+        "invocation.json": "5063832a2590c4a8fbfaebdc0ad4d1849254930230431d6d096bdd43aba97900"
+      }
+    },
+    {
+      "name": "singleton-sum0",
+      "entry": "sum0",
+      "axis": 0,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "f4db91afabed229e1f89a2db40a180ca8e0892812c1c6b4a63317fd6e43141bb",
+        "invocation.json": "457a5b14ae35a649140dfbb5b4fed7b4b570a30d339ac1fe135b890626127147"
+      }
+    },
+    {
+      "name": "singleton-max0",
+      "entry": "max0",
+      "axis": 0,
+      "mode": "max",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "e2b92c5c565420bfbe510536179910f059c0f707cac5fe171ec40b2d113013ef",
+        "invocation.json": "86052ab8edcdabe6deeef9807a1e7d2feaa4f78df5839c13f36312ad2ef919b5"
+      }
+    },
+    {
+      "name": "singleton-mean0",
+      "entry": "mean0",
+      "axis": 0,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "f4db91afabed229e1f89a2db40a180ca8e0892812c1c6b4a63317fd6e43141bb",
+        "invocation.json": "d1bf777f5819d056505ef5c02b2f728076ffc0382c89430cba649b03e5540c45"
+      }
+    },
+    {
+      "name": "singleton-norm0",
+      "entry": "norm0",
+      "axis": 0,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "7603001710398964387ad7c7c6ba37faa10842f8f72d4ee18c10800c89c34bf7",
+        "invocation.json": "bc6f19557a2034b2ccf26f02395cd38fb33c8605613cdd29cf7e3de35c71505b"
+      }
+    },
+    {
+      "name": "singleton-softmax0",
+      "entry": "softmax0",
+      "axis": 0,
+      "mode": "softmax",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "b44134776a693fc1e5ffd10fbdd68095a93a8e50d7bc27ba891c57d83ad7ca1a",
+        "invocation.json": "e1d5c8656fd89ef08e4be49948547f88531359abb4c99afcdde64d5c80d7f932"
+      }
+    },
+    {
+      "name": "singleton-sum1",
+      "entry": "sum1",
+      "axis": 1,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "f3005cbd1563b64e87e1bb42b80b7759ca9ca29c6cab36d327bda03492a050c6",
+        "invocation.json": "aa8c5f564c5c2c59d592804eefee9b0b5df3f45f7155e4a68df3288c0e245899"
+      }
+    },
+    {
+      "name": "singleton-max1",
+      "entry": "max1",
+      "axis": 1,
+      "mode": "max",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "b341e23c3bca9a08d278b40d8efe2c9ef00652d9d1e0294f2f78adadaebc5e4b",
+        "invocation.json": "a81937b3f57751c4a14ff5d38d83a45bf229d41e5c5b12e5ef42aa369667a176"
+      }
+    },
+    {
+      "name": "singleton-mean1",
+      "entry": "mean1",
+      "axis": 1,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "f3005cbd1563b64e87e1bb42b80b7759ca9ca29c6cab36d327bda03492a050c6",
+        "invocation.json": "bbc321f4337da5deb285d469457b1e7b635f1637943c498091b23f66e1ce5ed6"
+      }
+    },
+    {
+      "name": "singleton-norm1",
+      "entry": "norm1",
+      "axis": 1,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "51a2db6a16185d4361690092c9c797b03f573566455cb82a353b10c650b2d194",
+        "invocation.json": "2976fcfb351e5474cc9f92cc75a05c9cfc6e19bed22f6d35751a54e0138ee304"
+      }
+    },
+    {
+      "name": "singleton-softmax1",
+      "entry": "softmax1",
+      "axis": 1,
+      "mode": "softmax",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "52dfb323a2f769b313ab1d0221befa082972dbac08dff3aa0b4dc061ba61542b",
+        "invocation.json": "741da2ac9f1540f07e0471d00a2a34b2de6e9613e03b551e36ace42fe037e2e0"
+      }
+    },
+    {
+      "name": "singleton-sum2",
+      "entry": "sum2",
+      "axis": 2,
+      "mode": "sum",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "7054c13e2967e3fc837738eeba19adb7008bb7f6f0b5c4fea3a3604901f45c92",
+        "invocation.json": "27ce28431f44ce31dd6b139995a871c24144524375c2084e457cf689fa93fc11"
+      }
+    },
+    {
+      "name": "singleton-max2",
+      "entry": "max2",
+      "axis": 2,
+      "mode": "max",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "948b340473e22598975ab70dd205e64d562357d13d90cf3acc905892b3e2032f",
+        "invocation.json": "988cd7a8bcea1e5b64f87a0043a928ccd24d0fe0186104210860316c93d455ea"
+      }
+    },
+    {
+      "name": "singleton-mean2",
+      "entry": "mean2",
+      "axis": 2,
+      "mode": "mean",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "7054c13e2967e3fc837738eeba19adb7008bb7f6f0b5c4fea3a3604901f45c92",
+        "invocation.json": "f8e49ebdd7cad87b6d963c1745a712dc15584de1eba01e9120eac010b7d9f5a1"
+      }
+    },
+    {
+      "name": "singleton-norm2",
+      "entry": "norm2",
+      "axis": 2,
+      "mode": "norm",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "ab92a8ec58bc34ab048533ec236ab8eb1ec4214882c4cdb5e348fab9e7d1f72f",
+        "invocation.json": "13b55e30c84a27d4656c1b4c63d1994edd32d846e6b7183f0366a87c676f3bb9"
+      }
+    },
+    {
+      "name": "singleton-softmax2",
+      "entry": "softmax2",
+      "axis": 2,
+      "mode": "softmax",
+      "source": "examples/generic_model/axis_reductions.py",
+      "source_sha256": "99874745da0bb547fd6f2ba7387800f5787a078debf73762b45106ad0dd73177",
+      "sha256": {
+        "kernel.ttir": "0b8c72e8109bf414848ff7ef9b13baa95c49dba72e44677aab7e213c245b72ab",
+        "invocation.json": "d077d12b966ab38bc891a5ad930bc9023259ff0817d1a4909b4fe4f5b31542ac"
+      }
+    }
+  ]
+}

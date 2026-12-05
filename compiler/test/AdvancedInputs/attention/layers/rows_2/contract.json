@@ -1,0 +1,17 @@
+{
+  "bindings": {
+    "inputs": [
+      "scale_mask_1",
+      "scale_mask_1",
+      "scale_mask_1"
+    ],
+    "output": "rows_2"
+  },
+  "arguments": {
+    "X": "scale_mask_1",
+    "G": "scale_mask_1",
+    "B": "scale_mask_1",
+    "Z": "rows_2"
+  },
+  "ttir_sha256": "d4db41d2bfa091e3d34d8bdd8d80f8fdfb56defd4e8544bc6012892ce0dff585"
+}

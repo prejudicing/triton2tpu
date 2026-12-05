@@ -1,5 +1,11 @@
 # Triton2TPU 原生编译器
 
+当前开发版本0.2.0rc1，最新范围见[支持清单](../docs/SUPPORT.md)与[轴归约升级](../docs/AXIS_REDUCTIONS.md)。既有1035项原生检查通过；以下按原阶段保留，不作为当前能力上限。
+
+2026-12-04：[P2 逐元素扩展](../docs/POINTWISE_EXTENDED.md) 支持 FP32 标量常量、多输入以及 rank1/rank2/rank4；当前273项原生检查和45个新端到端用例通过。标量 BF16 LUT 精度与 Top FP32 正确性分开记录。以下保留各阶段历史说明，最新范围以上述文档为准。
+
+2026-12-04：[P1 逐元素 DAG 升级](../docs/POINTWISE_DAG.md) 已支持 Add/Sub/Mul/ReLU 多步组合、分支和同值复用。当前原生回归共 222 项通过，16 个新模型的 Top/Tpu/CModel 受控精确比较通过。
+
 这是正式 C++/MLIR 编译器工程的入口。原生Pass已支持逐元素、[Conv与CI循环归约](CONV.md)、[Pool/FC/连续View](HEAD_AND_VIEWS.md)，构造Top IR，再交给官方TPU-MLIR后端生成CV181X BF16 `.cvimodel`。
 
 **当前已完成受限ResNet18的C++原生图串联和CModel验证。** 新入口 [triton2tpu-compile](MODEL_COMPILER.md) 重新验证48个TTIR、处理逻辑shape/权重命名并组装单一Top模块；受控模型与三张真实权重图片均通过，旧03/04原型和基准保留。
@@ -96,8 +102,8 @@ bash 01-environment-validation/scripts/cmodel.sh python \
 分析采用关于 `program_id` 和 lane 的整数仿射表达式，覆盖整个启动范围，而非抽查少量索引。当前规则要求：
 
 1. 真实有效地址为 `program_id * block + lane`，Mask 为该地址 `< N`。
-2. 二元模式的两次 load 分别读取 X/Y，且地址和 Mask 一致；独立 ReLU 读取一个输入。
-3. 计算为下表所列模式，所有浮点计算均不使用 fast-math；组合模式必须是连通的 Add→ReLU。
+2. load 从 X/Y 按统一地址和 Mask 读取；已加载值及中间值可复用。
+3. 计算由下表操作构成连通的 SSA 表达式 DAG，所有保留算术均贡献到输出，且不使用 fast-math。
 4. 一次 store 将该结果按同一地址和 Mask 写入 Z。
 5. 启动参数完整覆盖输出，索引计算不会溢出受支持的 i32 范围。
 
@@ -109,11 +115,11 @@ bash 01-environment-validation/scripts/cmodel.sh python \
 | `arith.maxnumf(x,0)` / `arith.maximumf(x,0)` | 有限值契约下的 `top.Relu`，零可在任一侧 |
 | `addf` 的结果连接 `maxnumf` / `maximumf` | `top.Add → top.Relu` |
 
-通过分析后，Pattern 直接根据 SSA 数据关系构造 `func.func @main`、Top 输入及计算操作和返回。函数名、SSA 名称不参与识别，尤其不能把 Sub 的操作数排序。独立 ReLU 不需要第二个实际输入；未支持 Sub→ReLU、Mul→ReLU 或任意多层逐元素图。
+通过分析后，Pattern 直接根据 SSA 数据关系构造 `func.func @main`、Top 输入及计算操作和返回。函数名、SSA 名称不参与识别，尤其不能把 Sub 的操作数排序。独立 ReLU 或 x*x 等表达式不需要第二个实际输入；现在支持由这些操作构成的多层组合，仍不支持任意标量常量和广播。
 
 原生 Pass 保留 Add→ReLU 两个操作，官方 Top 优化随后可融合为 `top.Add {do_relu=true}`；没有绕过 TTIR 中的连接关系直接按模式标签构造融合算子。后续 CV181X BF16 lowering 是单独的目标精度阶段；当前精确数值案例使用可由 BF16 精确表示的小整数，不能泛化为任意 FP32 位级等价。
 
-错误索引、错误 Mask、重复输入、额外计算和未支持操作会报告诊断并使 Pass 失败；不回退到 Python 转换器。
+错误索引、错误 Mask、不贡献到输出的额外算术和未支持操作会报告诊断并使 Pass 失败；不回退到 Python 转换器。
 
 ## 两端 Dialect 的工程边界
 
@@ -127,7 +133,7 @@ bash 01-environment-validation/scripts/cmodel.sh python \
 
 ## 已验证的结果
 
-- 当前131项检查（逐元素42、Conv47、Pool/FC/View26、模型图16）通过；完整ResNet18结果见 [原生模型记录](MODEL_COMPILER.md)。以下保留此前迁移阶段的结果入口。
+- 以下为迁移阶段历史记录；当前222项检查，最新结果见上述P1说明。原131项检查（逐元素42、Conv47、Pool/FC/View26、模型图16）通过；完整ResNet18结果见 [原生模型记录](MODEL_COMPILER.md)。以下保留此前迁移阶段的结果入口。
 
 - CTest 通过，包含39项检查：五种模式的真实 N=256/1025、SSA 重命名、Sub 操作数顺序、ReLU 零阈值、最大值语义、文本往返，以及错误地址/Mask/输入/算术/启动参数、断开组合连接等拒绝案例。包括原 Python 阶段的全部5个真实语义负例。
 - [pointwise-native-verified/report.json](results/pointwise-native-verified/report.json)：10例均经 C++ Pass→官方 Top 优化→BF16 lowering→后端 codegen→CModel；[结果摘要](results/pointwise-native-verified/SUMMARY.md)。

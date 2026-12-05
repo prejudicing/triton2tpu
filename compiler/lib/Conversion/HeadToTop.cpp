@@ -51,13 +51,14 @@ struct PoolPass:PassWrapper<PoolPass,OperationPass<ModuleOp>> {
   void getDependentDialects(DialectRegistry &r) const override { r.insert<top::TopDialect,func::FuncDialect>(); }
   ListOption<int64_t> shape{*this,"input-shape"},kernel{*this,"kernel-shape"},strides{*this,"strides"},pads{*this,"pads"};
   Option<int64_t> grid{*this,"grid",llvm::cl::init(0)},block{*this,"block",llvm::cl::init(0)};
+  Option<bool> low{*this,"low-precision",llvm::cl::init(false)};
   Option<bool> disjoint{*this,"disjoint-io",llvm::cl::init(false)},finite{*this,"finite-values",llvm::cl::init(false)};
   Option<std::string> layout{*this,"layout",llvm::cl::init("NCHW")};
   void runOnOperation() override {
     auto module=getOperation();auto fn=source(module);
     if(!fn || layout!="NCHW") { module.emitError("requires one NCHW TTIR pool function");return signalPassFailure(); }
     PoolContract c;c.input.assign(shape.begin(),shape.end());c.kernel.assign(kernel.begin(),kernel.end());
-    c.strides.assign(strides.begin(),strides.end());c.pads.assign(pads.begin(),pads.end());c.grid=grid;c.block=block;c.disjoint=disjoint;c.finite=finite;
+    c.strides.assign(strides.begin(),strides.end());c.pads.assign(pads.begin(),pads.end());c.grid=grid;c.block=block;c.disjoint=disjoint;c.finite=finite;c.lowPrecision=low;
     PoolProof p;if(failed(analyzePool(fn,c,p))) return signalPassFailure();
     if(failed(rewrite(module,[c,p](ttir::FuncOp fn,PatternRewriter &r) {
       auto x=RankedTensorType::get(c.input,r.getF32Type()),y=RankedTensorType::get(p.output,r.getF32Type());

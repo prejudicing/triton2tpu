@@ -1,0 +1,764 @@
+{
+  "source": "examples/generic_model/pointwise_extended.py",
+  "source_sha256": "ca609937bfbc6c9e7dffe8df5efe649ab1238542f00a53ac78613806f4b1e629",
+  "triton": "3.9.0",
+  "frontend": "static-symbolic",
+  "enable_fp_fusion": false,
+  "kernels": [
+    {
+      "file": "scale_bias-256.ttir",
+      "entry": "scale_bias",
+      "n": 256,
+      "inputs": [
+        "x"
+      ],
+      "operations": [
+        "MulConst",
+        "AddConst"
+      ],
+      "scalar_values": [
+        2.0,
+        1.0
+      ],
+      "invocation": {
+        "arguments": [
+          {
+            "name": "destination",
+            "role": "output",
+            "shape": [
+              256
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              256
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 256,
+          "MODE": 0,
+          "ALPHA": 2.0,
+          "BETA": 1.0,
+          "BLOCK": 256
+        },
+        "grid": [
+          1
+        ],
+        "block": 256,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": false
+      },
+      "sha256": "e999c6b8d1865997b9c3fd970a45a4f66157667374a46bb60efe7e07cc177573"
+    },
+    {
+      "file": "scale_bias-1025.ttir",
+      "entry": "scale_bias",
+      "n": 1025,
+      "inputs": [
+        "x"
+      ],
+      "operations": [
+        "MulConst",
+        "AddConst"
+      ],
+      "scalar_values": [
+        2.0,
+        1.0
+      ],
+      "invocation": {
+        "arguments": [
+          {
+            "name": "destination",
+            "role": "output",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 1025,
+          "MODE": 0,
+          "ALPHA": 2.0,
+          "BETA": 1.0,
+          "BLOCK": 256
+        },
+        "grid": [
+          5
+        ],
+        "block": 256,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": false
+      },
+      "sha256": "2b907b6e2f2d10dec367bb1a3a57ec75d6d185905165117fcba063c1130929b2"
+    },
+    {
+      "file": "reverse_sub-1025.ttir",
+      "entry": "reverse_sub",
+      "n": 1025,
+      "inputs": [
+        "x"
+      ],
+      "operations": [
+        "SubConst"
+      ],
+      "scalar_values": [
+        2.0
+      ],
+      "invocation": {
+        "arguments": [
+          {
+            "name": "destination",
+            "role": "output",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 1025,
+          "MODE": 1,
+          "ALPHA": 2.0,
+          "BETA": 2.0,
+          "BLOCK": 256
+        },
+        "grid": [
+          5
+        ],
+        "block": 256,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": false
+      },
+      "sha256": "05ac7708325d202302f2356ddd9761a75b67f482b6274e4524d86352f8de8dd0"
+    },
+    {
+      "file": "subtract-1025.ttir",
+      "entry": "subtract",
+      "n": 1025,
+      "inputs": [
+        "x"
+      ],
+      "operations": [
+        "SubConst"
+      ],
+      "scalar_values": [
+        2.0
+      ],
+      "invocation": {
+        "arguments": [
+          {
+            "name": "destination",
+            "role": "output",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 1025,
+          "MODE": 2,
+          "ALPHA": 2.0,
+          "BETA": 2.0,
+          "BLOCK": 256
+        },
+        "grid": [
+          5
+        ],
+        "block": 256,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": false
+      },
+      "sha256": "5b0d8b8d1278085b503209087b5e43334a147aaa6fb8d6585e9a386c7cef9437"
+    },
+    {
+      "file": "constant_left-1025.ttir",
+      "entry": "constant_left",
+      "n": 1025,
+      "inputs": [
+        "x"
+      ],
+      "operations": [
+        "MulConst",
+        "AddConst"
+      ],
+      "scalar_values": [
+        -2.0,
+        0.5
+      ],
+      "invocation": {
+        "arguments": [
+          {
+            "name": "destination",
+            "role": "output",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 1025,
+          "MODE": 3,
+          "ALPHA": -2.0,
+          "BETA": 0.5,
+          "BLOCK": 256
+        },
+        "grid": [
+          5
+        ],
+        "block": 256,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": false
+      },
+      "sha256": "6abfeebe8f539e66b64008259696ca29ede3344c66a82f8de8c27a7d648fbad0"
+    },
+    {
+      "file": "scalar_dag-1025.ttir",
+      "entry": "scalar_dag",
+      "n": 1025,
+      "inputs": [
+        "x"
+      ],
+      "operations": [
+        "AddConst",
+        "SubConst",
+        "Mul"
+      ],
+      "scalar_values": [
+        1.0,
+        1.0
+      ],
+      "invocation": {
+        "arguments": [
+          {
+            "name": "destination",
+            "role": "output",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 1025,
+          "MODE": 4,
+          "ALPHA": 2.0,
+          "BETA": 1.0,
+          "BLOCK": 256
+        },
+        "grid": [
+          5
+        ],
+        "block": 256,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": false
+      },
+      "sha256": "7dc1a54c33314750c1e4474bb9338ca48103a95e95d34d44e8008cbdffe586f9"
+    },
+    {
+      "file": "scalar_relu-1025.ttir",
+      "entry": "scalar_relu",
+      "n": 1025,
+      "inputs": [
+        "x"
+      ],
+      "operations": [
+        "MulConst",
+        "AddConst",
+        "Relu"
+      ],
+      "scalar_values": [
+        2.0,
+        1.0
+      ],
+      "invocation": {
+        "arguments": [
+          {
+            "name": "destination",
+            "role": "output",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 1025,
+          "MODE": 5,
+          "ALPHA": 2.0,
+          "BETA": 1.0,
+          "BLOCK": 256
+        },
+        "grid": [
+          5
+        ],
+        "block": 256,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": true
+      },
+      "sha256": "2832d489843c1945b39fb76b884cd698fca476ebcadf5b9cfd8eeac482dfbf8d"
+    },
+    {
+      "file": "precise_constant-1025.ttir",
+      "entry": "precise_constant",
+      "n": 1025,
+      "inputs": [
+        "x"
+      ],
+      "operations": [
+        "AddConst"
+      ],
+      "scalar_values": [
+        3.1415927410125732
+      ],
+      "invocation": {
+        "arguments": [
+          {
+            "name": "destination",
+            "role": "output",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 1025,
+          "MODE": 6,
+          "ALPHA": 3.1415927410125732,
+          "BETA": 1.0,
+          "BLOCK": 256
+        },
+        "grid": [
+          5
+        ],
+        "block": 256,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": false
+      },
+      "sha256": "bf987a4f17ef4e7f54ed8839d643a874d6ead803f5b93063e3c35be49b6bcf1d"
+    },
+    {
+      "file": "left_add-1025.ttir",
+      "entry": "left_add",
+      "n": 1025,
+      "inputs": [
+        "x"
+      ],
+      "operations": [
+        "AddConst"
+      ],
+      "scalar_values": [
+        0.5
+      ],
+      "invocation": {
+        "arguments": [
+          {
+            "name": "destination",
+            "role": "output",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 1025,
+          "MODE": 7,
+          "ALPHA": 0.5,
+          "BETA": 1.0,
+          "BLOCK": 256
+        },
+        "grid": [
+          5
+        ],
+        "block": 256,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": false
+      },
+      "sha256": "5945b63b411a3d5c4438fb5e376ea52b39bb0cc01f7e07dd2541aee6717e6bf1"
+    },
+    {
+      "file": "identity-1025.ttir",
+      "entry": "identity",
+      "n": 1025,
+      "inputs": [
+        "x"
+      ],
+      "operations": [
+        "AddConst"
+      ],
+      "scalar_values": [
+        0.0
+      ],
+      "invocation": {
+        "arguments": [
+          {
+            "name": "destination",
+            "role": "output",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 1025,
+          "MODE": 0,
+          "ALPHA": 1.0,
+          "BETA": 0.0,
+          "BLOCK": 256
+        },
+        "grid": [
+          5
+        ],
+        "block": 256,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": false
+      },
+      "sha256": "39815673a5d74f5974e13bb6c16aa5b387b01fabdc10bfeb7d1c196dd50c4938"
+    },
+    {
+      "file": "copy_input-1025.ttir",
+      "entry": "copy_input",
+      "n": 1025,
+      "inputs": [
+        "x"
+      ],
+      "operations": [
+        "Copy"
+      ],
+      "scalar_values": [],
+      "invocation": {
+        "arguments": [
+          {
+            "name": "X",
+            "role": "input",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "destination",
+            "role": "output",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 1025,
+          "BLOCK": 256
+        },
+        "grid": [
+          5
+        ],
+        "block": 256,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": false
+      },
+      "sha256": "ee4bfb2be1839156e265f0536fbfe18ccb8baadb6807bfaaef93a82037ae18cf"
+    },
+    {
+      "file": "three_inputs-1025.ttir",
+      "entry": "three_inputs",
+      "n": 1025,
+      "inputs": [
+        "x",
+        "y",
+        "z"
+      ],
+      "operations": [
+        "Sub",
+        "Mul"
+      ],
+      "scalar_values": [],
+      "invocation": {
+        "arguments": [
+          {
+            "name": "out",
+            "role": "output",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "A",
+            "role": "input",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "B",
+            "role": "input",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "C",
+            "role": "input",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 1025,
+          "BLOCK": 256
+        },
+        "grid": [
+          5
+        ],
+        "block": 256,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": false
+      },
+      "sha256": "1cbc14b6f37bdec0f1fe06e7c803d73a17051f04b34d23a08322446144bf2fce"
+    },
+    {
+      "file": "four_inputs-256.ttir",
+      "entry": "four_inputs",
+      "n": 256,
+      "inputs": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ],
+      "operations": [
+        "Add",
+        "Sub",
+        "Mul"
+      ],
+      "scalar_values": [],
+      "invocation": {
+        "arguments": [
+          {
+            "name": "A",
+            "role": "input",
+            "shape": [
+              256
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "out",
+            "role": "output",
+            "shape": [
+              256
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "B",
+            "role": "input",
+            "shape": [
+              256
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "C",
+            "role": "input",
+            "shape": [
+              256
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "D",
+            "role": "input",
+            "shape": [
+              256
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 256,
+          "BLOCK": 256
+        },
+        "grid": [
+          1
+        ],
+        "block": 256,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": false
+      },
+      "sha256": "4ebd91f56e47949546608c4eaf53d9febf4861ea442d30751cf964be717f88e9"
+    },
+    {
+      "file": "four_inputs-1025.ttir",
+      "entry": "four_inputs",
+      "n": 1025,
+      "inputs": [
+        "x",
+        "y",
+        "z",
+        "w"
+      ],
+      "operations": [
+        "Add",
+        "Sub",
+        "Mul"
+      ],
+      "scalar_values": [],
+      "invocation": {
+        "arguments": [
+          {
+            "name": "A",
+            "role": "input",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "out",
+            "role": "output",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "B",
+            "role": "input",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "C",
+            "role": "input",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          },
+          {
+            "name": "D",
+            "role": "input",
+            "shape": [
+              1025
+            ],
+            "dtype": "float32"
+          }
+        ],
+        "specialization": {
+          "N": 1025,
+          "BLOCK": 256
+        },
+        "grid": [
+          5
+        ],
+        "block": 256,
+        "aliasing": "disjoint",
+        "layout": "contiguous",
+        "finite_values": false
+      },
+      "sha256": "22b3f0177bf1d9f193b253407364f9cc0d18a19f6d8356936c40429581ffbd04"
+    }
+  ]
+}

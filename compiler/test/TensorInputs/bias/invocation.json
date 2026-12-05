@@ -1,0 +1,69 @@
+{
+  "arguments": [
+    {
+      "name": "X",
+      "role": "input",
+      "shape": [
+        3,
+        13
+      ],
+      "logical_shape": [
+        3,
+        13
+      ],
+      "strides": [
+        13,
+        1
+      ],
+      "offset": 0,
+      "dtype": "float32"
+    },
+    {
+      "name": "Y",
+      "role": "input",
+      "shape": [
+        13
+      ],
+      "logical_shape": [
+        13
+      ],
+      "strides": [
+        1
+      ],
+      "offset": 0,
+      "dtype": "float32"
+    },
+    {
+      "name": "Z",
+      "role": "output",
+      "shape": [
+        3,
+        13
+      ],
+      "logical_shape": [
+        3,
+        13
+      ],
+      "strides": [
+        13,
+        1
+      ],
+      "offset": 0,
+      "dtype": "float32"
+    }
+  ],
+  "specialization": {
+    "N": 39,
+    "C": 13,
+    "BLOCK": 64,
+    "MODE": 0
+  },
+  "grid": [
+    1
+  ],
+  "block": 64,
+  "aliasing": "disjoint",
+  "layout": "contiguous",
+  "finite_values": true,
+  "precision_policy": "strict"
+}

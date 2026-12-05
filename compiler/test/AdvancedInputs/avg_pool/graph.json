@@ -1,0 +1,51 @@
+{
+  "nodes": [
+    {
+      "name": "x",
+      "op": "input",
+      "shape": [
+        2,
+        3,
+        7,
+        9
+      ],
+      "logical_shape": [
+        2,
+        3,
+        7,
+        9
+      ],
+      "dtype": "float16",
+      "strides": [
+        189,
+        63,
+        9,
+        1
+      ],
+      "offset": 0
+    },
+    {
+      "name": "pool_0",
+      "op": "kernel",
+      "inputs": [
+        "x"
+      ],
+      "shape": [
+        2,
+        3,
+        4,
+        9
+      ],
+      "dtype": "float16"
+    }
+  ],
+  "outputs": [
+    "pool_0"
+  ],
+  "output_names": {
+    "output_0": "pool_0"
+  },
+  "finite_values": true,
+  "frontend": "static-symbolic-v1",
+  "precision_policy": "bf16"
+}

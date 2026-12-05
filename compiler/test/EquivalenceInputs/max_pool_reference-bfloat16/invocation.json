@@ -1,0 +1,78 @@
+{
+  "arguments": [
+    {
+      "name": "X",
+      "role": "input",
+      "shape": [
+        2,
+        3,
+        7,
+        9
+      ],
+      "logical_shape": [
+        2,
+        3,
+        7,
+        9
+      ],
+      "strides": [
+        189,
+        63,
+        9,
+        1
+      ],
+      "offset": 0,
+      "dtype": "bfloat16"
+    },
+    {
+      "name": "Z",
+      "role": "output",
+      "shape": [
+        2,
+        3,
+        4,
+        9
+      ],
+      "logical_shape": [
+        2,
+        3,
+        4,
+        9
+      ],
+      "strides": [
+        108,
+        36,
+        9,
+        1
+      ],
+      "offset": 0,
+      "dtype": "bfloat16"
+    }
+  ],
+  "specialization": {
+    "N": 2,
+    "C": 3,
+    "HI": 7,
+    "WI": 9,
+    "HO": 4,
+    "WO": 9,
+    "KH": 2,
+    "KW": 3,
+    "SH": 2,
+    "SW": 1,
+    "PT": 1,
+    "PL": 1,
+    "PB": 0,
+    "PR": 1,
+    "AVERAGE": false,
+    "BLOCK": 64
+  },
+  "grid": [
+    4
+  ],
+  "block": 64,
+  "aliasing": "disjoint",
+  "layout": "contiguous",
+  "finite_values": true,
+  "precision_policy": "bf16"
+}

@@ -1,0 +1,138 @@
+{
+  "versions": {
+    "torch": "2.15.0",
+    "triton": "3.9.0"
+  },
+  "kernels": [
+    {
+      "name": "bias",
+      "entry": "add_bias",
+      "source": "examples/generic_model/tensor_features.py",
+      "source_sha256": "d38d252c6f7f771afd3c5742463bc39de05b073a8440a5154d43ea646f84d032",
+      "sha256": {
+        "kernel.ttir": "d34b0cad3b235792905f62430215c55f0cab7c33246aae9d26ba71758a5f8ae9",
+        "invocation.json": "5dd66dc4061efd0d0c70ffa676183250db5f63be368f4073637a27121e88f99e"
+      }
+    },
+    {
+      "name": "rank3",
+      "entry": "add",
+      "source": "examples/generic_model/tensor_features.py",
+      "source_sha256": "d38d252c6f7f771afd3c5742463bc39de05b073a8440a5154d43ea646f84d032",
+      "sha256": {
+        "kernel.ttir": "5c49b70f77e9abcb6dcecfd2c6d94a80a33b91cd363105e86feae7b8cd4a7e73",
+        "invocation.json": "abe04260de255fd3d35a4adceb53e8b51cb829ce0fb59e154e30afd54ffacede"
+      }
+    },
+    {
+      "name": "transpose",
+      "entry": "transpose_local",
+      "source": "examples/generic_model/tensor_features.py",
+      "source_sha256": "d38d252c6f7f771afd3c5742463bc39de05b073a8440a5154d43ea646f84d032",
+      "sha256": {
+        "kernel.ttir": "eb095a89ff99128f936ee9667151fe4c892b9e2206ab34e9b617eecfeaf7149a",
+        "invocation.json": "c9a3fe5e8a58dd1b5cd598be7fe622d064bb9d4baa896b7a6a545c716024edca"
+      }
+    },
+    {
+      "name": "transpose3",
+      "entry": "rank3_transpose",
+      "source": "examples/generic_model/tensor_features.py",
+      "source_sha256": "d38d252c6f7f771afd3c5742463bc39de05b073a8440a5154d43ea646f84d032",
+      "sha256": {
+        "kernel.ttir": "6ab9393021fad9990ff790a58aa0e4cc648c7c1b2564c131cc3620fcd16c9b86",
+        "invocation.json": "1c44d059c60921debe1fd22e541b43e6e3c9daa1ddf49910d77a2058e083c2fc"
+      }
+    },
+    {
+      "name": "stride",
+      "entry": "strided_copy",
+      "source": "examples/generic_model/tensor_features.py",
+      "source_sha256": "d38d252c6f7f771afd3c5742463bc39de05b073a8440a5154d43ea646f84d032",
+      "sha256": {
+        "kernel.ttir": "6357595975702a54ecbdc8c5a6dff60a7f2cd4bc1882aa04ad264757e75699fc",
+        "invocation.json": "8ff7348769be7d1f3054a2eaf9bb93fe22184bb5e22e445e25673be38b076aaf"
+      }
+    },
+    {
+      "name": "outer",
+      "entry": "outer_add",
+      "source": "examples/generic_model/tensor_features.py",
+      "source_sha256": "d38d252c6f7f771afd3c5742463bc39de05b073a8440a5154d43ea646f84d032",
+      "sha256": {
+        "kernel.ttir": "fe3483bc81f89d60fb882fc8ba2fd23e1f1f72072b8d1a1387ac755f3287bbf9",
+        "invocation.json": "f59467098baa1c0ca64dcae70403e18fcae943c4bd56d6e48ea474d2dfb7ad7a"
+      }
+    },
+    {
+      "name": "where",
+      "entry": "general_where",
+      "source": "examples/generic_model/tensor_features.py",
+      "source_sha256": "d38d252c6f7f771afd3c5742463bc39de05b073a8440a5154d43ea646f84d032",
+      "sha256": {
+        "kernel.ttir": "c4697791bc6ada329834b57abd90cb5b87b6fc3faaa3dcd2247a5a6a133a7137",
+        "invocation.json": "edb44dba77d7a16eb6f31dccc5fa9fe9a809ebc4b25ab7f82df4a612104fecbb"
+      }
+    },
+    {
+      "name": "and",
+      "entry": "logical_and",
+      "source": "examples/generic_model/tensor_features.py",
+      "source_sha256": "d38d252c6f7f771afd3c5742463bc39de05b073a8440a5154d43ea646f84d032",
+      "sha256": {
+        "kernel.ttir": "33a5a32660fe91bedb83e23ae3e75cb81ce7abb9ea022d1f6ac810fdd6b66017",
+        "invocation.json": "00b59c5d07fc0ba09586ab19f652fcb5ddbc121c2ea05a2e157af61087889db7"
+      }
+    },
+    {
+      "name": "bool",
+      "entry": "boolean_output",
+      "source": "examples/generic_model/tensor_features.py",
+      "source_sha256": "d38d252c6f7f771afd3c5742463bc39de05b073a8440a5154d43ea646f84d032",
+      "sha256": {
+        "kernel.ttir": "0282ffc6dbb4bc13cde56fe9a8394a4fc4db1dabeafe811bb821897e5505b88e",
+        "invocation.json": "4e3e64a619153595dfc486493765f36a33cd67b5f1a5effb383cd1d2c0bd7da7"
+      }
+    },
+    {
+      "name": "half",
+      "entry": "fp32_accumulate",
+      "source": "examples/generic_model/tensor_features.py",
+      "source_sha256": "d38d252c6f7f771afd3c5742463bc39de05b073a8440a5154d43ea646f84d032",
+      "sha256": {
+        "kernel.ttir": "1c8c635a0b95e7ccd5e8e161cf0182f190813cfbe2110babfda1db170555e12f",
+        "invocation.json": "2d481153bb7e6834b2f8d086a118965f679c612539e10eccd3d1cd0548e3704f"
+      }
+    },
+    {
+      "name": "bf16",
+      "entry": "fp32_accumulate",
+      "source": "examples/generic_model/tensor_features.py",
+      "source_sha256": "d38d252c6f7f771afd3c5742463bc39de05b073a8440a5154d43ea646f84d032",
+      "sha256": {
+        "kernel.ttir": "1be4e6d70a140367e7a9180398f5d98ab758ddb9d9dbbfc1471cc55a4caf2660",
+        "invocation.json": "4f46d25e00e808c42bfaf03bba3a7ba0c610c2c75426719d7695ef10ec43e401"
+      }
+    },
+    {
+      "name": "cast",
+      "entry": "cast_f16",
+      "source": "examples/generic_model/tensor_features.py",
+      "source_sha256": "d38d252c6f7f771afd3c5742463bc39de05b073a8440a5154d43ea646f84d032",
+      "sha256": {
+        "kernel.ttir": "4ff0950c1ff959adc50b4309900eb6648fffacce438c24b44d39e942b6fe92c2",
+        "invocation.json": "2459da06d81f34dc20268d90480e33839de88f4682df85d73009dcd10368eac3"
+      }
+    },
+    {
+      "name": "half-matmul",
+      "entry": "matmul",
+      "source": "examples/generic_model/matmul.py",
+      "source_sha256": "1b7e9705f0c9a238f659ccfda2d59c9698caa3b006256639dd22eba2f2c04bcd",
+      "sha256": {
+        "kernel.ttir": "e609d1b11813386762a17db5bc6dec327374183a39ce42f35653178ce8203f0d",
+        "invocation.json": "9d7c43259d5a50973326a99a7d675e93c4bad0ac0e2b2a10a7a25fdecbcf5556"
+      }
+    }
+  ]
+}
