@@ -1,4 +1,5 @@
 #include "triton2tpu/Conversion/Structured.h"
+#include "triton2tpu/Conversion/TensorToTop.h"
 #include "triton2tpu/IR/Dialects.h"
 #include "triton2tpu/Analysis/SelectAnalysis.h"
 #include "mlir/Dialect/Arith/IR/Arith.h"
@@ -23,8 +24,8 @@ struct RowValue {
   Value tensor;
 };
 }
-LogicalResult convertRows(ModuleOp module,ArrayRef<int64_t> shape,ArrayRef<int64_t> output,
-    int64_t grid,int64_t block,bool finite) {
+static LogicalResult convertRowsImpl(ModuleOp module,ArrayRef<int64_t> shape,ArrayRef<int64_t> output,
+    int64_t grid,int64_t block,bool finite,const TensorContract *contract) {
   auto fn=*module.getOps<ttir::FuncOp>().begin();
   auto fail=[&](Operation *op,const Twine &why)->LogicalResult{return op->emitError("row semantics: ")<<why;};
   if(shape.size()!=2 || output.size()!=2 || shape[0]<=0 || shape[1]<=0 || __int128(shape[0])*shape[1]>INT32_MAX || grid!=shape[0] || block<shape[1] ||
@@ -36,7 +37,10 @@ LogicalResult convertRows(ModuleOp module,ArrayRef<int64_t> shape,ArrayRef<int64
   OpBuilder b(module.getContext());b.setInsertionPoint(fn);
   auto type=[&](int64_t cols){return RankedTensorType::get({r,cols},b.getF32Type());};
   unsigned outputArgument=fn.getBody().front().getNumArguments()-1;
-  SmallVector<Type> inputTypes(outputArgument,type(c));
+  SmallVector<Type> inputTypes;
+  for(unsigned i=0;i<outputArgument;++i)if(!contract || contract->arguments[i].role=="input")inputTypes.push_back(contract?RankedTensorType::get(contract->arguments[i].shape,b.getF32Type()):type(c));
+  bool low=contract && contract->bf16Policy;
+  if(contract)for(auto &a:contract->arguments)if(a.offset || (a.dtype!="float32" && !low))return fail(fn,"row dtype/offset requires supported source precision and contiguous storage");
   auto main=b.create<func::FuncOp>(fn.getLoc(),"main",b.getFunctionType(inputTypes,{type(output[1])}));
   auto *entry=main.addEntryBlock();b.setInsertionPointToStart(entry);
   int ordinal=0;
@@ -47,12 +51,34 @@ LogicalResult convertRows(ModuleOp module,ArrayRef<int64_t> shape,ArrayRef<int64
   };
   auto attr=[&](StringRef name,Attribute value){return b.getNamedAttr(name,value);};
   SmallVector<Value> inputs;
-  for(auto [i,arg]:llvm::enumerate(entry->getArguments())) {
-    Value v=emit("top.Input",arg,c,{attr("do_preprocess",b.getBoolAttr(false))});
-    v.getDefiningOp()->setLoc(NameLoc::get(b.getStringAttr(i==0?"X":i==1?"Y":"X"+std::to_string(i))));inputs.push_back(v);
+  auto shaped=[&](StringRef op,ValueRange operands,ArrayRef<int64_t> shape,ArrayRef<NamedAttribute> attrs={}) {
+    OperationState state(NameLoc::get(b.getStringAttr("row_"+std::to_string(ordinal++))),op);state.addOperands(operands);state.addTypes(RankedTensorType::get(shape,b.getF32Type()));state.addAttributes(attrs);return b.create(state)->getResult(0);
+  };
+  auto copy=[&](Value v,int64_t cols){return emit("top.Copy",v,cols,{attr("shape",b.getI64ArrayAttr({1,1,r,cols})),attr("input_stride",b.getI64ArrayAttr({r*cols,r*cols,cols,1})),attr("output_stride",b.getI64ArrayAttr({r*cols,r*cols,cols,1}))});};
+  SmallVector<bool> broadcastInput;unsigned runtimeInput=0;
+  for(unsigned i=0;i<outputArgument;++i) {
+    auto a=contract?contract->arguments[i]:TensorArgument{{r,c},"float32","input",0};
+    int64_t size=1;for(auto d:a.shape)size*=d;
+    bool broadcast=contract && size==c && a.shape.back()==c && (r>1 || a.shape.size()==1);
+    if(size!=r*c && !broadcast)return fail(fn,"row inputs must share rows or broadcast the last dimension");
+    broadcastInput.push_back(broadcast);
+    Value v;
+    if(a.role=="input"){v=shaped("top.Input",entry->getArgument(runtimeInput),a.shape,{attr("do_preprocess",b.getBoolAttr(false))});v.getDefiningOp()->setLoc(NameLoc::get(b.getStringAttr(runtimeInput==0?"X":runtimeInput==1?"Y":"X"+std::to_string(runtimeInput))));++runtimeInput;}
+    else {v=shaped("top.Weight",{},a.shape);v.getDefiningOp()->setLoc(NameLoc::get(b.getStringAttr(a.role=="weight"?"W":"B")));}
+    auto target=SmallVector<int64_t>{broadcast?1:r,c};
+    if(cast<RankedTensorType>(v.getType()).getShape()!=ArrayRef<int64_t>(target))v=shaped("top.Reshape",v,target,{attr("shape",b.getI64ArrayAttr(target))});
+    if(broadcast && r!=1)v=copy(emit("top.Tile",v,c,{attr("tile",b.getI64ArrayAttr({r,1}))}),c);
+    inputs.push_back(v);
   }
   llvm::DenseMap<Value,RowValue> values;
   for(auto [i,v]:llvm::enumerate(fn.getBody().front().getArguments())) {RowValue a;a.kind=RowValue::Pointer;a.argument=i;values[v]=a;}
+  auto scalar=[&](double v){return shaped("top.Weight",{},SmallVector<int64_t>{1,1},{attr("t2t.scalar_value",b.getF32FloatAttr(v))});};
+  auto materialize=[&](RowValue v,int64_t cols)->Value{
+    Value x=v.tensor?v.tensor:scalar(v.constant);auto sh=cast<RankedTensorType>(x.getType()).getShape();
+    if(sh[0]==r && sh[1]==cols)return x;
+    return copy(emit("top.Tile",x,cols,{attr("tile",b.getI64ArrayAttr({r/sh[0],cols/sh[1]}))}),cols);
+  };
+  auto zero=[&](Value x,int64_t cols){return emit("top.CompareConst",emit("top.Abs",x,cols),cols,{attr("mode",b.getStringAttr("Equal")),attr("const_val",b.getF64FloatAttr(0.)),attr("inversed",b.getBoolAttr(false))});};
   Value returned;int stores=0;
   for(Operation &op:fn.getBody().front()) {
     if(isa<ttir::ReturnOp>(op))continue;
@@ -68,7 +94,7 @@ LogicalResult convertRows(ModuleOp module,ArrayRef<int64_t> shape,ArrayRef<int64
       Attribute a=k.getValue();
       if(auto d=dyn_cast<DenseElementsAttr>(a)) {
         if(!d.isSplat())return fail(&op,"requires splat constant");
-        if(d.getElementType().isF32())a=b.getF32FloatAttr(d.getSplatValue<APFloat>().convertToFloat());
+        if(isa<FloatType>(d.getElementType()))a=b.getF32FloatAttr(d.getSplatValue<APFloat>().convertToFloat());
         else if(d.getElementType().isInteger(32))a=b.getI32IntegerAttr(d.getSplatValue<APInt>().getSExtValue());
         else return fail(&op,"unsupported constant type");
       }
@@ -103,10 +129,14 @@ LogicalResult convertRows(ModuleOp module,ArrayRef<int64_t> shape,ArrayRef<int64
         return fail(&op,"mask must be col<columns");out.kind=RowValue::Mask;
     } else if(auto load=dyn_cast<ttir::LoadOp>(op)) {
       if(!op.getAttrs().empty() || in.size()!=3 || in[0].kind!=RowValue::Pointer || (in[0].argument<0 || unsigned(in[0].argument)>=outputArgument) ||
-         in[0].row!=c || in[0].lane!=1 || in[0].offset || in[1].kind!=RowValue::Mask || in[2].kind!=RowValue::Constant ||
-         load.getResult().getType()!=RankedTensorType::get({block},b.getF32Type()))
+         in[0].row!=(broadcastInput[in[0].argument]?0:c) || in[0].lane!=1 || in[0].offset || in[1].kind!=RowValue::Mask || in[2].kind!=RowValue::Constant ||
+         (!cast<RankedTensorType>(load.getResult().getType()).getElementType().isF32() && !low))
         return fail(&op,"load must cover each contiguous row with matching tail mask");
       out.kind=RowValue::Data;out.columns=c;out.tensor=inputs[in[0].argument];out.padding=in[2].constant;
+    } else if(isa<arith::ExtFOp,arith::TruncFOp>(op)) {
+      Type t=op.getResult(0).getType();if(auto ranked=dyn_cast<RankedTensorType>(t))t=ranked.getElementType();
+      if(!low || (!t.isF32() && !t.isF16() && !t.isBF16()) || in[0].kind!=RowValue::Data)return fail(&op,"row cast requires explicit bf16 policy and floating data");
+      out=in[0];out.tensor=copy(out.tensor,out.columns);
     } else if(auto select=dyn_cast<arith::SelectOp>(op);select && in[0].kind==RowValue::Mask) {
       if(in[1].kind!=RowValue::Data || in[1].columns!=c || in[2].kind!=RowValue::Constant)return fail(&op,"tail select must preserve valid row lanes");
       out=in[1];out.padding=in[2].constant;
@@ -133,15 +163,15 @@ LogicalResult convertRows(ModuleOp module,ArrayRef<int64_t> shape,ArrayRef<int64
       // Preserve mean as a native reduction. Scalar MulConst LUT lowering
       // produces a false non-zero deviation even for constant rows on CV181X.
       auto sum=in[0].tensor?in[0].tensor.getDefiningOp<top::ReduceOp>():top::ReduceOp();
-      if(isa<arith::DivFOp>(op) && in[0].kind==RowValue::Data && in[1].kind==RowValue::Constant &&
-         in[1].constant==double(c) && sum && sum.getMode()=="ReduceSum") {
+      if((isa<arith::DivFOp>(op) || isa<arith::MulFOp>(op)) && in[0].kind==RowValue::Data && in[1].kind==RowValue::Constant &&
+         in[1].constant==(isa<arith::DivFOp>(op)?double(c):double(float(1.0f/c))) && sum && sum.getMode()=="ReduceSum") {
         out=in[0];out.tensor=emit("top.Reduce",sum.getInput(),1,{attr("axes",b.getI64ArrayAttr({1})),attr("keepdims",b.getBoolAttr(true)),attr("mode",b.getStringAttr("ReduceMean"))});
         values[op.getResult(0)]=out;continue;
       }
       int64_t cols=std::max(in[0].columns,in[1].columns);
       SmallVector<Value> operands;
       for(auto a:in) {
-        if(a.kind==RowValue::Data)operands.push_back(a.tensor);
+        if(a.kind==RowValue::Data)operands.push_back(contract?materialize(a,cols):a.tensor);
         else {
           if(!std::isfinite(a.constant))return fail(&op,"non-finite arithmetic constant");
           OperationState state(NameLoc::get(b.getStringAttr("__t2t_const_"+std::to_string(ordinal++))),"top.Weight");
@@ -153,6 +183,11 @@ LogicalResult convertRows(ModuleOp module,ArrayRef<int64_t> shape,ArrayRef<int64
       StringRef name=isa<arith::AddFOp>(op)?"top.Add":isa<arith::SubFOp>(op)?"top.Sub":isa<arith::MulFOp>(op)?"top.Mul":"top.Div";
       out.kind=RowValue::Data;out.columns=cols;out.tensor=emit(name,operands,cols);
       out.padding=isa<arith::AddFOp>(op)?in[0].padding+in[1].padding:isa<arith::SubFOp>(op)?in[0].padding-in[1].padding:isa<arith::MulFOp>(op)?in[0].padding*in[1].padding:in[0].padding/in[1].padding;
+      // A reduced scalar has an unknown but finite valid value. Preserve
+      // identities for padded vector lanes without pretending it is NaN.
+      if(contract && in[1].kind==RowValue::Data && in[1].columns==1 && std::isnan(in[1].padding)) {
+        if((isa<arith::AddFOp,arith::SubFOp>(op) && std::isinf(in[0].padding)) || (isa<arith::MulFOp,arith::DivFOp>(op) && in[0].padding==0))out.padding=in[0].padding;
+      }
     } else if(isa<math::ExpOp,math::LogOp,math::SqrtOp,math::RsqrtOp,math::AbsFOp,arith::NegFOp>(op)) {
       if(in[0].kind!=RowValue::Data)return fail(&op,"math requires row data");
       if(auto fm=dyn_cast<arith::ArithFastMathInterface>(op);fm && fm.getFastMathFlagsAttr().getValue()!=arith::FastMathFlags::none)return fail(&op,"fastmath is not supported");
@@ -162,6 +197,22 @@ LogicalResult convertRows(ModuleOp module,ArrayRef<int64_t> shape,ArrayRef<int64
     } else if(auto cmp=dyn_cast<arith::CmpFOp>(op)) {
       if((in[0].kind!=RowValue::Data && in[0].kind!=RowValue::Constant) || (in[1].kind!=RowValue::Data && in[1].kind!=RowValue::Constant))return fail(&op,"data comparison requires tensor expressions or constants");
       out.kind=RowValue::Condition;
+      out.columns=std::max<int64_t>(1,std::max(in[0].columns,in[1].columns));
+      if(low) {
+        int64_t cols=out.columns;Value a=materialize(in[0],cols),d=materialize(in[1],cols);
+        Value anchor=in[0].tensor?a:d;
+        auto threshold=[&](RowValue v,Value x)->Value{if(v.tensor)return x;auto z=zero(anchor,cols),nz=zero(z,cols);if(v.constant==0)return emit("top.Mul",{z,nz},cols);return emit("top.Mul",{emit("top.Add",{z,nz},cols),x},cols);};
+        a=threshold(in[0],a);d=threshold(in[1],d);
+        auto diff=[&](Value x,Value y){return copy(emit("top.Sub",{x,y},cols),cols);};
+        switch(cmp.getPredicate()) {
+        case arith::CmpFPredicate::OGT:out.tensor=zero(zero(emit("top.Relu",diff(a,d),cols),cols),cols);break;
+        case arith::CmpFPredicate::OGE:out.tensor=zero(emit("top.Relu",diff(d,a),cols),cols);break;
+        case arith::CmpFPredicate::OLT:out.tensor=zero(zero(emit("top.Relu",diff(d,a),cols),cols),cols);break;
+        case arith::CmpFPredicate::OLE:out.tensor=zero(emit("top.Relu",diff(a,d),cols),cols);break;
+        case arith::CmpFPredicate::OEQ:out.tensor=zero(diff(a,d),cols);break;
+        case arith::CmpFPredicate::ONE:case arith::CmpFPredicate::UNE:out.tensor=zero(zero(diff(a,d),cols),cols);break;
+        default:return fail(&op,"unsupported row comparison");}
+      }
       double a=in[0].padding,d=in[1].padding;
       if(!std::isnan(a) && !std::isnan(d)) {
         switch(cmp.getPredicate()) {
@@ -174,6 +225,14 @@ LogicalResult convertRows(ModuleOp module,ArrayRef<int64_t> shape,ArrayRef<int64
       }
     } else if(auto select=dyn_cast<arith::SelectOp>(op)) {
       if(in[0].kind!=RowValue::Condition)return fail(&op,"select condition must be a proven data comparison");
+      if(low && in[0].tensor) {
+        out.kind=RowValue::Data;out.columns=std::max<int64_t>(in[0].columns,std::max(in[1].columns,in[2].columns));
+        if((in[1].kind==RowValue::Constant && !std::isfinite(in[1].constant)) || (in[2].kind==RowValue::Constant && !std::isfinite(in[2].constant)))return fail(&op,"general row selection needs finite branches");
+        auto mask=materialize(in[0],out.columns),yes=materialize(in[1],out.columns),no=materialize(in[2],out.columns);
+        out.tensor=emit("top.Add",{emit("top.Mul",{mask,yes},out.columns),emit("top.Mul",{zero(mask,out.columns),no},out.columns)},out.columns);
+        out.padding=std::isnan(in[0].padding)?std::numeric_limits<double>::quiet_NaN():in[0].padding?in[1].padding:in[2].padding;
+        values[op.getResult(0)]=out;continue;
+      }
       auto plan=analyzeSelect(select,[&](Value v)->SelectValue {
         auto it=values.find(v);if(it==values.end())return {};
         auto a=it->second;return {a.kind==RowValue::Data?a.tensor:Value(),a.kind==RowValue::Constant?b.getF32FloatAttr(a.constant):FloatAttr()};
@@ -186,6 +245,12 @@ LogicalResult convertRows(ModuleOp module,ArrayRef<int64_t> shape,ArrayRef<int64
       if(plan->scalar)attrs.push_back(attr(plan->operation=="top.LeakyRelu"?"alpha":"const_val",b.getF64FloatAttr(plan->scalar.getValueAsDouble())));
       out.kind=RowValue::Data;out.columns=cols;out.tensor=emit(plan->operation,operands,cols,attrs);
       if(!std::isnan(in[0].padding))out.padding=in[0].padding?in[1].padding:in[2].padding;
+    } else if(isa<arith::AndIOp,arith::OrIOp,arith::XOrIOp>(op) && low) {
+      if(in[0].kind!=RowValue::Condition || in[1].kind!=RowValue::Condition)return fail(&op,"row logical ops require comparisons");
+      out.kind=RowValue::Condition;out.columns=std::max(in[0].columns,in[1].columns);
+      out.tensor=emit(isa<arith::AndIOp>(op)?"top.Mul":isa<arith::OrIOp>(op)?"top.Max":"top.Sub",{materialize(in[0],out.columns),materialize(in[1],out.columns)},out.columns);
+      if(isa<arith::XOrIOp>(op))out.tensor=emit("top.Abs",out.tensor,out.columns);
+      if(!std::isnan(in[0].padding) && !std::isnan(in[1].padding))out.padding=isa<arith::AndIOp>(op)?bool(in[0].padding)&&bool(in[1].padding):isa<arith::OrIOp>(op)?bool(in[0].padding)||bool(in[1].padding):bool(in[0].padding)!=bool(in[1].padding);
     } else if(auto store=dyn_cast<ttir::StoreOp>(op)) {
       if(!op.getAttrs().empty() || in[0].kind!=RowValue::Pointer || in[0].argument!=int(outputArgument) || in[0].offset || in[1].kind!=RowValue::Data || in[1].columns!=output[1])return fail(&op,"incorrect store binding");
       if(output[1]==1) {
@@ -199,6 +264,11 @@ LogicalResult convertRows(ModuleOp module,ArrayRef<int64_t> shape,ArrayRef<int64
   if(returned.getDefiningOp<top::InputOp>()) {
     returned=emit("top.Copy",returned,c,{attr("shape",b.getI64ArrayAttr({1,1,r,c})),attr("input_stride",b.getI64ArrayAttr({r*c,r*c,c,1})),attr("output_stride",b.getI64ArrayAttr({r*c,r*c,c,1}))});
   }
+  if(contract) {
+    auto physical=RankedTensorType::get(contract->arguments.back().shape,b.getF32Type());
+    if(returned.getType()!=physical)returned=shaped("top.Reshape",returned,physical.getShape(),{attr("shape",b.getI64ArrayAttr(physical.getShape()))});
+    main.setType(b.getFunctionType(inputTypes,{physical}));
+  }
   returned.getDefiningOp()->setLoc(NameLoc::get(b.getStringAttr("result")));
   b.create<func::ReturnOp>(fn.getLoc(),returned);
   // Remove source branches subsumed by select recovery and unused input ops.
@@ -209,6 +279,20 @@ LogicalResult convertRows(ModuleOp module,ArrayRef<int64_t> shape,ArrayRef<int64
   module.setSymName("kernel");
   for(auto [key,value]:{std::pair{"module.chip","ALL"},{"module.platform","TPULANG"},{"module.state","TOP_F32"},{"module.top_run_mode","STATIC"},{"module.weight_file","weights.npz"}})module->setAttr(key,b.getStringAttr(value));
   return success();
+}
+}
+
+namespace triton2tpu {
+LogicalResult convertRows(ModuleOp m,ArrayRef<int64_t> x,ArrayRef<int64_t> y,int64_t grid,int64_t block,bool finite){return convertRowsImpl(m,x,y,grid,block,finite,nullptr);}
+LogicalResult convertTensorRows(ModuleOp module,const TensorContract &c) {
+  if(c.arguments.size()<2 || c.grid.size()!=3 || c.grid[1]!=1 || c.grid[2]!=1)return module.emitError("tensor rows require a one-dimensional static grid");
+  auto shape=c.arguments.front().shape;auto output=c.arguments.back().shape;
+  if(shape.size()<2 || shape.size()>3)return module.emitError("tensor rows require rank2/rank3 input");
+  int64_t rows=1,outputs=1;for(unsigned i=0;i+1<shape.size();++i)rows*=shape[i];for(auto d:output)outputs*=d;
+  if(outputs!=rows && outputs!=rows*shape.back())return module.emitError("tensor row output shape mismatch");
+  auto fn=*module.getOps<ttir::FuncOp>().begin();int64_t block=0;
+  for(auto range:fn.getBody().front().getOps<ttir::MakeRangeOp>()) {if(block && block!=range.getEnd())return fn.emitError("row ranges disagree");block=range.getEnd();}
+  return convertRowsImpl(module,{rows,shape.back()},{rows,outputs/rows},c.grid[0],block,c.finite,&c);
 }
 }
 

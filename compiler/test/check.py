@@ -69,7 +69,7 @@ assert 'tensor<1x5x5x41xf32>' in logical
 reject('logical shape count',tail,'logical-shape element count',logical_shape=[1,1,1,1024])
 accept('rank1 logical shape',tail,logical_shape=[1025])
 accept('rank2 logical shape',tail,logical_shape=[1,1025])
-reject('unsupported logical shape rank',tail,'logical-shape must be rank1, rank2 or rank4',logical_shape=[1,5,205])
+accept('rank3 logical shape',tail,logical_shape=[1,5,205])
 
 for operation, expected in [('sub',('Sub',)), ('mul',('Mul',)), ('relu',('Relu',)), ('add_relu',('Add','Relu'))]:
     for n, grid in [(256,1), (1025,5)]:

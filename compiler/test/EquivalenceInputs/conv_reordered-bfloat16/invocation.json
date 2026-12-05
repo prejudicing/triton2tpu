@@ -1,0 +1,119 @@
+{
+  "arguments": [
+    {
+      "name": "images",
+      "role": "input",
+      "shape": [
+        2,
+        2,
+        9,
+        10
+      ],
+      "logical_shape": [
+        2,
+        2,
+        9,
+        10
+      ],
+      "strides": [
+        180,
+        90,
+        10,
+        1
+      ],
+      "offset": 0,
+      "dtype": "bfloat16"
+    },
+    {
+      "name": "filters",
+      "role": "weight",
+      "shape": [
+        3,
+        2,
+        2,
+        3
+      ],
+      "logical_shape": [
+        3,
+        2,
+        2,
+        3
+      ],
+      "strides": [
+        12,
+        6,
+        3,
+        1
+      ],
+      "offset": 0,
+      "dtype": "bfloat16"
+    },
+    {
+      "name": "offsets",
+      "role": "bias",
+      "shape": [
+        3
+      ],
+      "logical_shape": [
+        3
+      ],
+      "strides": [
+        1
+      ],
+      "offset": 0,
+      "dtype": "bfloat16"
+    },
+    {
+      "name": "destination",
+      "role": "output",
+      "shape": [
+        2,
+        3,
+        4,
+        4
+      ],
+      "logical_shape": [
+        2,
+        3,
+        4,
+        4
+      ],
+      "strides": [
+        48,
+        16,
+        4,
+        1
+      ],
+      "offset": 0,
+      "dtype": "bfloat16"
+    }
+  ],
+  "specialization": {
+    "batches": 2,
+    "in_channels": 2,
+    "out_channels": 3,
+    "height": 9,
+    "width": 10,
+    "out_height": 4,
+    "out_width": 4,
+    "window_rows": 2,
+    "window_cols": 3,
+    "step_rows": 2,
+    "step_cols": 3,
+    "border_top": 1,
+    "border_left": 2,
+    "dilate_rows": 2,
+    "dilate_cols": 1,
+    "groups": 1,
+    "lanes": 64,
+    "form": 2
+  },
+  "grid": [
+    2
+  ],
+  "block": 64,
+  "aliasing": "disjoint",
+  "layout": "contiguous",
+  "finite_values": true,
+  "precision_policy": "bf16"
+}

@@ -21,6 +21,8 @@ def main():
             p.add_argument("--entry", required=True)
             p.add_argument("--input", action="append", required=True, metavar="NAME=D0,D1,...")
             p.add_argument("--weights", type=Path, help="NPZ passed to the model entry as weights=")
+            p.add_argument("--precision-policy",choices=("strict","bf16"),default="strict",help="Explicitly allow quantized predicates and source FP16/BF16 casts in CV181X BF16 deployment")
+            p.add_argument("--input-dtype",action="append",default=[],metavar="NAME=DTYPE")
             p.add_argument("--finite-values", action="store_true", help="Assume finite valid operands/intermediates for ReLU and structured kernels; no data scan is performed")
             p.add_argument("--cuda-arch", type=int, default=86)
         elif kind == "compile-kernel":
@@ -44,13 +46,14 @@ def main():
     common = dict(backend_python=args.backend_python, native_dir=args.native_dir)
     if args.command == "compile":
         inputs = {}
+        dtypes = dict(item.split("=",1) for item in args.input_dtype)
         for item in args.input:
             name, shape = item.split("=", 1)
             if name in inputs:
                 parser.error(f"Duplicate input name: {name}")
-            inputs[name] = TensorSpec(tuple(map(int, shape.split(","))))
+            inputs[name] = TensorSpec(tuple(map(int, shape.split(","))), dtypes.get(name,"float32"))
         result = compile_source(args.source, args.entry, inputs, args.output, weights=args.weights,
-                                finite_values=args.finite_values, cuda_arch=args.cuda_arch, **common)
+                                finite_values=args.finite_values, cuda_arch=args.cuda_arch, precision_policy=args.precision_policy, **common)
     elif args.command == "compile-kernel":
         result = compile_kernel(args.source, args.function, args.invocation, args.output,
                                 weights=args.weights, cuda_arch=args.cuda_arch, **common)

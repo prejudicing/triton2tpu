@@ -1,0 +1,150 @@
+{
+  "nodes": [
+    {
+      "name": "q",
+      "op": "input",
+      "shape": [
+        2,
+        5,
+        16
+      ],
+      "logical_shape": [
+        2,
+        5,
+        16
+      ],
+      "dtype": "float32",
+      "strides": [
+        80,
+        16,
+        1
+      ],
+      "offset": 0
+    },
+    {
+      "name": "k",
+      "op": "input",
+      "shape": [
+        2,
+        7,
+        16
+      ],
+      "logical_shape": [
+        2,
+        7,
+        16
+      ],
+      "dtype": "float32",
+      "strides": [
+        112,
+        16,
+        1
+      ],
+      "offset": 0
+    },
+    {
+      "name": "v",
+      "op": "input",
+      "shape": [
+        2,
+        7,
+        9
+      ],
+      "logical_shape": [
+        2,
+        7,
+        9
+      ],
+      "dtype": "float32",
+      "strides": [
+        63,
+        9,
+        1
+      ],
+      "offset": 0
+    },
+    {
+      "name": "mask",
+      "op": "input",
+      "shape": [
+        7
+      ],
+      "logical_shape": [
+        7
+      ],
+      "dtype": "float32",
+      "strides": [
+        1
+      ],
+      "offset": 0
+    },
+    {
+      "name": "batch_dot_0",
+      "op": "kernel",
+      "inputs": [
+        "q",
+        "k"
+      ],
+      "shape": [
+        2,
+        5,
+        7
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "scale_mask_1",
+      "op": "kernel",
+      "inputs": [
+        "batch_dot_0",
+        "mask"
+      ],
+      "shape": [
+        2,
+        5,
+        7
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "rows_2",
+      "op": "kernel",
+      "inputs": [
+        "scale_mask_1",
+        "scale_mask_1",
+        "scale_mask_1"
+      ],
+      "shape": [
+        2,
+        5,
+        7
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "batch_dot_3",
+      "op": "kernel",
+      "inputs": [
+        "rows_2",
+        "v"
+      ],
+      "shape": [
+        2,
+        5,
+        9
+      ],
+      "dtype": "float32"
+    }
+  ],
+  "outputs": [
+    "batch_dot_3",
+    "rows_2"
+  ],
+  "output_names": {
+    "output": "batch_dot_3",
+    "probabilities": "rows_2"
+  },
+  "finite_values": true,
+  "frontend": "static-symbolic-v1",
+  "precision_policy": "strict"
+}

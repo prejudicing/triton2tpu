@@ -1,0 +1,72 @@
+{
+  "nodes": [
+    {
+      "name": "x",
+      "op": "input",
+      "shape": [
+        2,
+        2,
+        9,
+        10
+      ],
+      "logical_shape": [
+        2,
+        2,
+        9,
+        10
+      ],
+      "dtype": "float32",
+      "strides": [
+        180,
+        90,
+        10,
+        1
+      ],
+      "offset": 0
+    },
+    {
+      "name": "w",
+      "op": "weight",
+      "shape": [
+        3,
+        2,
+        2,
+        3
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "b",
+      "op": "weight",
+      "shape": [
+        3
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "conv_0",
+      "op": "kernel",
+      "inputs": [
+        "x",
+        "w",
+        "b"
+      ],
+      "shape": [
+        2,
+        3,
+        4,
+        4
+      ],
+      "dtype": "float32"
+    }
+  ],
+  "outputs": [
+    "conv_0"
+  ],
+  "output_names": {
+    "output_0": "conv_0"
+  },
+  "finite_values": true,
+  "frontend": "static-symbolic-v1",
+  "precision_policy": "strict"
+}

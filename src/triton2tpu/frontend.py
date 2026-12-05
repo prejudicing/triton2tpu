@@ -11,6 +11,7 @@ import inspect
 import json
 from math import prod
 from pathlib import Path
+from .dtypes import SIGNATURES, source_values
 
 _capture = ContextVar("triton2tpu_capture", default=None)
 
@@ -19,23 +20,40 @@ _capture = ContextVar("triton2tpu_capture", default=None)
 class TensorSpec:
     shape: tuple
     dtype: str = "float32"
+    strides: tuple | None = None
+    offset: int = 0
+    storage_shape: tuple | None = None
 
     def __post_init__(self):
         object.__setattr__(self, "shape", tuple(self.shape))
         if not self.shape or any(type(n) is not int or n <= 0 for n in self.shape):
             raise ValueError("TensorSpec requires positive static dimensions")
-        if self.dtype != "float32":
-            raise NotImplementedError("The current native frontend supports float32 tensors")
+        if self.dtype not in SIGNATURES:
+            raise NotImplementedError("Source dtype must be float32, float16, bfloat16 or bool")
+        contiguous = tuple(prod(self.shape[i+1:]) for i in range(len(self.shape)))
+        strides = contiguous if self.strides is None else tuple(self.strides)
+        if len(strides) != len(self.shape) or any(type(n) is not int or n < 0 for n in strides) or self.offset < 0:
+            raise ValueError("Static views require nonnegative strides and offset")
+        extent = self.offset + sum((d-1)*s for d,s in zip(self.shape,strides)) + 1
+        storage = tuple(self.storage_shape) if self.storage_shape is not None else self.shape if strides == contiguous and self.offset == 0 else (extent,)
+        if any(n <= 0 for n in storage) or prod(storage) < extent:
+            raise ValueError("Storage shape does not contain the declared view")
+        object.__setattr__(self, "strides", strides)
+        object.__setattr__(self, "storage_shape", storage)
 
 
 class Tensor:
-    """A distinct, contiguous symbolic buffer; no storage or tensor values."""
+    """A symbolic static tensor view; no allocation or tensor values."""
     def __init__(self, spec, owner, name=None, role="input"):
         self.shape, self.dtype = spec.shape, spec.dtype
+        self.strides, self.offset, self.storage_shape = spec.strides, spec.offset, spec.storage_shape
         self.owner, self.name, self.role = owner, name, role
 
     def numel(self):
         return prod(self.shape)
+
+    def stride(self, axis=None):
+        return self.strides if axis is None else self.strides[axis]
 
     def __bool__(self):
         raise TypeError("Data-dependent Python control flow is not supported during static export")
@@ -56,9 +74,9 @@ def empty_like(tensor):
     return empty(tensor.shape, tensor.dtype)
 
 
-def parameter(array, *, name, role="weight"):
-    """Freeze an FP32 array as a named weight or bias, independent of its shape."""
-    return _builder().parameter(array, name, role)
+def parameter(array, *, name, role="weight", dtype=None):
+    """Freeze a source-typed array as a named weight or bias, independent of shape."""
+    return _builder().parameter(array, name, role, dtype)
 
 
 def flatten(tensor):
@@ -99,14 +117,15 @@ def kernel(function=None, *, outputs, block="BLOCK"):
 
 
 class _Builder:
-    def __init__(self, inputs, finite_values):
+    def __init__(self, inputs, finite_values, precision_policy):
         self.nodes, self.calls, self.weights = [], [], {}
         self.inputs = {}
         self.finite_values = finite_values
+        self.precision_policy = precision_policy
         self.names = set(inputs)
         for name, spec in inputs.items():
             self.inputs[name] = Tensor(spec, self, name)
-            self.nodes.append(dict(name=name, op="input", shape=list(spec.shape)))
+            self.nodes.append(dict(name=name, op="input", shape=list(spec.storage_shape), logical_shape=list(spec.shape), dtype=spec.dtype, strides=list(spec.strides), offset=spec.offset))
 
     def name(self, prefix):
         index = len(self.calls)
@@ -121,19 +140,19 @@ class _Builder:
         if not isinstance(tensor, Tensor) or tensor.owner is not self or tensor.name is None:
             raise ValueError("Kernel input must be a model input, parameter or previously produced tensor")
 
-    def parameter(self, array, name, role):
+    def parameter(self, array, name, role, dtype):
         import numpy as np
         if role not in ("weight", "bias"):
             raise ValueError("A frozen parameter role must be weight or bias")
         if name in self.names:
             raise ValueError(f"Duplicate tensor name: {name}; create a parameter once and reuse it")
         array = np.asarray(array)
-        if array.dtype != np.float32:
-            raise TypeError("Frozen parameters must be float32")
-        spec = TensorSpec(array.shape)
+        dtype = dtype or array.dtype.name
+        spec = TensorSpec(array.shape, dtype)
+        array = source_values(array, dtype)
         self.names.add(name)
         self.weights[name] = np.array(array, copy=True, order="C")
-        self.nodes.append(dict(name=name, op="weight", shape=list(spec.shape)))
+        self.nodes.append(dict(name=name, op="weight", shape=list(spec.shape), dtype=spec.dtype))
         return Tensor(spec, self, name, role)
 
     def launch(self, wrapper, grid, args, kwargs):
@@ -174,17 +193,17 @@ class _Builder:
                          key=lambda item: {"input": 0, "weight": 1, "bias": 2}[item[1].role])
         inputs = [t.name for _, t in ordered]
         invocation = dict(arguments=[dict(name=n, role="output" if n == output_name else t.role,
-                                         shape=list(t.shape), dtype=t.dtype) for n, t in tensors.items()],
+                                         shape=list(t.storage_shape), logical_shape=list(t.shape), strides=list(t.strides), offset=t.offset, dtype=t.dtype) for n, t in tensors.items()],
                           specialization=constants, grid=list(launch_grid), block=block,
-                          aliasing="disjoint", layout="contiguous", finite_values=self.finite_values)
+                          aliasing="disjoint", layout="static-strided" if any(t.offset or t.storage_shape != t.shape or t.strides != tuple(prod(t.shape[i+1:]) for i in range(len(t.shape))) for t in tensors.values()) else "contiguous", finite_values=self.finite_values, precision_policy=self.precision_policy)
         contract = dict(bindings=dict(inputs=inputs, output=name),
                         arguments={n: t.name for n, t in tensors.items()})
         self.calls.append(dict(name=name, function=fn, invocation=invocation, contract=contract))
-        self.nodes.append(dict(name=name, op="kernel", inputs=inputs, shape=list(destination.shape)))
+        self.nodes.append(dict(name=name, op="kernel", inputs=inputs, shape=list(destination.shape), dtype=destination.dtype))
         return None
 
 
-def export_model(model, inputs, output, *, weights=None, finite_values=False, cuda_arch=86):
+def export_model(model, inputs, output, *, weights=None, finite_values=False, cuda_arch=86, precision_policy="strict"):
     """Run a model's Python composition with symbolic inputs and export real TTIR.
 
     model is called with keyword arguments named by inputs. Optional weights are
@@ -201,7 +220,9 @@ def export_model(model, inputs, output, *, weights=None, finite_values=False, cu
     report = dict(status="running", frontend="static-symbolic", kernels=0, explicit_views=0)
     def write(path, value):
         path.write_text(json.dumps(value, indent=2, ensure_ascii=False)+"\n")
-    builder = _Builder(inputs, finite_values)
+    if precision_policy not in ("strict", "bf16"):
+        raise ValueError("precision_policy must be strict or bf16")
+    builder = _Builder(inputs, finite_values, precision_policy)
     try:
         token = _capture.set(builder)
         try:
@@ -219,7 +240,7 @@ def export_model(model, inputs, output, *, weights=None, finite_values=False, cu
             raise ValueError("Model must return at least one output tensor")
         write(out/"graph.json", dict(nodes=builder.nodes, outputs=list(dict.fromkeys(t.name for t in outputs.values())),
                                      output_names={n: t.name for n, t in outputs.items()}, finite_values=finite_values,
-                                     frontend="static-symbolic-v1"))
+                                     frontend="static-symbolic-v1", precision_policy=precision_policy))
         np.savez(out/"weights.npz", **builder.weights)
         for call in builder.calls:
             layer = out/"layers"/call["name"]
@@ -231,7 +252,7 @@ def export_model(model, inputs, output, *, weights=None, finite_values=False, cu
                 continue
             invocation = call["invocation"]
             write(layer/"invocation.json", invocation)
-            compiled = triton.compile(ASTSource(fn, {a["name"]: "*fp32" for a in invocation["arguments"]},
+            compiled = triton.compile(ASTSource(fn, {a["name"]: SIGNATURES[a["dtype"]] for a in invocation["arguments"]},
                                                constexprs=invocation["specialization"]),
                                       target=GPUTarget("cuda", cuda_arch, 32), options={"enable_fp_fusion": False})
             text = compiled.asm["ttir"]

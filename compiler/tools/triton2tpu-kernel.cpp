@@ -1,5 +1,6 @@
 #include "triton2tpu/Compiler/KernelCompiler.h"
 #include "triton2tpu/Conversion/Passes.h"
+#include "triton2tpu/Conversion/TensorToTop.h"
 #include "triton2tpu/IR/Dialects.h"
 #include "mlir/Dialect/Arith/IR/Arith.h"
 #include "mlir/Dialect/Math/IR/Math.h"
@@ -20,7 +21,7 @@ int main(int argc,char **argv) {
   mlir::DialectRegistry registry;registry.insert<triton2tpu::ttir::TTIRDialect,triton2tpu::top::TopDialect,
       mlir::arith::ArithDialect,mlir::math::MathDialect,mlir::func::FuncDialect,mlir::scf::SCFDialect,mlir::tensor::TensorDialect>();
   mlir::MLIRContext context(registry);context.disableMultithreading();context.loadAllAvailableDialects();
-  triton2tpu::registerConversionPasses();triton2tpu::registerStructuredConversionPasses();triton2tpu::registerMatMulConversionPass();triton2tpu::registerConvConversionPass();triton2tpu::registerHeadConversionPasses();
+  triton2tpu::registerConversionPasses();triton2tpu::registerTensorConversionPass();triton2tpu::registerStructuredConversionPasses();triton2tpu::registerMatMulConversionPass();triton2tpu::registerConvConversionPass();triton2tpu::registerHeadConversionPasses();
   auto text=llvm::MemoryBuffer::getFile(source),manifest=llvm::MemoryBuffer::getFile(invocation);
   if(!text || !manifest){llvm::errs()<<"cannot read TTIR/invocation\n";return 1;}
   auto json=llvm::json::parse((*manifest)->getBuffer());

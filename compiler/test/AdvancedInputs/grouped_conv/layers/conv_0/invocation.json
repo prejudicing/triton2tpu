@@ -1,0 +1,120 @@
+{
+  "arguments": [
+    {
+      "name": "X",
+      "role": "input",
+      "shape": [
+        2,
+        4,
+        5,
+        7
+      ],
+      "logical_shape": [
+        2,
+        4,
+        5,
+        7
+      ],
+      "strides": [
+        140,
+        35,
+        7,
+        1
+      ],
+      "offset": 0,
+      "dtype": "float32"
+    },
+    {
+      "name": "W",
+      "role": "weight",
+      "shape": [
+        6,
+        2,
+        3,
+        3
+      ],
+      "logical_shape": [
+        6,
+        2,
+        3,
+        3
+      ],
+      "strides": [
+        18,
+        9,
+        3,
+        1
+      ],
+      "offset": 0,
+      "dtype": "float32"
+    },
+    {
+      "name": "B",
+      "role": "bias",
+      "shape": [
+        6
+      ],
+      "logical_shape": [
+        6
+      ],
+      "strides": [
+        1
+      ],
+      "offset": 0,
+      "dtype": "float32"
+    },
+    {
+      "name": "Z",
+      "role": "output",
+      "shape": [
+        2,
+        6,
+        5,
+        7
+      ],
+      "logical_shape": [
+        2,
+        6,
+        5,
+        7
+      ],
+      "strides": [
+        210,
+        35,
+        7,
+        1
+      ],
+      "offset": 0,
+      "dtype": "float32"
+    }
+  ],
+  "specialization": {
+    "N": 2,
+    "CI": 4,
+    "CO": 6,
+    "HI": 5,
+    "WI": 7,
+    "HO": 5,
+    "WO": 7,
+    "KH": 3,
+    "KW": 3,
+    "SH": 1,
+    "SW": 1,
+    "PT": 1,
+    "PL": 1,
+    "PB": 1,
+    "PR": 1,
+    "DH": 1,
+    "DW": 1,
+    "GROUPS": 2,
+    "BLOCK": 64
+  },
+  "grid": [
+    7
+  ],
+  "block": 64,
+  "aliasing": "disjoint",
+  "layout": "contiguous",
+  "finite_values": true,
+  "precision_policy": "strict"
+}

@@ -26,7 +26,7 @@ Type ttir::PointerType::getPointee() const { return getImpl()->pointee; }
 void ttir::TTIRDialect::initialize() {
   addTypes<ttir::PointerType>();
   addOperations<ttir::FuncOp, ttir::ReturnOp, ttir::GetProgramIdOp,
-                ttir::MakeRangeOp, ttir::SplatOp, ttir::AddPtrOp, ttir::LoadOp, ttir::StoreOp, ttir::ReduceOp, ttir::ReduceReturnOp, ttir::ExpandDimsOp, ttir::BroadcastOp, ttir::DotOp>();
+                ttir::MakeRangeOp, ttir::SplatOp, ttir::AddPtrOp, ttir::LoadOp, ttir::StoreOp, ttir::ReduceOp, ttir::ReduceReturnOp, ttir::ExpandDimsOp, ttir::BroadcastOp, ttir::DotOp, ttir::TransOp, ttir::ReshapeOp, ttir::BitcastOp>();
 }
 Type ttir::TTIRDialect::parseType(DialectAsmParser &p) const {
   Type pointee;
@@ -43,7 +43,7 @@ void top::TopDialect::initialize() {
                 top::MaxOp, top::MinOp, top::MaxConstOp, top::MinConstOp, top::LeakyReluOp,
                 top::WeightOp, top::NoneOp, top::ConvOp,top::MaxPoolOp,top::AvgPoolOp,
                 top::PermuteOp,top::MatMulOp,top::ReshapeOp, top::ExpOp, top::LogOp, top::SqrtOp, top::AbsOp,
-                top::PowOp, top::DivOp, top::ReduceOp>();
+                top::PowOp, top::DivOp, top::ReduceOp, top::TileOp, top::SliceOp, top::ConcatOp, top::CompareConstOp>();
 }
 
 ParseResult ttir::FuncOp::parse(OpAsmParser &p, OperationState &s) {
@@ -118,7 +118,7 @@ ParseResult ttir::LoadOp::parse(OpAsmParser &p, OperationState &s) {
   SmallVector<OpAsmParser::UnresolvedOperand> operands; Type ptr;
   if(p.parseOperandList(operands) || p.parseOptionalAttrDict(s.attributes) || p.parseColonType(ptr))return failure();
   auto pointer=dyn_cast<ttir::PointerType>(element(ptr));
-  if(!pointer || operands.size()!=3)return p.emitError(p.getCurrentLocation(),"requires pointer, mask and other load operands");
+  if(!pointer || (operands.size()!=1 && operands.size()!=3))return p.emitError(p.getCurrentLocation(),"requires pointer alone, or pointer, mask and defined other operands");
   Type value=memoryValue(ptr,pointer.getPointee()),mask=memoryValue(ptr,p.getBuilder().getI1Type());
   for(unsigned i=0;i<operands.size();++i)if(p.resolveOperand(operands[i],i==0?ptr:i==1?mask:value,s.operands))return failure();
   s.addTypes(value);return success();
@@ -181,7 +181,7 @@ static LogicalResult verifyMemory(Operation *op, Value ptr, Value value, Value m
   return success();
 }
 LogicalResult ttir::LoadOp::verify() {
-  if(getOther().getType()!=getResult().getType())return emitOpError("other/result types must match");
+  if(getOther() && getOther().getType()!=getResult().getType())return emitOpError("other/result types must match");
   return verifyMemory(*this,getPtr(),getResult(),getMask());
 }
 LogicalResult ttir::StoreOp::verify() {return verifyMemory(*this,getPtr(),getValue(),getMask());}
@@ -206,18 +206,18 @@ LogicalResult top::ConvOp::verify() {
   if (x.getRank() != 4 || w.getRank() != 4 || y.getRank() != 4 ||
       !x.hasStaticShape() || !w.hasStaticShape() || !y.hasStaticShape() ||
       !x.getElementType().isF32() || w.getElementType() != x.getElementType() ||
-      y.getElementType() != x.getElementType() || x.getDimSize(1) != w.getDimSize(1) ||
+      y.getElementType() != x.getElementType() || x.getDimSize(1) != w.getDimSize(1)*getGroup() ||
       y.getDimSize(0) != x.getDimSize(0) || y.getDimSize(1) != w.getDimSize(0) ||
       getKernelShape().size() != 2 || getStrides().size() != 2 ||
-      getPads().size() != 4 || getDilations().size() != 2 || getGroup() != 1)
+      getPads().size() != 4 || getDilations().size() != 2 || getGroup() <=0 || w.getDimSize(0)%getGroup())
     return emitOpError("requires consistent static NCHW/OIHW FP32 shapes and group1 attributes");
   for (unsigned i = 0; i < 2; ++i) {
     auto k = cast<IntegerAttr>(getKernelShape()[i]).getInt();
     auto s = cast<IntegerAttr>(getStrides()[i]).getInt();
     auto d = cast<IntegerAttr>(getDilations()[i]).getInt();
     __int128 p = static_cast<__int128>(cast<IntegerAttr>(getPads()[i]).getInt()) + cast<IntegerAttr>(getPads()[i+2]).getInt();
-    if (k != w.getDimSize(i+2) || s <= 0 || d != 1 ||
-        y.getDimSize(i+2) != (x.getDimSize(i+2)+p-k)/s+1)
+    if (k != w.getDimSize(i+2) || s <= 0 || d <= 0 ||
+        y.getDimSize(i+2) != (x.getDimSize(i+2)+p-(k-1)*d-1)/s+1)
       return emitOpError("kernel/stride/padding attributes disagree with the tensor shapes");
   }
   if (!isa<NoneType>(getBias().getType()) &&
@@ -256,10 +256,11 @@ LogicalResult top::MatMulOp::verify() {
   auto a=getLeft().getType(),b=getRight().getType(),y=getResult().getType();
   auto bias=dyn_cast<RankedTensorType>(getBias().getType());
   bool noBias=isa<NoneType>(getBias().getType());
-  if(a.getRank()!=2 || b.getRank()!=2 || y.getRank()!=2 || (!noBias && (!bias || bias.getRank()!=1)) ||
+  if(a.getRank()<2 || a.getRank()>4 || b.getRank()!=a.getRank() || y.getRank()!=a.getRank() || (!noBias && (!bias || bias.getRank()!=1)) ||
      !a.hasStaticShape() || !b.hasStaticShape() || !y.hasStaticShape() || (!noBias && !bias.hasStaticShape()) ||
      !a.getElementType().isF32() || b.getElementType()!=a.getElementType() || y.getElementType()!=a.getElementType() || (!noBias && bias.getElementType()!=a.getElementType()) ||
-     a.getDimSize(1)!=b.getDimSize(0) || y.getDimSize(0)!=a.getDimSize(0) || y.getDimSize(1)!=b.getDimSize(1) || (!noBias && bias.getDimSize(0)!=b.getDimSize(1))) return emitOpError("requires FP32 [M,K] x [K,N] + [N] -> [M,N]");
+     a.getDimSize(a.getRank()-1)!=b.getDimSize(b.getRank()-2) || y.getDimSize(y.getRank()-2)!=a.getDimSize(a.getRank()-2) || y.getDimSize(y.getRank()-1)!=b.getDimSize(b.getRank()-1) || (!noBias && bias.getDimSize(0)!=b.getDimSize(b.getRank()-1))) return emitOpError("requires FP32 [M,K] x [K,N] + [N] -> [M,N]");
+  for(int i=0;i<a.getRank()-2;++i)if(a.getDimSize(i)!=b.getDimSize(i) || y.getDimSize(i)!=a.getDimSize(i))return emitOpError("canonical MatMul batches must match");
   return success();
 }
 LogicalResult top::ReshapeOp::verify() {

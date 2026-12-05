@@ -6,6 +6,7 @@ import inspect
 import json
 import os
 from pathlib import Path
+from .dtypes import SIGNATURES
 import shutil
 import subprocess
 import sys
@@ -90,7 +91,7 @@ def compile_kernel(source, function, invocation, output, *, backend_python, nati
         contract.update(arguments=[parameters[name] for name in names], specialization=constants)
         write_json(out/"invocation.json", contract)
         shutil.copy2(source, out/"source.py")
-        compiled = triton.compile(ASTSource(fn, {name: "*fp32" for name in names}, constexprs=constants),
+        compiled = triton.compile(ASTSource(fn, {name: SIGNATURES[parameters[name]["dtype"]] for name in names}, constexprs=constants),
                                  target=GPUTarget("cuda", cuda_arch, 32), options={"enable_fp_fusion": False})
         (out/"kernel.ttir").write_text(compiled.asm["ttir"])
         run(out, report, "native", [request["compiler"], "kernel.ttir", "--invocation", "invocation.json",
@@ -123,7 +124,7 @@ def _build_model(source, out, request, report, outputs=None):
 
 
 def compile_source(source, entry, inputs, output, *, backend_python, native_dir=None,
-                   weights=None, finite_values=False, cuda_arch=86):
+                   weights=None, finite_values=False, cuda_arch=86, precision_policy="strict"):
     """Capture an explicit static model entry and compile it without inference."""
     from .frontend import export_model
     out, request, report = start(output, "model", backend_python, native_dir)
@@ -134,7 +135,7 @@ def compile_source(source, entry, inputs, output, *, backend_python, native_dir=
             with np.load(weights) as arrays:
                 weights = dict(arrays)
         package = export_model(model, inputs, out/"source", weights=weights,
-                               finite_values=finite_values, cuda_arch=cuda_arch)
+                               finite_values=finite_values, cuda_arch=cuda_arch, precision_policy=precision_policy)
         _build_model(package, out, request, report)
         report.update(source_sha256=sha(source), entry=entry, frontend="static-symbolic")
     except Exception as error:

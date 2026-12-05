@@ -1,5 +1,7 @@
 # Triton2TPU 原生编译器
 
+当前开发版本0.2.0rc1，最新范围见[支持清单](../docs/SUPPORT.md)与[轴归约升级](../docs/AXIS_REDUCTIONS.md)。既有1035项原生检查通过；以下按原阶段保留，不作为当前能力上限。
+
 2026-12-04：[P2 逐元素扩展](../docs/POINTWISE_EXTENDED.md) 支持 FP32 标量常量、多输入以及 rank1/rank2/rank4；当前273项原生检查和45个新端到端用例通过。标量 BF16 LUT 精度与 Top FP32 正确性分开记录。以下保留各阶段历史说明，最新范围以上述文档为准。
 
 2026-12-04：[P1 逐元素 DAG 升级](../docs/POINTWISE_DAG.md) 已支持 Add/Sub/Mul/ReLU 多步组合、分支和同值复用。当前原生回归共 222 项通过，16 个新模型的 Top/Tpu/CModel 受控精确比较通过。

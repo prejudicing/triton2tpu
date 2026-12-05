@@ -394,7 +394,7 @@ wheels = [
 
 [[package]]
 name = "triton2tpu"
-version = "0.1.0rc2"
+version = "0.2.0rc1"
 source = { editable = "." }
 
 [package.dev-dependencies]

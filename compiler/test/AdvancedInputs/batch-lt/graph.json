@@ -1,0 +1,69 @@
+{
+  "nodes": [
+    {
+      "name": "a",
+      "op": "input",
+      "shape": [
+        2,
+        23,
+        5
+      ],
+      "logical_shape": [
+        2,
+        23,
+        5
+      ],
+      "dtype": "float32",
+      "strides": [
+        115,
+        5,
+        1
+      ],
+      "offset": 0
+    },
+    {
+      "name": "b",
+      "op": "input",
+      "shape": [
+        2,
+        23,
+        7
+      ],
+      "logical_shape": [
+        2,
+        23,
+        7
+      ],
+      "dtype": "float32",
+      "strides": [
+        161,
+        7,
+        1
+      ],
+      "offset": 0
+    },
+    {
+      "name": "batch_dot_0",
+      "op": "kernel",
+      "inputs": [
+        "a",
+        "b"
+      ],
+      "shape": [
+        2,
+        5,
+        7
+      ],
+      "dtype": "float32"
+    }
+  ],
+  "outputs": [
+    "batch_dot_0"
+  ],
+  "output_names": {
+    "output_0": "batch_dot_0"
+  },
+  "finite_values": true,
+  "frontend": "static-symbolic-v1",
+  "precision_policy": "strict"
+}

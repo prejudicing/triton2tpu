@@ -1,0 +1,17 @@
+{
+  "bindings": {
+    "inputs": [
+      "x",
+      "x",
+      "x"
+    ],
+    "output": "rows_0"
+  },
+  "arguments": {
+    "X": "x",
+    "G": "x",
+    "B": "x",
+    "Z": "rows_0"
+  },
+  "ttir_sha256": "82e7c43cd2eef1fbfa82b8478cac56a7df9f75fd878d5f084217a2e9f585a9f0"
+}

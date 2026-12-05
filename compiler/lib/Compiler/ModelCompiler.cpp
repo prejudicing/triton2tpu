@@ -166,6 +166,7 @@ FailureOr<OwningOpRef<ModuleOp>> compileModel(MLIRContext &ctx,const ModelCompil
         if(abi->getBoolean("finite_values").value_or(false) && !o.finite) {
           (void)error(ctx,"kernel finite-values assumption requires the model finite-values contract");return failure();
         }
+        if(abi->getString("precision_policy")==std::optional<StringRef>("bf16") && object->getString("precision_policy")!=std::optional<StringRef>("bf16")) {(void)error(ctx,"kernel bf16 precision policy requires model agreement");return failure();}
         auto proven=compileKernel(ctx,(*buffer)->getBuffer(),*abi,kernelProof);
         if(failed(proven))return failure();
         local=std::move(*proven);
@@ -258,10 +259,11 @@ FailureOr<OwningOpRef<ModuleOp>> compileModel(MLIRContext &ctx,const ModelCompil
   SmallVector<Value> results;for(const auto &name:selected) results.push_back(values.lookup(name));
   b.create<func::ReturnOp>(model->getLoc(),results);model->setSymName("kernel");
   for(auto [key,value]:{std::pair{"module.chip","ALL"},{"module.platform","TPULANG"},{"module.state","TOP_F32"},{"module.top_run_mode","STATIC"},{"module.weight_file","weights.npz"}}) (*model)->setAttr(key,b.getStringAttr(value));
+  deduplicateNone(*model);
   if(failed(verify(*model)))return failure();
   llvm::json::Array outputJson;for(const auto &name:selected)outputJson.push_back(name);
   report=llvm::json::Object{{"status","passed"},{"real_ttir_kernels",realKernels},{"explicit_views",views},
-      {"generated_constants",generatedConstants(*model)},{"weights",weightCount},{"outputs",std::move(outputJson)},{"kernels",std::move(kernels)}};
+      {"precision_policy",object->getString("precision_policy").value_or("strict").str()},{"global_codegen",requiresGlobalCodegen(*model)},{"generated_constants",generatedConstants(*model)},{"weights",weightCount},{"outputs",std::move(outputJson)},{"kernels",std::move(kernels)}};
   return std::move(model);
 }
 }

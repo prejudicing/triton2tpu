@@ -43,9 +43,13 @@ def main():
             (text.replace('axis = 0 : i32','axis = 1 : i32'),'row lane axis'),
             (text.replace('dense<0.000000e+00>','dense<1.000000e+00>'),'reduction identity'),
             (text.replace('arith.cmpi slt','arith.cmpi sle'),'mask must be'),
-            (text.replace('%c13_i32 = arith.constant 13','%c13_i32 = arith.constant 12'),'load must cover')]:
+]:
             assert mutation!=text
             run(mutation,abi,False,reason)
+        # This was previously outside the contiguous-row subset. It is now
+        # a valid read-only overlapping view, NOT the original stride13 sum.
+        view=run(text.replace('%c13_i32 = arith.constant 13','%c13_i32 = arith.constant 12'),abi)
+        assert 'input_stride = [12, 1]' in view and 'top.Reduce' in view
         # Invalid region argument types must not bypass tt.reduce semantics.
         start=text.index('    ^bb0(');end=text.index('    })',start)
         mutation=text[:start]+text[start:end].replace('f32','f16')+text[end:]
@@ -58,10 +62,10 @@ def main():
         bad=text.replace('dense<0xFF800000>','dense<0.000000e+00>');assert bad!=text;run(bad,abi,False,'reduction identity')
         text,abi=get('matmul-19x23x21')
         for before,after,reason in [
-            ('%c1_i32 = arith.constant 1','%c1_i32 = arith.constant 2','step1'),
+            ('%c1_i32 = arith.constant 1','%c1_i32 = arith.constant 2','complete dot'),
             ('%c2_i32 = arith.constant 2','%c2_i32 = arith.constant 1','complete dot'),
             ('dense<0.000000e+00>','dense<1.000000e+00>','zero FP32'),
-            ('arith.andi','arith.addi','outside its tensor'),
+            ('arith.andi','arith.addi','boolean mask logic'),
             ('%c16_i32 = arith.constant 16','%c16_i32 = arith.constant 15','indexing/mask'),
             ('tt.get_program_id y','tt.get_program_id x','B indexing/mask')]:
             mutated=text.replace(before,after);assert mutated!=text

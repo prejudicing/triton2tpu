@@ -7,6 +7,16 @@ namespace triton2tpu {
 mlir::LogicalResult convertRows(mlir::ModuleOp module, llvm::ArrayRef<int64_t> input,
     llvm::ArrayRef<int64_t> output, int64_t grid, int64_t block, bool finite);
 
+// Upstream saveWeight names every top.None "NoneOp", independently of loc.
+// A composed model must share the sentinel before official passes are entered.
+inline void deduplicateNone(mlir::ModuleOp module) {
+ mlir::Value none;mlir::SmallVector<mlir::Operation *> redundant;
+ module.walk([&](mlir::Operation *op){if(op->getName().getStringRef()!="top.None")return;if(none){op->getResult(0).replaceAllUsesWith(none);redundant.push_back(op);}else none=op->getResult(0);});
+ for(auto *op:redundant)op->erase();
+}
+inline bool requiresGlobalCodegen(mlir::ModuleOp module) {
+ bool global=false;module.walk([&](mlir::Operation *op){global|=op->getName().getStringRef()=="top.CompareConst";});return global;
+}
 inline llvm::json::Array generatedConstants(mlir::ModuleOp module) {
  llvm::json::Array result;
  module.walk([&](mlir::Operation *op) {

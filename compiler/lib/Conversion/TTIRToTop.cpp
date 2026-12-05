@@ -49,8 +49,8 @@ LogicalResult analyze(ttir::FuncOp fn, Contract c, Analysis &result) {
   };
   if (!c.disjoint) return reject(fn, "requires explicit disjoint-io contract");
   __int128 elements=1;
-  if(c.logicalShape.size()!=1 && c.logicalShape.size()!=2 && c.logicalShape.size()!=4)
-    return reject(fn,"logical-shape must be rank1, rank2 or rank4");
+  if(c.logicalShape.size()!=1 && c.logicalShape.size()!=2 && c.logicalShape.size()!=3 && c.logicalShape.size()!=4)
+    return reject(fn,"logical-shape must be rank1 through rank4");
   for(int64_t extent:c.logicalShape) {
     if(extent<=0 || extent>INT32_MAX) return reject(fn,"invalid logical-shape extent");
     elements*=extent;if(elements>INT32_MAX) return reject(fn,"logical-shape exceeds i32 element count");
@@ -139,7 +139,7 @@ LogicalResult analyze(ttir::FuncOp fn, Contract c, Analysis &result) {
       out.address = {out.address.program+b.program, out.address.lane+b.lane, out.address.constant+b.constant};
     } else if (auto load = dyn_cast<ttir::LoadOp>(op)) {
       if (!op.getAttrs().empty()) return reject(&op, "load modifiers are not supported");
-      if (inputs[0].kind != Symbolic::Pointer || inputs[0].argument == static_cast<int>(outputArgument) ||
+      if (inputs.size() != 3 || inputs[0].kind != Symbolic::Pointer || inputs[0].argument == static_cast<int>(outputArgument) ||
           !(inputs[0].address == canonical) || inputs[1].kind != Symbolic::Mask ||
           inputs[2].kind != Symbolic::Float || load.getResult().getType() != vec)
         return reject(&op, "load must read an input at the exact flat index with the canonical mask");
@@ -314,7 +314,7 @@ struct TTIRToTopPass : PassWrapper<TTIRToTopPass, OperationPass<ModuleOp>> {
   Option<int64_t> block{*this,"block",llvm::cl::desc("Lanes per program"),llvm::cl::init(0)};
   Option<bool> disjoint{*this,"disjoint-io",llvm::cl::desc("Caller guarantees disjoint input/output storage"),llvm::cl::init(false)};
   Option<bool> finite{*this,"finite-values",llvm::cl::desc("Caller guarantees finite values for ReLU; no NaN equivalence is claimed"),llvm::cl::init(false)};
-  ListOption<int64_t> logicalShape{*this,"logical-shape",llvm::cl::desc("Contiguous rank1/2/4 logical shape; defaults to 1,1,1,N")};
+  ListOption<int64_t> logicalShape{*this,"logical-shape",llvm::cl::desc("Contiguous rank1/2/3/4 logical shape; defaults to 1,1,1,N")};
   void runOnOperation() override {
     auto module = getOperation();
     if (!llvm::hasSingleElement(module.getBody()->getOperations()) ||

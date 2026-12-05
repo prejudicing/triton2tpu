@@ -9,6 +9,7 @@ import numpy as np
 from .runtime_env import configure_backend
 from .api import write_json, sha
 from .official_backend import OfficialBackend
+from .dtypes import source_values
 
 
 def main():
@@ -36,14 +37,14 @@ def main():
             data = dict(np.load(out/"constants.npz")) if request["weights"] else {}
             def value(name):
                 array = data[name]
-                if array.dtype != np.float32 or list(array.shape) != arguments[name]["shape"]:
+                if array.dtype not in (np.float32,np.float16,np.bool_) or list(array.shape) != arguments[name]["shape"]:
                     raise ValueError(f"{name}: data dtype/shape differs from invocation")
-                return array
+                return source_values(array,arguments[name]["dtype"])
             np.savez(out/"weights.npz", **{c["tensor"]: value(c["argument"]) for c in native["constants"]})
         else:
             if request["kind"] == "model":
                 arrays = dict(np.load(out/"weights.source.npz"))
-                np.savez(out/"weights.npz", **arrays)
+                np.savez(out/"weights.npz", **{k:np.asarray(v,dtype=np.float32) for k,v in arrays.items()})
             run("native-model", [request["compiler"], "--source", str(out),
                 *(["--finite-values"] if request.get("finite_values", True) else []),
                 "--outputs="+",".join(request["outputs"]), "-o", "model.top_origin.mlir", "--report", "frontend.json"])
@@ -53,10 +54,10 @@ def main():
             arrays = dict(np.load(out/"weights.npz"))
             for item in generated:
                 arrays[item["name"]] = np.full(item["shape"], item["value"], dtype=np.float32)
-            np.savez(out/"weights.npz", **arrays)
+            np.savez(out/"weights.npz", **{k:np.asarray(v,dtype=np.float32) for k,v in arrays.items()})
         backend = OfficialBackend()
-        backend.compile(run)
-        report.update(status="passed", model_sha256=sha(out/"model.cvimodel"), model_bytes=(out/"model.cvimodel").stat().st_size)
+        backend.compile(run,global_codegen=proof.get("global_codegen",False))
+        report.update(global_codegen=proof.get("global_codegen",False),precision_policy=proof.get("precision_policy","strict"),status="passed", model_sha256=sha(out/"model.cvimodel"), model_bytes=(out/"model.cvimodel").stat().st_size)
     except Exception as error:
         report.update(status="failed", error=str(error))
         raise

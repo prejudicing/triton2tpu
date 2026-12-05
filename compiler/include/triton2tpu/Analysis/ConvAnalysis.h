@@ -10,7 +10,7 @@ struct ConvContract {
   std::string layout="NCHW", weightLayout="OIHW";
   int64_t group=1;
   int64_t grid = 0, block = 0;
-  bool bias = true, disjoint = false;
+  bool bias = true, disjoint = false, lowPrecision=false;
 };
 struct ConvProof {
   llvm::SmallVector<int64_t,4> output;

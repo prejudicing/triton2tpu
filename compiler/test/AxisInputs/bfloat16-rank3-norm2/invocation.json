@@ -1,0 +1,98 @@
+{
+  "arguments": [
+    {
+      "name": "X",
+      "role": "input",
+      "shape": [
+        2,
+        3,
+        13
+      ],
+      "logical_shape": [
+        2,
+        3,
+        13
+      ],
+      "strides": [
+        39,
+        13,
+        1
+      ],
+      "offset": 0,
+      "dtype": "bfloat16"
+    },
+    {
+      "name": "G",
+      "role": "input",
+      "shape": [
+        13
+      ],
+      "logical_shape": [
+        13
+      ],
+      "strides": [
+        1
+      ],
+      "offset": 0,
+      "dtype": "bfloat16"
+    },
+    {
+      "name": "B",
+      "role": "input",
+      "shape": [
+        13
+      ],
+      "logical_shape": [
+        13
+      ],
+      "strides": [
+        1
+      ],
+      "offset": 0,
+      "dtype": "bfloat16"
+    },
+    {
+      "name": "Z",
+      "role": "output",
+      "shape": [
+        2,
+        3,
+        13
+      ],
+      "logical_shape": [
+        2,
+        3,
+        13
+      ],
+      "strides": [
+        39,
+        13,
+        1
+      ],
+      "offset": 0,
+      "dtype": "float32"
+    }
+  ],
+  "specialization": {
+    "A": 2,
+    "C": 3,
+    "D": 13,
+    "S0": 39,
+    "S1": 13,
+    "S2": 1,
+    "BA": 2,
+    "BB": 4,
+    "BC": 16,
+    "AXIS": 2,
+    "MODE": 4,
+    "TRANS": false
+  },
+  "grid": [
+    1
+  ],
+  "block": 2,
+  "aliasing": "disjoint",
+  "layout": "contiguous",
+  "finite_values": true,
+  "precision_policy": "bf16"
+}

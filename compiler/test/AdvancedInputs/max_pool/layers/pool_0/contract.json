@@ -1,0 +1,13 @@
+{
+  "bindings": {
+    "inputs": [
+      "x"
+    ],
+    "output": "pool_0"
+  },
+  "arguments": {
+    "X": "x",
+    "Z": "pool_0"
+  },
+  "ttir_sha256": "11155b6e38b4344c1b47ce01b05ba34c3ffd9549f0e2be8613f9a64b1093e5c3"
+}

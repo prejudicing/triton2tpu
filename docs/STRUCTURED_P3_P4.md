@@ -1,5 +1,7 @@
 # P3/P4：静态行表达式与分块矩阵乘法
 
+后续升级：[组合与空间算子扩展](ADVANCED_COMPOSITION.md) 增加 rank3、仿射 Norm、一般选择后归约、低精度源类型和 Batch MatMul；本页保留首轮 P3/P4 的范围与历史验证记录。
+
 本篇保留P3/P4首轮的范围与证据；同日后续条件选择、多输入行程序及最新测试总数见[条件选择扩展](SELECT.md)。
 
 2026-12-05，开发分支 `dev/generic-model-export`。实现仍为 Python 专门化/编排、C++ MLIR Pass 恢复语义、官方 TPU-MLIR 1.30.2 编译 CV181X BF16。编译 API 和 CLI **只生成部署包，不执行推理验证**。

@@ -4,7 +4,7 @@ namespace triton2tpu {
 struct PoolContract {
   llvm::SmallVector<int64_t,4> input,kernel,strides,pads;
   int64_t grid=0,block=0;
-  bool disjoint=false,finite=false;
+  bool disjoint=false,finite=false,lowPrecision=false;
 };
 struct PoolProof {
   llvm::SmallVector<int64_t,4> output;

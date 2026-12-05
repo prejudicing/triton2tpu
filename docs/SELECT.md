@@ -1,5 +1,7 @@
 # 条件选择扩展：从 arith.select 恢复可部署的张量表达式
 
+后续更新：一般比较、where、布尔输出与 AND/OR/XOR 已在 [张量扩展](TENSOR_UPGRADES.md)通过新的 C++ Pass 接通，必须显式 BF16 策略；本页保留默认策略下的惯用式恢复范围与历史验收。
+
 2026-12-05，开发分支 `dev/generic-model-export`，在 [P3/P4 首轮](STRUCTURED_P3_P4.md)基础上扩大条件选择子集。扩展现有逐元素和行 Pass，共用 C++ [SelectAnalysis.cpp](../compiler/lib/Analysis/SelectAnalysis.cpp)；没有按入口函数名分类，也不需要为每种写法新增一个 Pass。
 
 ## 新支持的语义
