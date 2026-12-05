@@ -1,4 +1,36 @@
-# Triton2TPU
+<p align="center">
+  <img src="docs/images/banner.svg" alt="Triton2TPU — From Triton kernels to edge deployment" width="100%">
+</p>
+
+<h1 align="center">Triton2TPU</h1>
+
+<p align="center"><strong>将受支持的 Triton 程序编译到边缘 TPU</strong></p>
+<p align="center"><em>A C++/MLIR compiler from static Triton programs to CV181X deployment packages.</em></p>
+
+<p align="center">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.2.0rc1-536dfe">
+  <img alt="C++17" src="https://img.shields.io/badge/C%2B%2B-17-00599c">
+  <img alt="MLIR20" src="https://img.shields.io/badge/MLIR-20-6554c0">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.11%20%7C%203.10-3776ab">
+  <img alt="Target" src="https://img.shields.io/badge/target-CV181X-009688">
+  <img alt="Status" src="https://img.shields.io/badge/status-release%20candidate-e59b22">
+</p>
+
+<p align="center">
+  <a href="#安装">安装</a> ·
+  <a href="#编译用户模型">编译用户模型</a> ·
+  <a href="docs/SUPPORT.md">支持范围</a> ·
+  <a href="#项目实测">项目实测</a> ·
+  <a href="#其他入口">文档</a>
+</p>
+
+---
+
+## 版本说明
+
+**`release/0.2` · 0.2.0rc1 · 发布候选**
+
+此分支提供 Python 前端、C++/MLIR 编译器源码、锁定依赖和用户示例。开发历史与完整实验工具保留在 `main`。本版本尚未完成全新 checkout 的安装与使用验收。
 
 将受支持的静态 Triton 程序编译为 CV181X BF16 `.cvimodel`，用于 Milk-V Duo S 对应 TPU Runtime。源码版本 **0.2.0rc1**，发布候选分支 **release/0.2**。
 
@@ -71,3 +103,20 @@ python examples/generic_model/check_add.py --model-dir output/generic-add
 | `tools/board/`、`third_party/` | 独立板端运行工具与固定版本 SDK |
 
 模型参数、数据集、虚拟环境和生成产物不随本分支分发。开发历史、原生回归和实验工具保留在 main。上游 SDK 的版权与许可说明按原文件保留，见第三方来源说明。
+
+## 项目实测
+
+下表为项目已有开发实验：同批 100 张 ImageNetV2，ResNet18、batch=1、内部 BF16。它们不替代本发布候选的全新安装和使用验收。
+
+| 路线 | Top-1 | Top-5 | 冷启动进程平均 | 常驻 forward 平均 |
+| --- | --- | --- | --- | --- |
+| 官方 ONNX → TPU | 59% | 78% | 160.41 ms | 47.72 ms |
+| Triton2TPU → TPU | 59% | 78% | 160.21 ms | 47.70 ms |
+
+两路线 Top-1 预测一致率 **100%**，logits 平均相对 L2 差异 **0.366%**。冷启动含进程、模型加载和文件 IO；常驻计量预热后的阻塞 forward。均在板端本地计时，不计 SSH。两条路线来自独立轮次，不将微小差别解释为性能提升。
+
+此前 ImageNetV2 10,000 张 CModel 评测中，官方 ONNX / Triton 转换路线 Top-1 分别为 **57.28% / 57.21%**，预测一致率 **99.53%**；这与 100 张实板实验是独立的样本集和执行环境。
+
+## 致谢与许可
+
+基于 Triton、LLVM/MLIR、TPU-MLIR 和 Milk-V SDK 构建，是独立项目。项目级许可证尚待补充；第三方文件保留各自已有的版权和许可声明，参见[第三方来源](third_party/README.md)。
