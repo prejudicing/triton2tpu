@@ -1,8 +1,14 @@
 # 通用静态模型导出接口
 
-当前开发分支 `dev/generic-model-export` 从 `main` 建立，接入 `release/0.1` 的纯编译驱动。保留 01～04 开发源码、原生测试及历史记录。模型导出和编译不执行 GPU、CPU 参考或 CModel；数值验证是独立测试。
+静态rank2/rank3全轴归约、同kernel非连续stride/offset/转置及where/cast/仿射Norm组合见[AXIS_REDUCTIONS](AXIS_REDUCTIONS.md)。
 
-2026-12-05 更新：静态行归约/Softmax/Norm、分块MatMul见[P3/P4](STRUCTURED_P3_P4.md)；ReLU/LeakyReLU、min/max、阈值/裁剪的条件选择见[SELECT](SELECT.md)。这些扩展不代表任意Triton或一般where支持。
+通用前端最初在 `dev/generic-model-export` 开发，接入 `release/0.1` 的纯编译驱动，现汇总到 main 开发主线。保留 01～04 开发源码、原生测试及历史记录。模型导出和编译不执行 GPU、CPU 参考或 CModel；数值验证是独立测试。
+
+2026-12-05 更新：静态行归约/Softmax/Norm、分块MatMul见[P3/P4](STRUCTURED_P3_P4.md)；ReLU/LeakyReLU、min/max、阈值/裁剪的条件选择见[SELECT](SELECT.md)。一般广播/布局、比较/where、源dtype及显式BF16策略见[TENSOR_UPGRADES](TENSOR_UPGRADES.md)，仍不代表任意Triton支持。
+
+最新组合扩展：[ADVANCED_COMPOSITION](ADVANCED_COMPOSITION.md) 已接通 rank3 仿射 Norm/归约组合、Batch MatMul 与转置/batch广播、小型 Attention，以及 grouped/dilated Conv 和固定窗口 AvgPool。源码模型仍是显式静态导出；具体源精度、归约布局和池化除数限制见专题。
+
+最新等价写法升级：[EQUIVALENT_FORMS](EQUIVALENT_FORMS.md)移除 Conv/Pool 固定 constexpr 名称依赖，增加索引/mask/循环变体与 MatMul 显式转置；前端仍需 constexpr 值和静态输入规格。
 
 ## 用户接口
 
@@ -105,12 +111,12 @@ uv run --locked triton2tpu compile examples/generic_model/weighted.py \
 
 ## 当前支持边界
 
-- 静态、正整数维度、FP32、连续张量；输入不需要实际数组。
+- 静态正整数维度；源 FP32/FP16/BF16/bool；rank1～4 连续或受支持的非负静态 stride view。低精度源类型需要显式 BF16 策略，模型传输 ABI 为 FP32，详见 [张量扩展](TENSOR_UPGRADES.md)。输入不需要实际数组。
 - 显式包装的 Triton kernel 和普通 Python 组合函数；支持复用 kernel、静态循环/分支、残差连接、多模型输出、冻结参数。
-- 每个 kernel 一个目的指针；逐元素/行/Conv/Pool为一维grid，受限分块MatMul为二维grid；tile constexpr 名可配置，默认 `BLOCK`。
+- 每个 kernel 一个目的指针；旧逐元素/行/Conv/Pool为一维grid；新布局逐元素支持多维静态grid，受限分块MatMul为二维grid；tile constexpr 名可配置，默认 `BLOCK`。
 - 新输出由 `empty()` / `empty_like()` 创建。拒绝原地写入、读未产生的缓冲区和基于张量值的 Python 分支。
 - `flatten()` 复用已有 NCHW rank4→rank2 的连续 view 子集。
-- 可转换的计算仍取决于已有 C++ Pass：逐元素受限模式、Conv、Pool 和冻结权重 FC 等；逐元素目标转换现支持 rank1/rank2/rank4、多个同 shape 输入和 FP32 标量常量，详见 [P2](POINTWISE_EXTENDED.md)。归约/数学/MatMul及条件选择范围分别见[P3/P4](STRUCTURED_P3_P4.md)、[SELECT](SELECT.md)。
+- 可转换的计算仍取决于已有 C++ Pass：逐元素受限模式、Conv、Pool 和冻结权重 FC 等；逐元素目标转换现支持 rank1～4、多个输入、静态广播和 FP32 标量常量，详见 [P2](POINTWISE_EXTENDED.md)。归约/数学/MatMul及条件选择范围分别见[P3/P4](STRUCTURED_P3_P4.md)、[SELECT](SELECT.md)。
 - 不是任意 PyTorch/Triton 混合模型捕获，不自动截获未经包装的 `@triton.jit` 调用，不提供透明 TPU JIT 或板端 runtime。
 - 当前目标后端固定 CV181X BF16，`cuda_arch` 仅用于 Triton 源端特化，不能理解为最终部署到 NVIDIA GPU。
 
@@ -139,4 +145,4 @@ CUDA_VISIBLE_DEVICES='' uv run --locked python compiler/test/check_frontend.py \
 
 逐元素内核的多步组合、共享值和分支汇合已在 [P1 升级](POINTWISE_DAG.md) 完成，rank/广播/常量的限制见该说明。
 
-P2 接口和精度更新见 [扩展逐元素接口](POINTWISE_EXTENDED.md)，不再受 P1 的两输入/rank4 限制；一般广播/stride和动态shape仍未支持；特定行广播、MatMul块布局及条件表达式见上面的更新说明。
+P2 接口和精度更新见 [扩展逐元素接口](POINTWISE_EXTENDED.md)，不再受 P1 的两输入/rank4 限制；静态广播/stride及一般where已按[张量扩展](TENSOR_UPGRADES.md)接通；动态shape仍未支持，归约/MatMul保留各自的限定范围。

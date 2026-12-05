@@ -10,7 +10,7 @@
 - `triton2tpu compile-model`：编译已有的显式 TTIR 模型包。
 - `triton2tpu compile-resnet18`：从 checkpoint 和静态输入形状编译已适配的 Triton ResNet18。
 
-使用 `triton2tpu <命令> --help` 查看参数。三个命令均支持 `--output`、`--native-dir` 和 `--backend-python`。通常不需要最后两个参数，安装配置已设置 `TRITON2TPU_NATIVE_DIR` 和 `TRITON2TPU_BACKEND_PYTHON`。
+使用 `triton2tpu <命令> --help` 查看参数。四个命令均支持 `--output`、`--native-dir` 和 `--backend-python`。通常不需要最后两个参数，安装配置已设置 `TRITON2TPU_NATIVE_DIR` 和 `TRITON2TPU_BACKEND_PYTHON`。
 
 ## Python API
 
@@ -23,7 +23,7 @@ model_path = compile_kernel(
 )
 ```
 
-同样提供 `compile_model` 和 `compile_resnet18`。这些是显式编译接口，不会透明替换原来的 `kernel[grid](...)` 调用。
+同样提供 `compile_source`、`compile_model` 和 `compile_resnet18`。这些是显式编译接口，不会透明替换原来的 `kernel[grid](...)` 调用。
 
 ## 输入与输出
 

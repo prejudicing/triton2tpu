@@ -18,3 +18,6 @@ __pycache__/
 *.cubin
 *.cvimodel
 *.bmodel
+
+# Local board credentials are never part of either branch.
+/milkv.txt
