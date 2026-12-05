@@ -27,7 +27,7 @@
 
 静态检查确认 `bin/model_runner` 是 RISC-V 64位、double-float ABI 的动态可执行程序，解释器为 `/lib/ld-musl-riscv64v0p7_xthead.so.1`，链接同目录 SDK 中的 libcviruntime/libcvikernel/libcnpy 等库。它不是 WSL x86_64 上的 CModel runner，不应直接在电脑上运行。
 
-此前板端已确认 `uname -m` 为 riscv64，存在 `/dev/cvi-tpu0` 和 `/mnt/system/lib/libcviruntime.so`。仅同为 RISC-V 仍不能代替 loader、动态库、模型格式及实际执行兼容性验证；后续已传到当前板子的 `/mnt/tpu/tpu-sdk-sg200x`，281个上游文件/链接的哈希和模式核对通过，runner已能启动并打印 runtime 版本；尚未执行模型。
+此前板端已确认 `uname -m` 为 riscv64，存在 `/dev/cvi-tpu0` 和 `/mnt/system/lib/libcviruntime.so`。仅同为 RISC-V 仍不能代替 loader、动态库、模型格式及实际执行兼容性验证；后续已传到当前板子的 `/mnt/tpu/tpu-sdk-sg200x`，281个上游文件/链接的哈希和模式核对通过，runner已能启动并打印 runtime 版本；后续 Add 及 ResNet18 100张已完成实板数值验收；这不替代新部署环境的兼容性测试。
 
 ### 后续部署方式
 

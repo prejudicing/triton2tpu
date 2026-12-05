@@ -6,6 +6,7 @@ import subprocess
 import sys
 import numpy as np
 from triton2tpu.runtime_env import configure_backend
+from triton2tpu.dtypes import source_values
 
 # -I excludes the script directory; explicitly load the example-only helper.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -27,10 +28,17 @@ def main():
         invocation = json.loads((out/'invocation.json').read_text())
         arguments = {a['name']: a for a in invocation['arguments']}
         data = np.load(args.input)
-        np.savez(result/'inputs.npz', **{a['tensor']: data[a['argument']] for a in native['inputs']})
+        np.savez(result/'inputs.npz', **{a['tensor']: source_values(data[a['argument']],arguments[a['argument']]['dtype']) for a in native['inputs']})
         inputs = result/'inputs.npz'
     else:
-        inputs = args.input.resolve()
+        graph = json.loads((out/'graph.json').read_text())
+        kinds = {n['name']:n.get('dtype','float32') for n in graph['nodes'] if n['op']=='input'}
+        data = dict(np.load(args.input))
+        if any(t!='float32' for t in kinds.values()):
+            inputs = result/'inputs.npz'
+            np.savez(inputs,**{n:source_values(a,kinds.get(n,'float32')) for n,a in data.items()})
+        else:
+            inputs = args.input.resolve()
     backend = Inference()
     for stage in ('top', 'tpu', 'cmodel'):
         command = backend.inference_command(stage)
