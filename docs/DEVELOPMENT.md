@@ -35,3 +35,9 @@ python3 tools/release/prepare.py \
 1035项原生检查及相关GPU/CModel/实板结果是此前开发阶段证据。此次发布准备仅做文件清单、语法、包元数据及链接等静态检查。**新发布候选的全新 checkout 安装、编译和执行验收由维护者手动完成**，准备工具不会代替或标记通过。
 
 本地 `.venv*`、`.local`、`output`、build/results/assets/datasets 和板端凭据不进入发布树。开发过程中不要使用无差别 `git add .` 提交连接凭据。
+
+## 本次准备记录
+
+2026-12-05：main以 `80d2f5f` 合并功能分支；用户发布树提交为 `release/0.2` 的 `dbeac02`，工作目录 `../triton2tpu-release-0.2`。原工作目录停留在main，两个工作区均独立管理。
+
+已做静态检查：49个Python源码AST、项目版本与锁定元数据、13份用户Markdown的本地链接、50个Git跟踪核心源码文件与main逐字节一致。未执行新发布候选的安装、构建、运行或实板验收，也未推送远程。发布候选README明确尚未完成全新checkout验收。
