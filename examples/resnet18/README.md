@@ -1,5 +1,31 @@
 # Triton ResNet18
 
+## 官方 ONNX 路线的板端对照
+
+[onnx_board_test.py](onnx_board_test.py) 从原始 PyTorch checkpoint 导出 ONNX，再调用 TPU-MLIR 官方 `OnnxConverter` 生成 Top IR，复用相同的 CV181X/BF16 后端参数生成新的部署包。该路线不经过本项目的 TTIR 转换 Pass，不替换 ONNX 路线的 BN 折叠参数。
+
+先有下面两轮实验的参考结果，再运行：
+
+```bash
+uv run --locked python examples/resnet18/onnx_board_test.py \
+  --reference output/resnet18-board-100 \
+  --baseline output/resnet18-cold-resident-100 \
+  --output output/resnet18-onnx-board-100
+```
+
+默认重用同一批 100 张预处理输入和标签。脚本用 `.venv-cmodel/bin/python` 导出静态 opset13 ONNX（原始 eval 模型，`dynamo=False`、constant folding），先运行 ONNX checker，并对全部输入执行 ONNX Runtime 与原始 CPU 参考的 atol/rtol=5e-4 比较，然后生成 `.cvimodel`。
+
+板端分两组，各 100 次、模型 batch=1：
+
+- 常驻：官方 C API 注册一次，预热 3 次，连续计量阻塞 forward 和含拷贝的请求时间。
+- 冷启动：每张启动一个新的官方 `model_runner`，在板端直接计量整个进程，不计 SSH/SCP。
+
+输出目录中保存 `model.onnx`、`model.top_origin.mlir`、`model.top.mlir`、`model.tpu.mlir`、`model.final.mlir`、`model.cvimodel`、各阶段日志和 `compile-report.json`。板端输出、每张误差和汇总分别在 `onnx-*-logits.npy`、`samples.jsonl`、`report.json`、`SUMMARY.md`，失败时不回退到其他执行路线。
+
+精度规则保持不变：板端对 CPU cosine≥.99 / relative L2≤.05，ONNX 和编译器两条实板路线之间 cosine≥.999 / relative L2≤.02；ONNX 的冷启动/常驻输出还要求逐位相同。两路线的耗时来自独立轮次，原有编译器轮次明确作为历史基线保留，不把小幅波动解释为性能提升，也不重新运行 CPU/GPU 的 300 个冷启动进程。图片集合与原始 checkpoint 的一致性会核对。
+
+2026-12-05 已完成官方 ONNX 两组各 100 次实板测试，`output/resnet18-onnx-board-100/report.json` 为 completed 且全部数值规则通过。新部署包大小 23,842,936 字节；冷启动平均 160.409 ms、常驻 forward 47.721 ms、常驻请求含拷贝 48.516 ms；Top-1/Top-5 为 59%/78%，与编译器路线的 100 张 Top-1 预测完全一致。两路线输出平均 relative L2 为 0.3657%、最大 0.5348%，最低 cosine 0.999987182；ONNX 冷/常驻输出逐位相同。ONNX 实板相对 CPU 平均 relative L2 0.8875%、最大 1.5201%，没有以精度差异推断某条路线更优。
+
 ## 冷启动与常驻模型两组测试
 
 [board_benchmark.py](board_benchmark.py) 复用上述验收保存的同一批输入、图片标签和权重，分别测试 CPU、PyTorch GPU、Triton GPU 和实际板端 TPU。先完成上一轮 100 张验收，再运行：
