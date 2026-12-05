@@ -4,6 +4,7 @@
     ".gitattributes",
     ".python-version",
     "README.md",
+    "docs/images/banner.svg",
     "pyproject.toml",
     "uv.lock",
     "install.py",

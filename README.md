@@ -1,43 +1,186 @@
-# Triton2TPU
+<p align="center">
+  <img src="docs/images/banner.svg" alt="Triton2TPU — From Triton kernels to edge deployment" width="100%">
+</p>
 
-面向 CV181X / Milk-V Duo S 的静态 Triton 编译器。Python 前端导出真实 TTIR 和调用图，C++/MLIR 分析访存、Mask、SSA 与归约并生成 Top IR，复用官方 TPU-MLIR 后端输出 BF16 `.cvimodel`。
+<h1 align="center">Triton2TPU</h1>
 
-当前目录是 **main 开发主线**。源码版本为 `0.2.0rc1`；新发布候选分支为 `release/0.2`，保留旧 `release/0.1`。发布候选的全新 checkout 安装及使用验收由维护者手动完成，不能将既有开发测试视为本版本发布验收。
+<p align="center"><strong>将受支持的 Triton 程序编译到边缘 TPU</strong></p>
+<p align="center"><em>A C++/MLIR compiler from static Triton programs to CV181X deployment packages.</em></p>
 
-## 用户入口
+<p align="center">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.2.0rc1-536dfe">
+  <img alt="C++17" src="https://img.shields.io/badge/C%2B%2B-17-00599c">
+  <img alt="MLIR20" src="https://img.shields.io/badge/MLIR-20-6554c0">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.11%20%7C%203.10-3776ab">
+  <img alt="Target" src="https://img.shields.io/badge/target-CV181X-009688">
+  <img alt="Status" src="https://img.shields.io/badge/status-release%20candidate-e59b22">
+</p>
 
-- 安装与命令：[docs/USAGE.md](docs/USAGE.md)。`python3 install.py` 构建原生工具并创建隔离环境，完成后执行 `source .local/env.sh`。
-- 从模型源码编译：[通用导出接口](docs/GENERIC_EXPORT.md)及[通用模型示例](examples/generic_model/README.md)。
-- 独立示例测试：[examples/README.md](examples/README.md)；编译器命令只生成部署包，不执行推理。
-- 目标和语言边界：[docs/SUPPORT.md](docs/SUPPORT.md)。仅支持公布的静态子集，不承诺任意 Triton 或原 GPU 优化性能。
-- 实板调用：[tools/board](tools/board/README.md)、[SDK](third_party/README.md)及[Add 板测](examples/add/BOARD_TEST.md)。
+<p align="center">
+  <a href="#快速开始">快速开始</a> ·
+  <a href="#编译流程">编译流程</a> ·
+  <a href="#支持范围">支持范围</a> ·
+  <a href="#验证与实测">验证与实测</a> ·
+  <a href="#文档与示例">文档与示例</a>
+</p>
 
-## 开发工程
+---
 
-| 目录 | 职责 |
+## 最新进展
+
+| 日期 | 更新 |
 | --- | --- |
-| `src/triton2tpu/` | Python API、静态模型前端、CLI 和官方后端驱动 |
-| `compiler/include/`、`compiler/lib/`、`compiler/tools/` | C++/MLIR IR、语义分析、转换 Pass 和原生工具 |
-| `compiler/test/`、`compiler/scripts/` | 真实 TTIR 夹具、原生回归和独立端到端实验 |
-| `examples/` | 用户编译、独立推理和部署示例 |
-| `environments/` | 分别锁定的 GPU 前端和 TPU-MLIR 后端环境 |
-| `docs/`、`work_stage/` | 使用说明、设计与能力清单、开发路线 |
-| `tools/board/` | 与编译器分离的 SSH 板端运行工具 |
-| `tools/release/` | 发布文件清单及发布分支准备工具，仅保留在开发主线 |
-| `third_party/` | 固定版本板端 SDK 及来源信息 |
-| `01-environment-validation/` | 最初环境与两端最小验证 |
-| `02-four-routes/` | Add 的 PyTorch/Triton 四路线实验 |
-| `03-ttir-to-cmodel/` | Python 转换原型、独立算子与残差网络实验 |
-| `04-resnet18-validation/` | 预训练 ResNet18、ImageNetV2 及精度归因实验 |
+| 2026.12.05 | **官方 ONNX 实板对照完成**：同批 100 张图片，冷启动与常驻两组测试通过，与自研路线 Top-1 预测一致率 100%。 |
+| 2026.12.05 | **静态轴归约扩展**：rank2/rank3 各静态轴、非连续布局与组合归约；累计 1,035 项原生检查通过。见[能力说明](docs/AXIS_REDUCTIONS.md)。 |
+| 2026.12.05 | **发布候选 `0.2.0rc1`**：`release/0.2` 提供精简源码与用户示例。全新 checkout 的安装与使用验收仍待维护者手动完成。 |
 
-01～04 保留原路径，避免破坏历史复现脚本。`my_test/` 为早期学习实验。`.venv*`、`.local`、`output`、各级 `build/results/assets/datasets` 均为本地目录，不进入发布文件清单。
+## 项目介绍
 
-## 已有验证证据
+Triton2TPU 为受支持的静态 Triton 程序提供一条面向 **CV181X / Milk-V Duo S** 的编译路径。Python 前端导出真实 TTIR、调用契约、图连接和冻结权重，C++/MLIR 分析计算语义并生成 Top IR，随后复用官方 TPU-MLIR 后端输出 BF16 `.cvimodel`。
 
-- 1035 项原生检查、152 个新增 GPU/CModel 配置与144个旧配置回归通过，最终二进制296例 Top 与证明一致，见[静态轴归约升级](docs/AXIS_REDUCTIONS.md)。两个低方差 Norm 精度超限例保留，未放宽阈值。
-- ResNet18 在 ImageNetV2 全量10,000张的两路线评测及 BN 折叠归因，见[批量评测](04-resnet18-validation/BATCH_TEST.md)。
-- Add 与 ResNet18 100张实板验收、冷启动与常驻测试，见[ResNet18 示例](examples/resnet18/README.md)。
+这为手写 Triton kernel 提供了标准 ONNX 模型导入之外的入口。当前实现面向明确公布的静态子集，支持独立 kernel 与显式组合模型，并已完成适配后的 Triton ResNet18 实板验证。
 
-上述均为已有开发实验。详细范围、失败记录及本地产物位置以对应报告为准。
+- **真实 IR 转换**：分析 SSA、访存索引、Mask、循环与归约，证明支持范围内的张量语义。
+- **源码到部署包**：通用静态模型接口自动生成调用图和契约，无需用户手写 `graph.json` 或 `invocation.json`。
+- **阶段产物可见**：保留 TTIR、Top/TPU IR、后端 IR 和编译日志，便于学习与调试。
+- **编译与执行分离**：编译器输出部署包，独立工具完成 CModel 验证或实际板端运行。
 
-开发、合并和发布准备见[开发指南](docs/DEVELOPMENT.md)，转换清单见[work_stage](work_stage/README.md)。
+## 快速开始
+
+在仓库根目录执行。当前开发平台为 **Ubuntu 24.04 x86_64 / WSL**，需要 C++17 编译器、CMake ≥ 3.20、Ninja、uv、LLVM/MLIR 20 开发文件，以及当前 Triton CUDA 前端所需的 NVIDIA GPU/驱动。
+
+### 1. 构建安装
+
+```bash
+python3 install.py
+source .local/env.sh
+triton2tpu --version
+```
+
+默认 MLIR 路径为 `/usr/lib/llvm-20/lib/cmake/mlir`；其他位置可通过 `--mlir-dir` 指定。安装目录须尚未存在，首次安装需要联网下载依赖。安装会构建 C++ 工具，并创建 GPU 前端 Python 3.11 和 TPU-MLIR 后端 Python 3.10 两个锁定环境。详见[命令与依赖说明](docs/USAGE.md)。
+
+### 2. 编译一个 Triton 模型
+
+[示例源码](examples/generic_model/model.py) 用两个真实 Triton kernel 组合 Add → ReLU：
+
+```bash
+triton2tpu compile examples/generic_model/model.py \
+  --entry model \
+  --input x=1,1,1,1025 --input y=1,1,1,1025 \
+  --finite-values \
+  --output output/generic-add
+```
+
+输出为 `output/generic-add/model.cvimodel`。命令只编译，不执行参考计算或推理；输出目录保留中间 IR 和日志，已有目录不覆盖。
+
+### 3. 编译已适配的 ResNet18
+
+准备官方预训练权重，然后编译：
+
+```bash
+mkdir -p assets/weights
+curl -fL https://download.pytorch.org/models/resnet18-f37072fd.pth \
+  -o assets/weights/resnet18-f37072fd.pth
+
+triton2tpu compile-resnet18 \
+  --checkpoint assets/weights/resnet18-f37072fd.pth \
+  --input-shape 1 3 224 224 \
+  --output output/resnet18
+```
+
+部署包已包含模型执行信息和冻结权重，板端另行提供运行时输入。模型源码、预处理及独立测试入口见 [ResNet18 示例](examples/resnet18/README.md)。
+
+## 编译流程
+
+```mermaid
+flowchart LR
+    A["Triton 源码 + 静态输入规格 + 权重"] --> B["Python 静态导出"]
+    B --> C["TTIR + 调用图 / 契约"]
+    C --> D["C++ / MLIR 语义分析与转换"]
+    D --> E["Top IR"]
+    E --> F["官方 TPU-MLIR 后端"]
+    F --> G["model.cvimodel"]
+```
+
+| 路线 | 前端与转换入口 | 共同后端 |
+| --- | --- | --- |
+| 官方 ONNX 路线 | PyTorch → ONNX → 官方 OnnxConverter → Top IR | TPU-MLIR → `.cvimodel` → TPU Runtime |
+| Triton2TPU 路线 | Triton → TTIR → 本项目 C++/MLIR Pass → Top IR | TPU-MLIR → `.cvimodel` → TPU Runtime |
+
+TPU 后端会重新优化和调度计算，不能将此路线理解为原 GPU 分块优化的直接保留。模型图来自显式静态导出协议，目前不是任意 Python/PyTorch 代码的自动捕获。
+
+## 支持范围
+
+| 类别 | 已适配的静态计算范围 |
+| --- | --- |
+| 逐元素 | 算术、激活、比较、where、布尔逻辑、广播与 SSA 组合 |
+| 布局与归约 | reshape/transpose、可证明的非负 stride/offset；rank2/rank3 各静态轴 sum/max/mean |
+| Softmax / Norm | 稳定 Softmax、LayerNorm/RMSNorm 及受支持的仿射组合 |
+| MatMul | 静态分块、K-loop、batch 广播、转置、bias/ReLU |
+| Conv / Pool | 静态 NCHW 卷积、group/depthwise/dilation、固定窗口池化、GlobalAvgPool、FC |
+| 模型 | 显式静态图组合、冻结参数、多输出图；已适配 ResNet18 |
+
+**支持某种运算不意味着支持它的任意 Triton 写法。** 地址、循环、Mask、布局和数据关系均须落在分析器可证明的范围内。动态 shape、任意控制流、跨 program 原子归约、透明 TPU JIT 等仍不支持。
+
+目标内部计算为 BF16；源 FP16/BF16、一般比较等需要显式精度策略。归约顺序、舍入和 LUT 会影响数值，已记录低方差 Norm 的精度超限输入。完整约束见 [SUPPORT](docs/SUPPORT.md)。
+
+## 验证与实测
+
+### ResNet18 · 实际板端 · 100 张 ImageNetV2
+
+相同 checkpoint、相同输入、batch=1，内部 BF16。板端时间直接在板上测量，不包含 SSH 上传或下载。
+
+| 部署路线 | Top-1 | Top-5 | 冷启动进程平均 | 常驻 forward 平均 |
+| --- | --- | --- | --- | --- |
+| 官方 ONNX → TPU | 59% | 78% | 160.41 ms | 47.72 ms |
+| Triton2TPU → TPU | 59% | 78% | 160.21 ms | 47.70 ms |
+
+两路线 **Top-1 预测一致率 100%**，logits 平均相对 L2 差异 **0.366%**；各自冷启动与常驻输出逐位一致。时间来自独立轮次，不将微小差异解释为性能提升；100 张结果不代表全量准确率。冷启动含进程、加载模型和文件 IO，常驻计量预热后的阻塞 forward。
+
+脚本和复现说明：[ONNX 对照及冷启动／常驻测试](examples/resnet18/README.md)。
+
+### ResNet18 · CModel · 10,000 张 ImageNetV2
+
+| 部署路线 | Top-1 | Top-5 |
+| --- | --- | --- |
+| 官方 ONNX → CModel | 57.28% | 79.83% |
+| Triton 转换路线 → CModel | 57.21% | 79.83% |
+
+Top-1 差距 **0.07 个百分点**，预测一致率 **99.53%**。这是此前完整数据集的软件仿真评测，与上面的 100 张实板实验分别记录；另通过控制变量实验分析了 BN 折叠浮点运算顺序的影响。详见[精度分析](04-resnet18-validation/PRECISION_ANALYSIS.md)。
+
+原生语义与回归覆盖 **1,035 项检查**，并保留真实 TTIR、GPU/CModel 对照及已知失败输入，见[静态轴归约](docs/AXIS_REDUCTIONS.md)。上述为已有开发实验，**新发布候选的全新安装与使用验收仍待手动完成**。
+
+## 文档与示例
+
+| 入口 | 内容 |
+| --- | --- |
+| [安装与命令](docs/USAGE.md) | CLI、Python API、依赖和排错 |
+| [通用模型导出](docs/GENERIC_EXPORT.md) | 装饰器、静态输入、冻结权重与模型组合 |
+| [支持范围](docs/SUPPORT.md) | 算子语义、布局和精度约束 |
+| [用户示例](examples/README.md) | 编译与独立验证入口 |
+| [通用 Triton 模型](examples/generic_model/README.md) | 逐元素、归约、MatMul、Attention 和卷积示例 |
+| [Add 板端测试](examples/add/BOARD_TEST.md) | 从编译到硬件运行的手动步骤 |
+| [板端工具](tools/board/README.md) | SSH/SCP 自动运行和 C API 常驻计时 |
+| [第三方 SDK](third_party/README.md) | 板端 SDK、来源和许可说明 |
+
+## 开发与发布
+
+当前为 **main 开发主线**，版本 `0.2.0rc1`。`release/0.2` 为精简发布候选分支，旧 `release/0.1` 保留。生成的权重、数据集、虚拟环境、构建目录和部署产物不随源码分发。
+
+| 目录 | 内容 |
+| --- | --- |
+| `src/triton2tpu/` | Python 前端、CLI、编译编排 |
+| `compiler/` | C++/MLIR 分析、Pass、原生工具与回归 |
+| `environments/` | 两套隔离依赖与锁文件 |
+| `examples/` | 用户模型与独立测试 |
+| `tools/board/` | 板端调用工具 |
+| `docs/`、`work_stage/` | 用户文档、能力清单与开发路线 |
+| `01-*` ～ `04-*` | 按原路径保留的开发阶段实验 |
+
+开发流程见 [DEVELOPMENT](docs/DEVELOPMENT.md)，转换清单与规划见 [work_stage](work_stage/README.md)。提交问题时请附源码、输入规格、版本、完整命令及失败日志；不支持的写法也可作为扩展案例讨论。
+
+## 致谢与许可
+
+本项目基于 [Triton](https://github.com/triton-lang/triton)、[LLVM/MLIR](https://github.com/llvm/llvm-project)、[TPU-MLIR](https://github.com/sophgo/tpu-mlir) 及 [Milk-V SDK](https://github.com/milkv-duo/tpu-sdk-sg200x) 构建，是独立项目。
+
+项目级许可证尚待补充；第三方代码与二进制保留各自已有的版权和许可声明，见[第三方来源说明](third_party/README.md)。
