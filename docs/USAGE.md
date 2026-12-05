@@ -47,3 +47,7 @@ GPU 环境为 Python3.11.17 / Triton3.9.0 / torch2.15.0；后端为 Python3.10.2
 - 编译失败：查看输出目录 `report.json`、`logs/` 及对应后端报告。
 - 不支持的IR/访存/shape会拒绝，不会静默改走其它计算路径。
 - 已有输出目录不覆盖，换新目录重试。
+
+## 许可证与分发
+
+自有项目代码为 [Apache-2.0](../LICENSE)，ResNet18参考实现保留BSD-3-Clause；包元数据相应声明Apache-2.0 AND BSD-3-Clause。源码及安装产物附带 [NOTICE](../NOTICE)、[第三方许可说明](../THIRD_PARTY_NOTICES.md)和licenses/。第三方SDK及CUDA组件不由本项目重新授权，SDK整包再分发授权仍待确认。

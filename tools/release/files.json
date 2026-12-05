@@ -21,7 +21,10 @@
     "examples/inference.py",
     "examples/resnet18/README.md",
     "examples/resnet18/verify.py",
-    "examples/resnet18/gpu_reference.py"
+    "examples/resnet18/gpu_reference.py",
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "directories": [
     "src/",
@@ -33,7 +36,8 @@
     "examples/model/",
     "examples/generic_model/",
     "third_party/",
-    "tools/board/"
+    "tools/board/",
+    "licenses/"
   ],
   "exclude": [
     "examples/add/BOARD_TEST.html"

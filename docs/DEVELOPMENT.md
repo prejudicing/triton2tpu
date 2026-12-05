@@ -41,3 +41,9 @@ python3 tools/release/prepare.py \
 2026-12-05：main以 `80d2f5f` 合并功能分支；用户发布树提交为 `release/0.2` 的 `dbeac02`，工作目录 `../triton2tpu-release-0.2`。原工作目录停留在main，两个工作区均独立管理。
 
 已做静态检查：49个Python源码AST、项目版本与锁定元数据、13份用户Markdown的本地链接、50个Git跟踪核心源码文件与main逐字节一致。未执行新发布候选的安装、构建、运行或实板验收，也未推送远程。发布候选README明确尚未完成全新checkout验收。
+
+## 手动验收及许可更新
+
+2026-12-05：维护者确认完成0.2.0rc1全新checkout安装与使用手动验收，并展示通用Add→ReLU的Top/TPU/CModel对独立NumPy参考严格相等。先前“待手动验收”是准备阶段记录，当前状态已更新；本轮助手未重新安装、执行模型或实板测试。
+
+自有项目采用Apache-2.0；ResNet18参考实现明确BSD-3-Clause例外，包元数据使用Apache-2.0 AND BSD-3-Clause。LICENSE/NOTICE/THIRD_PARTY_NOTICES及licenses/进入发布清单、wheel/sdist与CMake安装的share/triton2tpu。外部依赖保留原许可，108条环境依赖元数据快照仅为清单；Milk-V SDK整体与供应商二进制再分发授权尚未确认，见根第三方说明，不能据此声称全部合规。

@@ -104,3 +104,9 @@ if(BUILD_TESTING)
   endif()
 endif()
 install(TARGETS triton2tpu-opt triton2tpu-compile triton2tpu-kernel RUNTIME DESTINATION bin)
+install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/../LICENSE
+  ${CMAKE_CURRENT_SOURCE_DIR}/../NOTICE
+  ${CMAKE_CURRENT_SOURCE_DIR}/../THIRD_PARTY_NOTICES.md
+  DESTINATION share/triton2tpu)
+install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../licenses/
+  DESTINATION share/triton2tpu/licenses)

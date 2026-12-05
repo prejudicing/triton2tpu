@@ -1,5 +1,7 @@
 # 第三方板端 SDK
 
+**许可核对（2026-12-05）：** 当前SDK快照没有顶层LICENSE/COPYING，部分文件只有版权声明。此次审核尚未确认整个SDK及runtime/runner二进制的再分发授权；根Apache-2.0许可证不覆盖供应商材料。对外整包分发前需取得明确授权，或排除SDK、改为用户自行获取。原件本轮未更改/删除，详细组件许可与未决项见[第三方许可说明](../THIRD_PARTY_NOTICES.md)。
+
 ## tpu-sdk-sg200x
 
 目录：[tpu-sdk-sg200x/](tpu-sdk-sg200x/)。来源为 [Milk-V 官方仓库](https://github.com/milkv-duo/tpu-sdk-sg200x)，固定提交 `6fa0d80a635db13b6b9dc061d68b8da0593b79f3`，导入日期 2026-12-04。

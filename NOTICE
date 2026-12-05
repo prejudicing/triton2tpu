@@ -1,0 +1,28 @@
+Triton2TPU
+Copyright 2026 Triton2TPU contributors.
+
+Original project contributions are licensed under Apache License 2.0 (LICENSE).
+This notice does not replace third-party licenses or grant rights to third-party
+code, binaries, model weights, datasets, trademarks, or patents beyond their terms.
+
+The standalone ResNet18 reference implementations at
+  src/triton2tpu/_resnet/model.py
+  examples/pytorch_resnet18/model.py (development branch only)
+follow the TorchVision ResNet implementation and retain BSD-3-Clause attribution:
+  Copyright (c) Soumith Chintala 2016. All rights reserved.
+Project modifications provide a standalone ResNet18 definition and documentation.
+See licenses/TorchVision-0.25.0.txt. These files are licensed BSD-3-Clause.
+The Python package therefore declares Apache-2.0 AND BSD-3-Clause.
+
+LLVM/MLIR is used to build/link the native compiler under Apache-2.0 WITH
+LLVM-exception. Its license and additional third-party notices are retained in
+licenses/LLVM-20.1.2.txt. Triton, TPU-MLIR, PyTorch, and other environment
+dependencies retain their own licenses; see THIRD_PARTY_NOTICES.md and licenses/.
+They are installed separately and are not relicensed by this project.
+
+third_party/tpu-sdk-sg200x is an unmodified, historically imported vendor SDK.
+Its fixed upstream snapshot has no top-level LICENSE/COPYING. Some component
+licenses are present, but redistribution permission for the complete SDK and its
+proprietary runtime binaries has NOT been established by this audit. The project
+license does not cover this SDK. Confirm vendor authorization before external
+redistribution, or exclude the SDK and obtain it separately from its vendor.

@@ -1,3 +1,8 @@
+# SPDX-License-Identifier: BSD-3-Clause
+# TorchVision-compatible ResNet18 reference; upstream attribution retained.
+# Copyright (c) Soumith Chintala 2016. All rights reserved.
+# Modified by Triton2TPU contributors: standalone definition and documentation.
+# Full license: licenses/TorchVision-0.25.0.txt in the source distribution.
 """用 PyTorch 展开 ResNet18，层名称兼容 TorchVision 的官方预训练权重。"""
 import torch
 from torch import nn

@@ -9,6 +9,7 @@
 
 <p align="center">
   <img alt="Version" src="https://img.shields.io/badge/version-0.2.0rc1-536dfe">
+  <a href="LICENSE"><img alt="Original code: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-blue"></a>
   <img alt="C++17" src="https://img.shields.io/badge/C%2B%2B-17-00599c">
   <img alt="MLIR20" src="https://img.shields.io/badge/MLIR-20-6554c0">
   <img alt="Python" src="https://img.shields.io/badge/Python-3.11%20%7C%203.10-3776ab">
@@ -32,7 +33,7 @@
 | --- | --- |
 | 2026.12.05 | **官方 ONNX 实板对照完成**：同批 100 张图片，冷启动与常驻两组测试通过，与自研路线 Top-1 预测一致率 100%。 |
 | 2026.12.05 | **静态轴归约扩展**：rank2/rank3 各静态轴、非连续布局与组合归约；累计 1,035 项原生检查通过。见[能力说明](docs/AXIS_REDUCTIONS.md)。 |
-| 2026.12.05 | **发布候选 `0.2.0rc1`**：`release/0.2` 提供精简源码与用户示例。全新 checkout 的安装与使用验收仍待维护者手动完成。 |
+| 2026.12.05 | **发布候选 `0.2.0rc1`**：`release/0.2` 提供精简源码与用户示例。维护者已完成全新 checkout 的安装与使用手动验收，通用 Add→ReLU 编译及 Top/TPU/CModel 独立比对通过。 |
 
 ## 项目介绍
 
@@ -148,7 +149,7 @@ TPU 后端会重新优化和调度计算，不能将此路线理解为原 GPU �
 
 Top-1 差距 **0.07 个百分点**，预测一致率 **99.53%**。这是此前完整数据集的软件仿真评测，与上面的 100 张实板实验分别记录；另通过控制变量实验分析了 BN 折叠浮点运算顺序的影响。详见[精度分析](04-resnet18-validation/PRECISION_ANALYSIS.md)。
 
-原生语义与回归覆盖 **1,035 项检查**，并保留真实 TTIR、GPU/CModel 对照及已知失败输入，见[静态轴归约](docs/AXIS_REDUCTIONS.md)。上述为已有开发实验，**新发布候选的全新安装与使用验收仍待手动完成**。
+原生语义与回归覆盖 **1,035 项检查**，并保留真实 TTIR、GPU/CModel 对照及已知失败输入，见[静态轴归约](docs/AXIS_REDUCTIONS.md)。上述为已有开发实验，**维护者已完成新发布候选的全新安装与使用手动验收，通用 Add→ReLU 编译及独立数值比对通过**。
 
 ## 文档与示例
 
@@ -183,4 +184,4 @@ Top-1 差距 **0.07 个百分点**，预测一致率 **99.53%**。这是此前�
 
 本项目基于 [Triton](https://github.com/triton-lang/triton)、[LLVM/MLIR](https://github.com/llvm/llvm-project)、[TPU-MLIR](https://github.com/sophgo/tpu-mlir) 及 [Milk-V SDK](https://github.com/milkv-duo/tpu-sdk-sg200x) 构建，是独立项目。
 
-项目级许可证尚待补充；第三方代码与二进制保留各自已有的版权和许可声明，见[第三方来源说明](third_party/README.md)。
+项目自有代码采用 [Apache-2.0](LICENSE)；ResNet18 参考实现保留 BSD-3-Clause，见 [NOTICE](NOTICE)。第三方依赖与 SDK 不由本项目重新授权；完整清单、分发要求及尚未确认的 SDK 授权见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
