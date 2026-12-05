@@ -21,3 +21,6 @@ __pycache__/
 
 # Local board credentials are never part of either branch.
 /milkv.txt
+
+# Private project proposal and development journal.
+/triton2tpu.md
