@@ -117,4 +117,3 @@ CPU 参考使用 `.venv-cmodel/bin/python`（含 Pillow/TorchVision），GPU 参
 这些数字用于解释当前开发测试链路的耗时，不据此声称 TPU 相对 CPU/GPU 的硬件加速比。`report.json` 同时记录不同路线的 PyTorch 版本和设备。
 
 2026-12-04 已实际完成上述 100 张验收，结果在 `output/resnet18-board-100/`：全部通过既有数值规则；CPU/PyTorch GPU/Triton GPU Top-1 均 58%、Top-5 均 78%，板端 Top-1 59%、Top-5 78%；板端与 CPU Top-1 一致 97/100，平均 relative L2 0.8896%、最大 1.4987%。板端 runner 平均 162.755 ms，完整调用平均 1809.164 ms；CPU forward 24.588 ms、PyTorch GPU 3.394 ms、Triton GPU 10.345 ms。一次 Add 回归在该轮运行期间执行，原始计时全部保留，详见报告备注；这轮用于正确性验收，不作为独占性能基准。此前单张 smoke 记录在 `output/resnet18-board-smoke/`。
-
