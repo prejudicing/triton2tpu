@@ -1,14 +1,53 @@
-# Triton2TPU
+<p align="center">
+  <img src="docs/images/banner.svg" alt="Triton2TPU — From Triton kernels to edge deployment" width="100%">
+</p>
+
+<h1 align="center">Triton2TPU</h1>
+
+<p align="center"><strong>将受支持的 Triton 程序编译到边缘 TPU</strong></p>
+<p align="center"><em>A C++/MLIR compiler from static Triton programs to CV181X deployment packages.</em></p>
+
+<p align="center">
+  <img alt="Version" src="https://img.shields.io/badge/version-0.1.0rc2-536dfe">
+  <img alt="C++17" src="https://img.shields.io/badge/C%2B%2B-17-00599c">
+  <img alt="MLIR20" src="https://img.shields.io/badge/MLIR-20-6554c0">
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.11%20%7C%203.10-3776ab">
+  <img alt="Target" src="https://img.shields.io/badge/target-CV181X-009688">
+  <img alt="Status" src="https://img.shields.io/badge/status-legacy-e59b22">
+</p>
+
+<p align="center">
+  <a href="#安装">安装</a> ·
+  <a href="#直接运行示例">运行示例</a> ·
+  <a href="#编译自己的-kernel">编译 kernel</a> ·
+  <a href="#编译模型">编译模型</a> ·
+  <a href="docs/SUPPORT.md">支持范围</a>
+</p>
+
+---
+
+## 版本说明
+
+**`release/0.1` · 0.1.0rc2 · 旧版发布分支**
+
+保留显式单 kernel 和模型包编译接口；本分支使用 `invocation.json` 描述调用，不包含 0.2 的通用静态模型源码接口。当前发布候选为 `release/0.2`，后续开发保留在 `main`。
+
+```mermaid
+flowchart LR
+    A["Triton kernel / 显式模型包"] --> B["TTIR + 调用契约"]
+    B --> C["C++ / MLIR → Top IR"]
+    C --> D["TPU-MLIR → .cvimodel"]
+```
 
 将受支持的 Triton 代码编译为 CV181X BF16 `.cvimodel` 的编译工具。
 
 ## 安装
 
+从本分支 clone 后，在仓库根目录执行以下命令。
+
 当前支持 Ubuntu 24.04 x86_64。系统需要 uv、CMake、Ninja、C++17 编译器和 LLVM/MLIR 20.1.2 SDK；编译采用显式 Triton 静态目标，不执行 GPU kernel；示例中的 GPU 参考推理需要兼容的 NVIDIA GPU/Driver。
 
 ```bash
-git clone --depth 1 --single-branch --branch release/0.1 <仓库地址> triton2tpu
-cd triton2tpu
 python3 install.py
 source .local/env.sh
 triton2tpu --version
