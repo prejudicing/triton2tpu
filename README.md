@@ -31,7 +31,7 @@
 
 | 日期 | 更新 |
 | --- | --- |
-| 2026.12.05 | **官方 ONNX 实板对照完成**：同批 100 张图片，冷启动与常驻两组测试通过，与自研路线 Top-1 预测一致率 100%。 |
+| 2026.12.05 | **1000张实板对照完成**：官方ONNX和自研路线均完成冷启动/常驻测试，Top-1均57.4%，预测一致率99.8%；替换此前100张主结果。 |
 | 2026.12.05 | **静态轴归约扩展**：rank2/rank3 各静态轴、非连续布局与组合归约；累计 1,035 项原生检查通过。见[支持范围](docs/SUPPORT.md)。 |
 | 2026.12.05 | **发布候选 `0.2.0rc1`**：`release/0.2` 提供精简源码与用户示例。维护者已完成全新 checkout 的安装与使用手动验收，通用 Add→ReLU 编译及 Top/TPU/CModel 独立比对通过。 |
 
@@ -146,18 +146,20 @@ TPU 后端会重新优化和调度计算，不能将此路线理解为原 GPU �
 
 ## 验证与实测
 
-### ResNet18 · 实际板端 · 100 张 ImageNetV2
+### ResNet18 · 实际板端 · 1,000 张 ImageNetV2
 
-相同 checkpoint、相同输入、batch=1，内部 BF16。板端时间直接在板上测量，不包含 SSH 上传或下载。
+相同 checkpoint、相同预处理输入、1000类每类一张，batch=1、内部BF16。两条路线在本次实验中重新编译；官方ONNX不经过TTIR Pass，不人为统一BN折叠参数。各路线冷启动和常驻均完成1000张，共4000次正式样本推理。
 
 | 部署路线 | Top-1 | Top-5 | 冷启动进程平均 | 常驻 forward 平均 |
 | --- | --- | --- | --- | --- |
-| 官方 ONNX → TPU | 59% | 78% | 160.41 ms | 47.72 ms |
-| Triton2TPU → TPU | 59% | 78% | 160.21 ms | 47.70 ms |
+| 官方 ONNX → TPU | 57.4% | 78.3% | 161.46 ms | 47.68 ms |
+| Triton2TPU → TPU | 57.4% | 78.3% | 160.82 ms | 47.69 ms |
 
-两路线 **Top-1 预测一致率 100%**，logits 平均相对 L2 差异 **0.366%**；各自冷启动与常驻输出逐位一致。时间来自独立轮次，不将微小差异解释为性能提升；100 张结果不代表全量准确率。冷启动含进程、加载模型和文件 IO，常驻计量预热后的阻塞 forward。
+两路线 **Top-1 预测一致率 99.8%**，正确的574张完全相同；另外2张预测不同但均为双方错误。logits平均相对L2差异 **0.3707%**，最大 **0.6164%**。各路线的1000张冷启动/常驻输出按FP32原始位模式逐位相同；全部通过既定数值规则。
 
-实验脚本和复现说明保留在 main：[ONNX 对照及冷启动／常驻测试](https://github.com/prejudicing/triton2tpu/blob/main/examples/resnet18/README.md)。发布分支的模型源码及用户入口见[ResNet18 示例](examples/resnet18/README.md)。
+时间直接在板端测量，不含SSH、上传、无损解压或输入准备。冷启动是新建官方runner进程，含模型加载、NPZ读写和退出，保留OS文件缓存；常驻预热3次后计量阻塞forward。两路线依次运行、未锁频，不将微小耗时差异解释为性能提升。1000张是ImageNetV2平衡子集，不是原ImageNet验证集或全部10,000张。
+
+方法、复现及结果见 [1000张配对实板实验](https://github.com/prejudicing/triton2tpu/blob/main/examples/resnet18/PAIRED_BOARD_TEST.md)。旧100张结果保留为[历史记录](https://github.com/prejudicing/triton2tpu/blob/main/docs/history/RESNET18_BOARD_100.md)，不再作为主表。
 
 ### ResNet18 · CModel · 10,000 张 ImageNetV2
 
@@ -166,7 +168,7 @@ TPU 后端会重新优化和调度计算，不能将此路线理解为原 GPU �
 | 官方 ONNX → CModel | 57.28% | 79.83% |
 | Triton 转换路线 → CModel | 57.21% | 79.83% |
 
-Top-1 差距 **0.07 个百分点**，预测一致率 **99.53%**。这是此前完整数据集的软件仿真评测，与上面的 100 张实板实验分别记录；另通过控制变量实验分析了 BN 折叠浮点运算顺序的影响。详见[main 中的精度分析](https://github.com/prejudicing/triton2tpu/blob/main/04-resnet18-validation/PRECISION_ANALYSIS.md)。
+Top-1 差距 **0.07 个百分点**，预测一致率 **99.53%**。这是此前完整数据集的软件仿真评测，与上面的 1000 张实板实验分别记录；另通过控制变量实验分析了 BN 折叠浮点运算顺序的影响。详见[main 中的精度分析](https://github.com/prejudicing/triton2tpu/blob/main/04-resnet18-validation/PRECISION_ANALYSIS.md)。
 
 原生语义与回归覆盖 **1,035 项检查**，并保留真实 TTIR、GPU/CModel 对照及已知失败输入，见[main 中的静态轴归约记录](https://github.com/prejudicing/triton2tpu/blob/main/docs/AXIS_REDUCTIONS.md)。上述为已有开发实验，**维护者已完成新发布候选的全新安装与使用手动验收，通用 Add→ReLU 编译及独立数值比对通过**。
 
