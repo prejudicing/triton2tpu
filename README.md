@@ -32,7 +32,7 @@
 | 日期 | 更新 |
 | --- | --- |
 | 2026.12.05 | **官方 ONNX 实板对照完成**：同批 100 张图片，冷启动与常驻两组测试通过，与自研路线 Top-1 预测一致率 100%。 |
-| 2026.12.05 | **静态轴归约扩展**：rank2/rank3 各静态轴、非连续布局与组合归约；累计 1,035 项原生检查通过。见[能力说明](docs/AXIS_REDUCTIONS.md)。 |
+| 2026.12.05 | **静态轴归约扩展**：rank2/rank3 各静态轴、非连续布局与组合归约；累计 1,035 项原生检查通过。见[支持范围](docs/SUPPORT.md)。 |
 | 2026.12.05 | **发布候选 `0.2.0rc1`**：`release/0.2` 提供精简源码与用户示例。维护者已完成全新 checkout 的安装与使用手动验收，通用 Add→ReLU 编译及 Top/TPU/CModel 独立比对通过。 |
 
 ## 项目介绍
@@ -60,6 +60,16 @@ triton2tpu --version
 
 默认 MLIR 路径为 `/usr/lib/llvm-20/lib/cmake/mlir`；其他位置可通过 `--mlir-dir` 指定。安装目录须尚未存在，首次安装需要联网下载依赖。安装会构建 C++ 工具，并创建 GPU 前端 Python 3.11 和 TPU-MLIR 后端 Python 3.10 两个锁定环境。详见[命令与依赖说明](docs/USAGE.md)。
 
+保留旧安装时，使用新的安装目录：
+
+```bash
+python3 install.py --prefix "$PWD/.local-v02"
+source .local-v02/env.sh
+```
+
+`--offline` 仅适用于所需 Python、依赖及构建资源已经缓存的情况。
+
+
 ### 2. 编译一个 Triton 模型
 
 [示例源码](examples/generic_model/model.py) 用两个真实 Triton kernel 组合 Add → ReLU：
@@ -73,6 +83,15 @@ triton2tpu compile examples/generic_model/model.py \
 ```
 
 输出为 `output/generic-add/model.cvimodel`。命令只编译，不执行参考计算或推理；输出目录保留中间 IR 和日志，已有目录不覆盖。
+
+如需独立检查这个示例：
+
+```bash
+python examples/generic_model/check_add.py --model-dir output/generic-add
+```
+
+该脚本另行准备输入、运行 Top/TPU interpreter/CModel，并与独立 NumPy 参考严格比较。重复编译时选择新的输出目录，检查脚本中的 `--model-dir` 与之保持一致。
+
 
 ### 3. 编译已适配的 ResNet18
 
@@ -117,8 +136,8 @@ TPU 后端会重新优化和调度计算，不能将此路线理解为原 GPU �
 | 逐元素 | 算术、激活、比较、where、布尔逻辑、广播与 SSA 组合 |
 | 布局与归约 | reshape/transpose、可证明的非负 stride/offset；rank2/rank3 各静态轴 sum/max/mean |
 | Softmax / Norm | 稳定 Softmax、LayerNorm/RMSNorm 及受支持的仿射组合 |
-| MatMul | 静态分块、K-loop、batch 广播、转置、bias/ReLU |
-| Conv / Pool | 静态 NCHW 卷积、group/depthwise/dilation、固定窗口池化、GlobalAvgPool、FC |
+| MatMul | 基于 `tl.dot` 的静态分块与可证明 K-loop、batch 广播、转置、bias/ReLU |
+| Conv / Pool | 可证明的 NCHW 窗口读取与通道累加、group/depthwise/dilation、固定窗口池化、GlobalAvgPool、FC |
 | 模型 | 显式静态图组合、冻结参数、多输出图；已适配 ResNet18 |
 
 **支持某种运算不意味着支持它的任意 Triton 写法。** 地址、循环、Mask、布局和数据关系均须落在分析器可证明的范围内。动态 shape、任意控制流、跨 program 原子归约、透明 TPU JIT 等仍不支持。
@@ -138,7 +157,7 @@ TPU 后端会重新优化和调度计算，不能将此路线理解为原 GPU �
 
 两路线 **Top-1 预测一致率 100%**，logits 平均相对 L2 差异 **0.366%**；各自冷启动与常驻输出逐位一致。时间来自独立轮次，不将微小差异解释为性能提升；100 张结果不代表全量准确率。冷启动含进程、加载模型和文件 IO，常驻计量预热后的阻塞 forward。
 
-脚本和复现说明：[ONNX 对照及冷启动／常驻测试](examples/resnet18/README.md)。
+实验脚本和复现说明保留在 main：[ONNX 对照及冷启动／常驻测试](https://github.com/prejudicing/triton2tpu/blob/main/examples/resnet18/README.md)。发布分支的模型源码及用户入口见[ResNet18 示例](examples/resnet18/README.md)。
 
 ### ResNet18 · CModel · 10,000 张 ImageNetV2
 
@@ -147,9 +166,9 @@ TPU 后端会重新优化和调度计算，不能将此路线理解为原 GPU �
 | 官方 ONNX → CModel | 57.28% | 79.83% |
 | Triton 转换路线 → CModel | 57.21% | 79.83% |
 
-Top-1 差距 **0.07 个百分点**，预测一致率 **99.53%**。这是此前完整数据集的软件仿真评测，与上面的 100 张实板实验分别记录；另通过控制变量实验分析了 BN 折叠浮点运算顺序的影响。详见[精度分析](04-resnet18-validation/PRECISION_ANALYSIS.md)。
+Top-1 差距 **0.07 个百分点**，预测一致率 **99.53%**。这是此前完整数据集的软件仿真评测，与上面的 100 张实板实验分别记录；另通过控制变量实验分析了 BN 折叠浮点运算顺序的影响。详见[main 中的精度分析](https://github.com/prejudicing/triton2tpu/blob/main/04-resnet18-validation/PRECISION_ANALYSIS.md)。
 
-原生语义与回归覆盖 **1,035 项检查**，并保留真实 TTIR、GPU/CModel 对照及已知失败输入，见[静态轴归约](docs/AXIS_REDUCTIONS.md)。上述为已有开发实验，**维护者已完成新发布候选的全新安装与使用手动验收，通用 Add→ReLU 编译及独立数值比对通过**。
+原生语义与回归覆盖 **1,035 项检查**，并保留真实 TTIR、GPU/CModel 对照及已知失败输入，见[main 中的静态轴归约记录](https://github.com/prejudicing/triton2tpu/blob/main/docs/AXIS_REDUCTIONS.md)。上述为已有开发实验，**维护者已完成新发布候选的全新安装与使用手动验收，通用 Add→ReLU 编译及独立数值比对通过**。
 
 ## 文档与示例
 
@@ -173,6 +192,7 @@ Top-1 差距 **0.07 个百分点**，预测一致率 **99.53%**。这是此前�
 | `src/triton2tpu/` | Python 前端、CLI、编译编排 |
 | `compiler/` | C++/MLIR 分析、Pass、原生工具与回归 |
 | `environments/` | 两套隔离依赖与锁文件 |
+| `licenses/` | 许可原文、来源及依赖清单 |
 | `examples/` | 用户模型与独立测试 |
 | `tools/board/` | 板端调用工具 |
 | `docs/`、`work_stage/` | 用户文档、能力清单与开发路线 |
@@ -185,3 +205,5 @@ Top-1 差距 **0.07 个百分点**，预测一致率 **99.53%**。这是此前�
 本项目基于 [Triton](https://github.com/triton-lang/triton)、[LLVM/MLIR](https://github.com/llvm/llvm-project)、[TPU-MLIR](https://github.com/sophgo/tpu-mlir) 及 [Milk-V SDK](https://github.com/milkv-duo/tpu-sdk-sg200x) 构建，是独立项目。
 
 项目自有代码采用 [Apache-2.0](LICENSE)；ResNet18 参考实现保留 BSD-3-Clause，见 [NOTICE](NOTICE)。第三方依赖与 SDK 不由本项目重新授权；完整清单、分发要求及尚未确认的 SDK 授权见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+
+Python 包许可证表达式为 `Apache-2.0 AND BSD-3-Clause`。Milk-V SDK 整包及供应商二进制的再分发授权尚未确认，CUDA 等组件另有专有许可，不能把所有依赖统一认定为 Apache-2.0 或全部开源。
