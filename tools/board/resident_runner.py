@@ -6,6 +6,7 @@ through exported helpers rather than duplicating the CVI_TENSOR struct ABI.
 
 import argparse
 import ctypes as c
+import gzip
 import json
 from pathlib import Path
 import time
@@ -50,14 +51,15 @@ def main():
         assert output_size == 4*lib.CVI_NN_TensorCount(outputs)
         source, destination = lib.CVI_NN_TensorPtr(inputs), lib.CVI_NN_TensorPtr(outputs)
         load_seconds = time.perf_counter()-start
-        with open(args.input, 'rb') as stream:
+        reader = gzip.open if args.input.endswith('.gz') else open
+        with reader(args.input, 'rb') as stream:
             first = stream.read(input_size)
         assert len(first) == input_size
         c.memmove(source, first, input_size)
         for _ in range(args.warmup):
             check(lib.CVI_NN_Forward(model, inputs, ni, outputs, no))
         forwards, requests = [], []
-        with open(args.input, 'rb') as stream, open(args.output, 'wb') as sink:
+        with reader(args.input, 'rb') as stream, open(args.output, 'wb') as sink:
             for index in range(args.count):
                 data = stream.read(input_size)
                 assert len(data) == input_size

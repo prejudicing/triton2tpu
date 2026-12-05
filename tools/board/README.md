@@ -60,7 +60,7 @@ uv run --locked python -m tools.board \
 - `report.json` 的 passed 只表示传输和实际运行完成，精度验收由调用方单独完成。`wall_seconds` 包含输入传输、远程运行和输出取回，不等于 TPU 纯推理时间。
 - 可使用 `with board.load(path) as model:`，正常退出自动 close；执行或比较出错时保留远端目录，便于排查。手动 close 可清理这些远端文件。
 
-批量测试 100 张时，可先 load 一次部署包，再逐张 run 并收集结果。每次 `run` 仍重新启动 runner；需要常驻模型的批量计时可使用下面的 `run_batch`。
+批量测试时，可先 load 一次部署包，再逐张 run 并收集结果。每次 `run` 仍重新启动 runner；需要常驻模型的批量计时可使用下面的 `run_batch`。
 
 ### 常驻模型的批量计时
 
@@ -72,6 +72,10 @@ uv run --locked python -m tools.board \
 
 ## 当前验证记录
 
-2026-12-05 已核对 ResNet18 两组完整测试：四条路线各完成 100 次冷启动和 100 次常驻推理，全部通过数值规则，同一路线两个模式的输出均逐位一致。板端常驻阻塞 forward 平均 47.704 ms，含缓冲拷贝请求平均 48.447 ms，官方 runner 冷启动进程平均 160.213 ms；均由板端本地计时，不包含 SSH。复现入口见 [board_benchmark.py](../../examples/resnet18/board_benchmark.py)，结果见 `output/resnet18-cold-resident-100/`。
+2026-12-05 最新1000张配对实板实验已完成：官方ONNX与自研TTIR路线分别完成1000张冷启动和1000张常驻推理，全部通过既定数值规则，冷/常输出uint32位模式一致。两路线Top-1均57.4%、Top-5均78.3%、预测一致率99.8%；官方/自研常驻forward平均47.678/47.688ms，冷启动进程平均161.459/160.821ms，不含SSH或解压/输入准备。
 
-2026-12-04 已在 `192.168.42.1` 实际验证：同一 Add 部署包上传后连续运行两次、close 后重新上传运行一次，以及更换输入再运行一次，共四次输出与 NumPy 精确一致。另用不存在的 SDK 路径验证远端执行失败会抛出异常并保留日志，随后清理该测试的远端文件。本地记录位于 `output/board-sessions/`；这些结果不代表 ResNet18 已完成板端验收。
+602MB输入通过gzip无损压缩，逐样本读取；[resident_runner.py](resident_runner.py)支持gzip输入，[cold_runner.py](cold_runner.py)在板端准备单样本NPZ后逐张启动官方runner，压缩处理不混入计时。完整方法及存储/计时边界见[配对实板实验](../../examples/resnet18/PAIRED_BOARD_TEST.md)。普通run/run_batch接口保持原义。
+
+此前四平台100张实验与原始报告保留在[历史记录](../../docs/history/RESNET18_BOARD_100.md)，不再作为当前主结果。
+
+2026-12-04 已在 `192.168.42.1` 实际验证：同一 Add 部署包上传后连续运行两次、close 后重新上传运行一次，以及更换输入再运行一次，共四次输出与 NumPy 精确一致。另用不存在的 SDK 路径验证远端执行失败会抛出异常并保留日志，随后清理该测试的远端文件。本地记录位于 `output/board-sessions/`；这段是早期Add验证；后续ResNet18实板结果见上方1000张记录。
